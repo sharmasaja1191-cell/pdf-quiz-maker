@@ -47,7 +47,7 @@ renderEditor();
 function groupPdfLines(items){
  const rows=[];
  for(const item of items){const value=String(item.str||'').trim();if(!value)continue;const y=Number(item.transform&&item.transform[5]||0);let row=rows.find(r=>Math.abs(r.y-y)<=3);if(!row){row={y,parts:[]};rows.push(row)}row.parts.push({x:Number(item.transform&&item.transform[4]||0),value})}
- return rows.sort((a,b)=>b.y-a.y).map(r=>r.parts.sort((a,b)=>a.x-b.x).map(p=>p.value).join(' ').replace(/\\s+/g,' ').trim()).filter(Boolean).join('\\n');
+ return rows.sort((a,b)=>b.y-a.y).map(r=>r.parts.sort((a,b)=>a.x-b.x).map(p=>p.value).join(' ').replace(/\s+/g,' ').trim()).filter(Boolean).join('\n');
 }
 async function readPdf(f){
 if(!window.pdfjsLib)throw Error('PDF reader load नहीं हुआ।');
@@ -55,7 +55,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/p
 const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,a=[];let scanned=0;
 for(let i=1;i<=Math.min(d.numPages,200);i++){const p=await d.getPage(i),c=await p.getTextContent(),t=groupPdfLines(c.items);if(t.length<45)scanned++;a.push(t)}
 if(scanned){$('pdfstatus').textContent='Scanned pages detected · Hindi + English OCR running…';if(!window.readPdfWithOcr)throw Error('OCR module load नहीं हुआ।');return await window.readPdfWithOcr(f,p=>{$('pdfstatus').textContent='Hindi + English OCR '+p+'% complete…'})}
-return a.join('\\n').slice(0,180000);
+return a.join('\n').slice(0,180000);
 }
 function extractOriginalMcqs(source){
  const lines=String(source||'').replace(/\r/g,'\n').split('\n').map(x=>x.trim()).filter(Boolean);
