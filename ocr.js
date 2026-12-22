@@ -46,7 +46,8 @@ window.readPdfWithOcr = async function(file, onProgress) {
         const sideAvg = (Array.from(ink.slice(x0, x1)).reduce((a, b) => a + b, 0) / Math.max(1, x1 - x0));
         const gutterAvg = best / (radius * 2 + 1);
         let chunks = [];
-        if (bestX > 0 && gutterAvg < Math.max(2, sideAvg * 0.22)) {
+        // A landscape scan is usually a single wide question block (often two option columns), not two page columns.
+        if (h > w * 1.05 && bestX > 0 && gutterAvg < Math.max(2, sideAvg * 0.22)) {
           const gap = Math.max(2, Math.floor(w * 0.012));
           for (const [left, right] of [[0, Math.max(1, bestX - gap)], [Math.min(w - 1, bestX + gap), w]]) {
             const part = document.createElement("canvas");
