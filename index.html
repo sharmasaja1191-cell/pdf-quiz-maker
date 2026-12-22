@@ -63,19 +63,42 @@ function extractOriginalMcqs(source){
  const lines=String(source||'').replace(/\r/g,'\n').split('\n').map(x=>x.trim()).filter(Boolean);
  const qs=[],answerKey={},map={'A':'a','B':'b','C':'c','D':'d','क':'a','ख':'b','ग':'c','घ':'d'};
  let cur=null,inKey=false;
- const flush=()=>{if(cur&&cur.question_text)qs.push(cur);cur=null};
- for(const line of lines){
-  if(/^=====\s*PAGE|^Scanned with CamScanner/i.test(line))continue;
+ const flush=()=>{if(cur&&cur.question_text.trim())qs.push(cur);cur=null};
+ const appendLine=line=>{
+  if(!cur)return;
+  const answer=line.match(/(?:उत्तर|सही\s*उत्तर|answer|ans)\s*[-:：.]?\s*\(?\s*([A-Dकखगघ])\s*\)?/i);
+  if(answer)cur.correct_option=(map[answer[1].toUpperCase()]||map[answer[1]]||'').toUpperCase();
+  const clean=line.replace(/(?:उत्तर|सही\s*उत्तर|answer|ans)\s*[-:：.]?\s*\(?\s*[A-Dकखगघ]\s*\)?/ig,' ').trim();
+  const optionRe=/(?:^|\s|\|)\(?\s*([A-Dकखगघ])\s*[\).:：-]\s*/gi;
+  const matches=[...clean.matchAll(optionRe)];
+  if(!matches.length){if(clean)cur.question_text+=' '+clean;return}
+  const prefix=clean.slice(0,matches[0].index).trim();
+  if(prefix)cur.question_text+=' '+prefix;
+  for(let i=0;i<matches.length;i++){
+   const key=map[matches[i][1].toUpperCase()]||map[matches[i][1]];
+   const valueStart=matches[i].index+matches[i][0].length;
+   const valueEnd=i+1<matches.length?matches[i+1].index:clean.length;
+   const value=clean.slice(valueStart,valueEnd).replace(/\s+/g,' ').trim();
+   if(key&&value)cur['option_'+key]=value;
+  }
+ };
+ for(const raw of lines){
+  const line=raw.replace(/^[-|]+/,'').trim();
+  if(/^=====|^Scanned with CamScanner/i.test(line))continue;
   if(/^(?:(?:उत्तर\s*कुंजी|उत्तरमाला)(?:\s|$)|(?:answer\s*key|answers?)\b)/i.test(line)){flush();inKey=true;continue}
-  if(inKey){const re=/(\d{1,3})\s*[.)\-:：]?\s*([A-Dकखगघ])/gi;let m;while((m=re.exec(line))!==null){const k=map[m[2].toUpperCase()]||map[m[2]];if(k)answerKey[Number(m[1])]=k.toUpperCase()}continue}
-  let m=line.match(/^(?:प्रश्न\s*)?([0-9Il|]{1,3})\s*[.,)।:-]\s*(.+)$/i);
-  if(m){const n=Number(m[1].replace(/[Il|]/g,'1'));if(n>=1&&n<=200){flush();cur=blank();cur._number=n;cur.question_text=m[2];continue}}
-  if(!cur)continue;
-  m=line.match(/^\(?\s*([A-Dकखगघ])\s*[).:：-]\s*(.+)$/i);
-  if(m){const k=map[m[1].toUpperCase()]||map[m[1]];if(k)cur['option_'+k]=m[2];continue}
-  m=line.match(/^(?:उत्तर|सही उत्तर|answer|ans)\s*[:：.-]?\s*([A-Dकखगघ])/i);
-  if(m){cur.correct_option=(map[m[1].toUpperCase()]||map[m[1]]||'').toUpperCase();continue}
-  cur.question_text+=' '+line;
+  if(inKey){
+   const re=/(\d{1,3})\s*[.)\-:：]?\s*([A-Dकखगघ])/gi;let m;
+   while((m=re.exec(line))!==null){const key=map[m[2].toUpperCase()]||map[m[2]];if(key)answerKey[Number(m[1])]=key.toUpperCase()}
+   continue;
+  }
+  const m=line.match(/^(?:प्रश्न\s*)?([0-9Il|]{1,3})(?:\s*[.,)।:-]\s*|\s+)(\S.*)$/i);
+  if(m){
+   const n=Number(m[1].replace(/[Il|]/g,'1'));
+   if(n>=1&&n<=200){
+    flush();cur=blank();cur._number=n;appendLine(m[2]);continue;
+   }
+  }
+  appendLine(line);
  }
  flush();
  for(const q of qs){if(!q.correct_option&&answerKey[q._number])q.correct_option=answerKey[q._number];delete q._number}
