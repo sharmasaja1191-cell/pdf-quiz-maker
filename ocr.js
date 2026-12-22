@@ -7,6 +7,8 @@ window.readPdfWithOcr = async function(file, onProgress) {
   const worker = await Tesseract.createWorker("hin+eng", 1, {
     logger: m => { if (m.status === "recognizing text" && onProgress) onProgress(Math.round((m.progress || 0) * 100)); }
   });
+  // Each crop is a single column; this mode avoids auto-layout reordering.
+  await worker.setParameters({ tessedit_pageseg_mode: "6" });
   const pages = [];
   try {
     for (let i = 1; i <= Math.min(pdf.numPages, 200); i++) {
