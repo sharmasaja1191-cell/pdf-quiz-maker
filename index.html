@@ -11,7 +11,7 @@ const app=document.getElementById('app'),topRight=document.getElementById('topRi
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const code=new URL(location.href).searchParams.get('quiz'),link=c=>location.origin+location.pathname+'?quiz='+encodeURIComponent(c);
 let user=null,qs=[],editId=null,pdfFile=null,pdfText='',stuQuiz=null,stuQs=[],answers={},stuName='',submitted=false,timer=null;
-const blank=()=>({question_text:'',question_text_en:'',option_a:'',option_b:'',option_c:'',option_d:'',option_a_en:'',option_b_en:'',option_c_en:'',option_d_en:'',correct_option:'A',explanation:''});
+const blank=()=>({question_text:'',question_text_en:'',option_a:'',option_b:'',option_c:'',option_d:'',option_a_en:'',option_b_en:'',option_c_en:'',option_d_en:'',correct_option:'',explanation:''});
 function say(x){alert(x)}
 async function copy(x){try{await navigator.clipboard.writeText(x);say('लिंक copy हो गया।')}catch(_){say('लिंक को दबाकर copy करें:\n'+x)}}
 function busy(b,on,t){if(!b)return;if(on){b.disabled=true;b.dataset.old=b.textContent;b.textContent=t||'कृपया प्रतीक्षा करें…'}else{b.disabled=false;if(b.dataset.old)b.textContent=b.dataset.old}}
@@ -55,9 +55,29 @@ if(scanned){$('pdfstatus').textContent='Scanned pages detected · Hindi + Englis
 return a.join('\n').slice(0,180000);
 }
 function extractOriginalMcqs(source){
- const lines=String(source||'').replace(/\r/g,'\n').split('\n').map(x=>x.trim()).filter(Boolean);const qs=[];let cur=null;const map={'A':'a','B':'b','C':'c','D':'d','क':'a','ख':'b','ग':'c','घ':'d'};const flush=()=>{if(cur&&cur.question_text&&['a','b','c','d'].every(k=>cur['option_'+k]))qs.push(cur);cur=null};
- for(let line of lines){let m=line.match(/^(?:प्रश्न\s*)?(\d{1,3})\s*[.)।:-]\s*(.+)$/i);if(m){flush();cur=blank();cur.question_text=m[2];continue}if(!cur)continue;m=line.match(/^\(?\s*([A-Dकखगघ])\s*[).:：-]\s*(.+)$/i);if(m){const k=map[m[1]];if(k)cur['option_'+k]=m[2];continue}m=line.match(/^(?:उत्तर|सही उत्तर|answer|ans)\s*[:：.-]?\s*([A-Dकखगघ])/i);if(m){cur.correct_option=map[m[1]]?.toUpperCase()||'';continue}cur.question_text+=' '+line}
- flush();return qs;
+ const lines=String(source||'').replace(/\r/g,'\n').split('\n').map(x=>x.trim()).filter(Boolean);
+ const qs=[],answerKey={},map={'A':'a','B':'b','C':'c','D':'d','क':'a','ख':'b','ग':'c','घ':'d'};
+ let cur=null,inKey=false;
+ const flush=()=>{if(cur&&cur.question_text&&['a','b','c','d'].every(k=>cur['option_'+k]))qs.push(cur);cur=null};
+ for(const line of lines){
+  if(/^(?:उत्तर\s*कुंजी|उत्तरमाला|answer\s*key|answers?)\b/i.test(line)){flush();inKey=true;continue}
+  if(inKey){
+   const re=/(\d{1,3})\s*[.)\-:：]?\s*([A-Dकखगघ])/gi;let m;
+   while((m=re.exec(line))!==null){const k=map[m[2].toUpperCase()]||map[m[2]];if(k)answerKey[Number(m[1])]=k.toUpperCase()}
+   continue;
+  }
+  let m=line.match(/^(?:प्रश्न\s*)?(\d{1,3})\s*[.)।:-]\s*(.+)$/i);
+  if(m){flush();cur=blank();cur._number=Number(m[1]);cur.question_text=m[2];continue}
+  if(!cur)continue;
+  m=line.match(/^\(?\s*([A-Dकखगघ])\s*[).:：-]\s*(.+)$/i);
+  if(m){const k=map[m[1].toUpperCase()]||map[m[1]];if(k)cur['option_'+k]=m[2];continue}
+  m=line.match(/^(?:उत्तर|सही उत्तर|answer|ans)\s*[:：.-]?\s*([A-Dकखगघ])/i);
+  if(m){cur.correct_option=(map[m[1].toUpperCase()]||map[m[1]]||'').toUpperCase();continue}
+  cur.question_text+=' '+line;
+ }
+ flush();
+ for(const q of qs){if(!q.correct_option&&answerKey[q._number])q.correct_option=answerKey[q._number];delete q._number}
+ return qs;
 }
 async function generate(){
  if(!pdfFile||!pdfText)return say('पहले PDF upload करें।');if(!$('title').value.trim())return say('Quiz title लिखें।');const b=$('generate');busy(b,true,'मूल प्रश्न पहचान रहा है…');$('genmsg').classList.remove('hidden');$('genmsg').textContent='PDF में मौजूद मूल प्रश्न और विकल्प निकाले जा रहे हैं…';try{const all=extractOriginalMcqs(pdfText);if(!all.length)throw Error('मूल MCQ संरचना पहचान नहीं पाई। साफ PDF या पेज फोटो इस्तेमाल करें।');const count=Number($('count').value);qs=all.slice(0,count);renderEditor();$('genmsg').textContent=qs.length+' मूल MCQ निकले। सही उत्तर PDF में स्पष्ट रूप से न मिला हो तो editor में सही विकल्प स्वयं चुनें। कोई उत्तर अनुमान से नहीं भरा जाएगा।';}catch(e){$('genmsg').textContent=e.message;$('genmsg').classList.add('error')}finally{busy(b,false)}
@@ -67,7 +87,7 @@ $('qcount').textContent=qs.length+' Questions';
 if(!qs.length){$('editor').innerHTML='<p class="notice">PDF से AI Quiz बनाएं या Add Question दबाएं।</p>';return}
 $('editor').innerHTML=qs.map((q,i)=>{
 let opt=['a','b','c','d'].map(v=>'<div class="qopt"><label>Option '+v.toUpperCase()+'</label><input data-i="'+i+'" data-f="option_'+v+'" value="'+esc(q['option_'+v])+'"><label>English option</label><input data-i="'+i+'" data-f="option_'+v+'_en" value="'+esc(q['option_'+v+'_en'])+'"></div>').join('');
-return '<article class="qcard"><div class="row"><b>Question '+(i+1)+'</b><button class="red" data-del="'+i+'">Delete</button></div><label>प्रश्न / Main Question</label><textarea data-i="'+i+'" data-f="question_text">'+esc(q.question_text)+'</textarea><label>English Translation</label><textarea data-i="'+i+'" data-f="question_text_en">'+esc(q.question_text_en)+'</textarea><div class="qopts">'+opt+'</div><label>Correct Option</label><select data-i="'+i+'" data-f="correct_option"><option>A</option><option>B</option><option>C</option><option>D</option></select><label>Explanation</label><textarea data-i="'+i+'" data-f="explanation">'+esc(q.explanation)+'</textarea></article>';
+return '<article class="qcard"><div class="row"><b>Question '+(i+1)+'</b><button class="red" data-del="'+i+'">Delete</button></div><label>प्रश्न / Main Question</label><textarea data-i="'+i+'" data-f="question_text">'+esc(q.question_text)+'</textarea><label>English Translation</label><textarea data-i="'+i+'" data-f="question_text_en">'+esc(q.question_text_en)+'</textarea><div class="qopts">'+opt+'</div><label>Correct Option</label><select data-i="'+i+'" data-f="correct_option"><option value="">-- सही उत्तर चुनें --</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select><label>Explanation</label><textarea data-i="'+i+'" data-f="explanation">'+esc(q.explanation)+'</textarea></article>';
 }).join('');
 document.querySelectorAll('[data-i][data-f="correct_option"]').forEach(x=>x.value=qs[Number(x.dataset.i)].correct_option);
 document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{readEditor();qs.splice(Number(b.dataset.del),1);renderEditor()});
@@ -76,6 +96,7 @@ function readEditor(){document.querySelectorAll('[data-i][data-f]').forEach(x=>{
 async function saveQuiz(publish){
 readEditor();const title=$('title').value.trim();if(!title||!qs.length)return say('Quiz title और कम-से-कम एक प्रश्न जरूरी है।');
 if(qs.some(q=>!q.question_text.trim()||['a','b','c','d'].some(v=>!q['option_'+v].trim())))return say('हर प्रश्न और चारों विकल्प भरें।');
+if(qs.some(q=>!['A','B','C','D'].includes(String(q.correct_option||'').toUpperCase())))return say('हर प्रश्न का सही उत्तर चुनें। Answer Key न मिले तो Publish से पहले स्वयं जाँचकर चुनें।');
 const time=$('time').value.trim(),b=publish?$('publish'):$('draft');busy(b,true,'Saving…');
 try{
 const r=await db.rpc('save_teacher_quiz',{p_quiz_id:editId,p_title:title,p_description:$('desc').value.trim(),p_language:$('lang').value,p_time_limit_minutes:time?Number(time):null,p_questions:qs,p_publish:publish});
