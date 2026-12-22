@@ -65,7 +65,7 @@ function extractOriginalMcqs(source){
  let cur=null,inKey=false;
  const flush=()=>{if(cur&&cur.question_text&&['a','b','c','d'].every(k=>cur['option_'+k]))qs.push(cur);cur=null};
  for(const line of lines){
-  if(/^(?:उत्तर\s*कुंजी|उत्तरमाला|answer\s*key|answers?)\b/i.test(line)){flush();inKey=true;continue}
+  if(/^(?:(?:उत्तर\s*कुंजी|उत्तरमाला)(?:\s|$)|(?:answer\s*key|answers?)\b)/i.test(line)){flush();inKey=true;continue}
   if(inKey){
    const re=/(\d{1,3})\s*[.)\-:：]?\s*([A-Dकखगघ])/gi;let m;
    while((m=re.exec(line))!==null){const k=map[m[2].toUpperCase()]||map[m[2]];if(k)answerKey[Number(m[1])]=k.toUpperCase()}
