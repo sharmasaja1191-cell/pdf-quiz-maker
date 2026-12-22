@@ -29,7 +29,7 @@ window.readPdfWithOcr = async function(file, onProgress) {
         const ink = new Uint32Array(w);
         const stride = Math.max(1, Math.floor(h / 900));
         for (let y = 0; y < h; y += stride) {
-          for (let x = x0; x < x1; x += 2) {
+          for (let x = x0; x < x1; x++) {
             const k = (y * w + x) * 4;
             if (pixels[k] < 175 && pixels[k + 1] < 175 && pixels[k + 2] < 175) ink[x]++;
           }
@@ -58,7 +58,7 @@ window.readPdfWithOcr = async function(file, onProgress) {
           const result = await worker.recognize(canvas);
           chunks.push(result.data.text || "");
         }
-        text = chunks.join("\\n");
+        text = chunks.join("\n");
         canvas.width = 1; canvas.height = 1;
       }
       pages.push("===== PAGE " + i + " =====\n" + text);
