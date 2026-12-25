@@ -41,7 +41,9 @@ select:focus,input:focus,textarea:focus{
 .headline p{font-size:19px;font-style:italic;font-weight:600;margin:5px 0 0;color:#1c355f}
 .top-actions{display:flex;align-items:center;gap:11px}
 .medium-top{border:1px solid #c7d7ed;background:#e8f0fb;color:#132e58;padding:12px 17px;min-width:155px;font-weight:800;font-size:14px;line-height:1.35}
-.medium-top.active{background:#0968f3;color:#fff;border-color:#0968f3}
+.medium-top.active{background:#0968f3!important;color:#fff!important;border-color:#0968f3!important;box-shadow:inset 0 -4px 0 #ffd447}
+.medium-switch button.active{background:#0968f3!important;color:#fff!important;border-color:#0968f3!important;box-shadow:inset 0 -4px 0 #ffd447}
+.medium-switch button:not(.active){background:#e8effb;color:#132d57}
 .top-divider{height:48px;width:1px;background:#c8d5e8}
 .profile{display:flex;align-items:center;gap:10px;padding-left:10px;font-size:14px;font-weight:800;white-space:nowrap}
 .avatar{width:43px;height:43px;background:#dbe7f7;border-radius:50%;display:grid;place-items:center;font-size:23px}
@@ -266,10 +268,11 @@ const navItems=[
 ];
 function shell(){
  history.replaceState({aiQuizMasterView:'dashboard'},'',location.href);
- $('app').innerHTML='<div class="app"><aside class="sidebar"><div class="logo"><div class="trophy">🏆</div><div><div class="logo-title">AI Quiz <span>Master</span></div><div class="logo-sub">Bihar Board Class 10</div><div class="gold-rule"></div></div></div><nav class="nav">'+navItems.map(n=>'<button data-nav="'+n[0]+'"><span class="ico">'+n[1]+'</span>'+n[2]+'</button>').join('')+'<button id="logout"><span class="ico">⇥</span>Logout</button></nav><div class="side-promo">🎓<br>Learn · Practice · Excel<small>Powered by AI</small></div></aside><main class="main"><header class="topbar"><div class="headline"><h1>AI Quiz Master – Bihar Board Class 10</h1><p>Smart Quiz Generator for Urdu & Non-Urdu Medium</p></div><div class="top-actions"><button class="medium-top" id="topUrdu">اردو میڈیم<br>Urdu Medium</button><div class="top-divider"></div><button class="medium-top" id="topHindi">हिंदी (दोनों माध्यम)<br>Hindi (Both Medium)</button><div class="top-divider"></div><div class="profile"><span class="avatar">👤</span><span>Teacher ⌄</span></div></div></header><section id="page" class="content"></section></main></div>';
+ $('app').innerHTML='<div class="app"><aside class="sidebar"><div class="logo"><div class="trophy">🏆</div><div><div class="logo-title">AI Quiz <span>Master</span></div><div class="logo-sub">Bihar Board Class 10</div><div class="gold-rule"></div></div></div><nav class="nav">'+navItems.map(n=>'<button data-nav="'+n[0]+'"><span class="ico">'+n[1]+'</span>'+n[2]+'</button>').join('')+'<button id="logout"><span class="ico">⇥</span>Logout</button></nav><div class="side-promo">🎓<br>Learn · Practice · Excel<small>Powered by AI</small></div></aside><main class="main"><header class="topbar"><div class="headline"><h1>AI Quiz Master – Bihar Board Class 10</h1><p>Smart Quiz Generator for Urdu & Non-Urdu Medium</p></div><div class="top-actions"><button type="button" class="medium-top" id="topUrdu" aria-pressed="false">اردو میڈیم<br>Urdu Medium</button><div class="top-divider"></div><button type="button" class="medium-top" id="topHindi" aria-pressed="false">गैर-उर्दू माध्यम<br>Non-Urdu Medium</button><div class="top-divider"></div><div class="profile"><span class="avatar">👤</span><span>Teacher ⌄</span></div></div></header><section id="page" class="content"></section></main></div>';
  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
  $('logout').onclick=async()=>{await db.auth.signOut();user=null;authPage()};
- $('topUrdu').onclick=()=>setMedium('urdu');$('topHindi').onclick=()=>setMedium('non_urdu');
+ $('topUrdu').onclick=()=>setMedium('urdu');
+ $('topHindi').onclick=()=>setMedium('non_urdu');
  navigate('dashboard');
 }
 function navigate(next,options={}){
@@ -290,7 +293,25 @@ function addDashboardBack(){
  $('page').prepend(bar);
  $('dashboardBack').onclick=()=>navigate('dashboard');
 }
-function setMedium(next){medium=next;const opts=subjectsFor(medium);if(!opts.includes(subject))subject=opts[0];if(view==='dashboard')dashboardPage();else navigate('dashboard');$('topUrdu').classList.toggle('active',medium==='urdu');$('topHindi').classList.toggle('active',medium==='non_urdu')}
+function syncMediumUI(){
+ const urdu=medium==='urdu';
+ const topU=$('topUrdu'),topN=$('topHindi'),panelU=$('mediumUrdu'),panelN=$('mediumNonUrdu');
+ if(topU){topU.classList.toggle('active',urdu);topU.setAttribute('aria-pressed',String(urdu))}
+ if(topN){topN.classList.toggle('active',!urdu);topN.setAttribute('aria-pressed',String(!urdu))}
+ if(panelU){panelU.classList.toggle('active',urdu);panelU.setAttribute('aria-pressed',String(urdu))}
+ if(panelN){panelN.classList.toggle('active',!urdu);panelN.setAttribute('aria-pressed',String(!urdu))}
+}
+function setMedium(next){
+ if(next!=='urdu'&&next!=='non_urdu')return;
+ if(medium!==next){
+  medium=next;
+  const opts=subjectsFor(medium);
+  if(!opts.includes(subject))subject=opts[0];
+  chapter='';
+ }
+ if(view==='dashboard')dashboardPage();else navigate('dashboard');
+ syncMediumUI();
+}
 
 const chapterMaterialTypes={
  pdf_notes:{label:'PDF Notes',icon:'📕',description:'Chapter notes in PDF format'},
@@ -470,8 +491,9 @@ async function dashboardPage(){
  '</section><div class="two-col"><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">▣</span>Select Subject & Chapter</span></header><div class="panel-body"><div class="medium-switch"><button id="mediumUrdu">Urdu Medium</button><button id="mediumNonUrdu">Non-Urdu Medium</button></div><div class="select-row"><div><label>Select Subject:</label><select id="dashSubject"></select></div><div><label>Select Chapter:</label><input id="dashChapter" list="chapterList" placeholder="Choose or type chapter"><datalist id="chapterList"></datalist></div></div><label>Difficulty Level:</label><div class="difficulty">'+['easy','medium','hard','mixed'].map(v=>'<button data-difficulty="'+v+'">'+v[0].toUpperCase()+v.slice(1)+'</button>').join('')+'</div><div class="chapter-actions"><button id="generateQuiz" class="generate">▶ Generate Quiz</button><button id="openChapter" class="chapter-open">▣ Open Chapter Study Hub</button></div><p class="small" id="sourceLabel"></p></div></section><div><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">☷</span>Quick Actions</span></header><div class="panel-body"><div class="quick-grid"><button class="quick" id="addPdf"><span class="qico">📕</span><span>Add<br>PDF</span></button><button class="quick" id="addImage"><span class="qico">▧</span><span>Add<br>Image</span></button><button class="quick" id="addQuestions"><span class="qico">❔</span><span>Add<br>Questions</span></button><button class="quick import" id="importJson"><span class="qico">📥</span><span>Import<br>JSON</span></button></div></div></section><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">🏆</span>My Quizzes</span><button class="view-all" id="viewAll">View All →</button></header><div class="table-wrap"><table><thead><tr><th>#</th><th>Quiz Title</th><th>Subject</th><th>Questions</th><th>Created</th><th>Action</th></tr></thead><tbody id="recentRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div></section></div></div><section class="stats"><article class="stat students"><span class="sico">👥</span><div><strong id="statStudents">—</strong><span>Total Students</span></div></article><article class="stat quizzes"><span class="sico">✅</span><div><strong id="statQuizzes">—</strong><span>Quizzes Created</span></div></article><article class="stat accuracy"><span class="sico">▥</span><div><strong id="statAccuracy">—</strong><span>Avg. Accuracy</span></div></article><article class="stat rating"><span class="sico">⭐</span><div><strong id="statPublished">—</strong><span>Published Quizzes</span></div></article></section>';
  $('heroUpload').onclick=()=>chooseFile('all');$('heroCreate').onclick=()=>navigate('create');$('heroLibrary').onclick=()=>navigate('library');$('heroAnalytics').onclick=()=>navigate('analytics');
  $('addPdf').onclick=()=>chooseFile('pdf');$('addImage').onclick=()=>chooseFile('image');$('addQuestions').onclick=()=>{questions=[blankQuestion()];navigate('create')};$('importJson').onclick=()=>openImportModal();$('viewAll').onclick=()=>navigate('library');
- $('mediumUrdu').onclick=()=>{medium='urdu';const s=subjectsFor(medium);if(!s.includes(subject))subject=s[0];dashboardPage();$('topUrdu').classList.add('active');$('topHindi').classList.remove('active')};
- $('mediumNonUrdu').onclick=()=>{medium='non_urdu';const s=subjectsFor(medium);if(!s.includes(subject))subject=s[0];dashboardPage();$('topHindi').classList.add('active');$('topUrdu').classList.remove('active')};
+ $('mediumUrdu').onclick=()=>setMedium('urdu');
+ $('mediumNonUrdu').onclick=()=>setMedium('non_urdu');
+ syncMediumUI();
  const subj=$('dashSubject');subj.innerHTML=subjectsFor(medium).map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');subj.value=subjectsFor(medium).includes(subject)?subject:subjectsFor(medium)[0];
  subj.onchange=()=>subject=subj.value;$('dashChapter').value=chapter;$('dashChapter').oninput=()=>chapter=$('dashChapter').value;
  document.querySelectorAll('[data-difficulty]').forEach(b=>{b.classList.toggle('active',b.dataset.difficulty===difficulty);b.onclick=()=>{difficulty=b.dataset.difficulty;document.querySelectorAll('[data-difficulty]').forEach(x=>x.classList.toggle('active',x===b))}});
