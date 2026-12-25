@@ -13,46 +13,108 @@
 @media(max-width:680px){.detailOverlay{padding:7px}.detailPanel{margin:5px auto}.detailLayout,.detailSections{grid-template-columns:1fr;padding:13px}.galleryMain{height:280px}.detailInfo h1{font-size:21px}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.heroBadge{display:none}}
 @media(max-width:620px){.top{padding:14px 15px 24px}.hero{margin-top:24px}.hero h1{font-size:34px}.wrap{padding:0 13px;margin-top:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:145px}.pbody{padding:11px}.pbody h3{font-size:13px}.price{font-size:16px}.barRight .pill:first-child{display:none}.admin form{grid-template-columns:1fr}.admin .wide{grid-column:auto}}
+
+/* BoloBuy reference-dashboard refresh */
+:root{--navy:#08285f;--blue:#0757df;--orange:#ff8500;--bg:#f5f7fc;--line:#e4e8f0;--ink:#101828;--shadow:0 5px 18px #12264a12}
+body{background:#f4f6fb;color:var(--ink)}
+.top{background:#fff;color:var(--ink);padding:12px 22px 14px;border-bottom:1px solid #e7eaf0;position:sticky;top:0;z-index:15}
+.bar{max-width:none;gap:20px}.brand{font-size:32px;color:#0b2a61;white-space:nowrap}.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(140deg,#ffb22b,#ff7900);font-size:27px}
+.barRight{gap:8px}.pill{color:#172033;background:#f3f5f9;border:0;border-radius:22px;font-weight:750}.barRight .pill:last-child{background:#09285f;color:#fff}
+.hero{max-width:none;margin:10px auto 0;display:block;background:linear-gradient(105deg,#ffd51b,#ff9d00 62%,#ffc51a);border-radius:18px;min-height:155px;padding:18px 28px;position:relative;overflow:hidden;color:#10285b}
+.hero:after{content:"🛍️";position:absolute;right:6%;bottom:-25px;font-size:110px;opacity:.25}
+.eyebrow{color:#7d3100}.hero h1{font-size:clamp(27px,3vw,42px);color:#09265d;margin:2px 0 6px;max-width:760px}.hero p{color:#573400;font-weight:650}.heroBadge{display:none}
+.searchbox{position:absolute;right:24px;top:22px;margin:0;width:min(42%,520px);border-radius:28px;box-shadow:0 3px 12px #1827441c}.searchbox input{border-radius:25px}.searchbox button{border-radius:24px;background:#0757df}
+.appShell{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;max-width:1600px;margin:auto;padding:16px 18px 24px}
+.sidebar{background:#09285f;border-radius:16px;padding:12px 9px;color:white;align-self:stretch;min-height:610px;display:flex;flex-direction:column;gap:5px}
+.sideLink{border:0;background:transparent;color:#eaf1ff;text-align:left;padding:12px 13px;border-radius:12px;font-weight:750;display:flex;align-items:center;gap:12px;font-size:14px}
+.sideLink span{font-size:19px;width:23px;text-align:center}.sideLink.active,.sideLink:hover{background:#ff8500;color:#fff}
+.mainContent{min-width:0}.wrap{max-width:none;margin:0;padding:0}
+.sectionHead{margin:15px 0 10px;align-items:center}.sectionHead h2{font-size:19px;color:#14284b}.sectionHead p{display:none}
+.platforms{gap:9px;margin:10px 0 14px}.filter{border-radius:22px;padding:9px 17px;font-weight:800;background:#fff}.filter[data-platform=amazon]{color:#0757a5}.filter[data-platform=flipkart]{color:#1b58c9}.filter[data-platform=meesho]{color:#d62d83}.filter.active{background:#0a55d8;color:#fff;border-color:#0a55d8}
+.categories{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;overflow:visible;padding:2px 0 8px}
+.cat{min-width:0;min-height:92px;text-align:center;border:0;border-radius:15px;background:#eaf1ff;padding:11px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.cat:before{font-size:28px}.cat[data-category="all"]:before{content:"✨"}.cat b{font-size:13px}.cat small{display:none}.cat.active{background:#dce8ff;outline:2px solid #8aaeff}
+#products{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.product{border-radius:15px;border:1px solid #dce1e9;box-shadow:0 2px 9px #14284b0d;position:relative}
+.photo{height:160px;background:#fff;position:relative}.photo img{padding:8px}.pbody{padding:11px 12px}.platform{display:none}.pbody h3{font-size:14px;min-height:38px;margin:2px 0 7px}.price{font-size:18px;color:#0757b8}.deal{position:absolute;top:8px;right:8px;background:#12a94b;color:#fff;padding:5px 8px;border-radius:9px;font-size:12px}
+.cardActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.cardActions button{margin:0;border:0;border-radius:9px;padding:9px 5px;font-size:13px;font-weight:850}.viewBtn{background:#0757df;color:#fff}.buy{background:#ff8500;color:#fff}
+.trustStrip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0;background:#eef1ff;border-radius:15px;padding:12px}.trustItem{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:750;color:#1a2b4d}.trustItem b{font-size:24px}
+.mobileNav{display:none}.note{margin-top:10px}.admin{margin-top:18px}
+.footer{background:#08285f}
+@media(max-width:900px){.appShell{grid-template-columns:1fr;padding:12px}.sidebar{display:none}.categories{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{min-height:145px}.searchbox{position:relative;top:auto;right:auto;width:100%;margin-top:13px}.hero:after{right:4%;font-size:75px}.trustStrip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.top{padding:9px 12px 12px}.bar{gap:8px;flex-wrap:wrap}.brand{font-size:24px}.mark{width:38px;height:38px;font-size:22px}.barRight{margin-left:auto}.barRight .pill{padding:7px 10px;font-size:11px}.hero{margin-top:9px;padding:14px 15px;min-height:0}.hero h1{font-size:25px;max-width:75%}.hero p{font-size:12px;max-width:75%}.hero:after{font-size:62px;right:1%;bottom:3px}.searchbox{margin-top:12px}.appShell{padding:8px 10px 82px}.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.cat{min-height:78px;padding:7px 3px}.cat:before{font-size:24px}.cat b{font-size:11px}.platforms{gap:6px}.filter{padding:8px 12px;font-size:11px}#products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:130px}.pbody{padding:9px}.pbody h3{font-size:12px;min-height:34px}.price{font-size:15px}.cardActions{gap:5px}.cardActions button{font-size:11px;padding:8px 3px}.trustStrip{grid-template-columns:repeat(2,1fr);padding:9px}.trustItem{font-size:10px;gap:5px}.trustItem b{font-size:19px}.mobileNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dce1e9;z-index:20;padding:7px 3px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 15px #14284b12}.mobileNav button{border:0;background:transparent;color:#273246;font-size:10px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:2px}.mobileNav button span{font-size:19px}.mobileNav button.active{color:#0757df}}
+
 </style>
 </head>
 <body>
 <header class="top">
- <div class="bar"><div class="brand"><span class="mark">🛍</span> BoloBuy</div><div class="barRight"><button class="pill" id="languageToggle" type="button">हिन्दी</button><button class="pill" id="installBtn" hidden>Install App</button><button class="pill" id="adminToggle">Admin</button></div></div>
- <div class="hero"><div><div class="eyebrow">Shop smarter • Save more</div><h1>Great finds.<br>Better prices.</h1><p>Explore products from popular shopping platforms in one simple place.</p><div class="searchbox"><input id="search" placeholder="Search mobiles, fashion, home essentials…"><button id="searchBtn">Search</button></div></div><div class="heroBadge"><strong>One place to discover deals</strong><span>Compare listings, explore categories and shop directly on the original retailer's website.</span></div></div>
-</header>
-<main class="wrap">
- <div class="sectionHead"><div><h2>Shop by platform</h2><p>Choose where you want to browse</p></div></div>
- <div class="platforms" id="platformFilters"><button class="filter active" data-platform="all">All stores</button><button class="filter" data-platform="trending">🔥 Trending</button><button class="filter" data-platform="amazon">Amazon</button><button class="filter" data-platform="flipkart">Flipkart</button><button class="filter" data-platform="meesho">Meesho</button></div>
- <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
- <div class="categories" id="categories"><button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button></div>
- <div class="sectionHead"><div><h2 id="productsTitle">Latest products</h2><p id="productCount">Loading products…</p></div><select id="sort" class="filter"><option value="new">Latest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
- <div class="grid" id="products"><div class="empty"><b>Connecting to BoloBuy…</b>Please wait a moment.</div></div>
- <p class="note">Affiliate disclosure: BoloBuy may earn a commission when you buy through qualifying links, at no additional cost to you. Prices and availability are controlled by the retailer and may change.</p>
- <section class="admin hidden" id="adminPanel">
-  <div class="adminHead"><h2>Admin workspace</h2><button class="secondary hidden" id="signOut">Sign out</button></div>
-  <div id="loginBox"><p class="status">Sign in with the administrator account to manage listings. Admin access must first be enabled for your account.</p><form id="loginForm"><input class="wide" type="email" id="email" placeholder="Admin email" required><input class="wide" type="password" id="password" placeholder="Password" required><button class="primary wide" type="submit">Sign in</button></form><div class="status" id="loginStatus"></div></div>
-  <div id="adminTools" class="hidden">
-   <p class="status">Add a product with its approved affiliate link. Never paste secret API keys here.</p>
-   <form id="productForm">
-    <input id="pTitle" placeholder="Product title" required>
-    <select id="pPlatform"><option value="amazon">Amazon</option><option value="flipkart">Flipkart</option><option value="meesho">Meesho</option><option value="other">Other</option></select>
-    <input id="pPrice" type="number" min="0" step=".01" placeholder="Current price (INR)">
-    <input id="pOriginal" type="number" min="0" step=".01" placeholder="Original price (INR)">
-    <select id="pCategory"><option value="">Select category</option></select>
-    <input id="pImage" type="url" placeholder="Main image URL"><input id="pGallery" class="wide" placeholder="Extra 1–4 image URLs (comma separated)"><input id="pVideo" class="wide" type="url" placeholder="Product video URL (MP4 or YouTube)"><textarea id="pDescription" class="wide" rows="3" placeholder="Full product description"></textarea><textarea id="pSpecs" class="wide" rows="3" placeholder="Specifications JSON e.g. Color and Warranty"></textarea>
-    <input id="pProductUrl" class="wide" type="url" placeholder="Original product URL" required>
-    <input id="pAffiliateUrl" class="wide" type="url" placeholder="Your approved affiliate URL" required>
-    <input id="pExternal" placeholder="Platform product ID (optional)">
-    <input id="pCommission" type="number" min="0" step=".001" placeholder="Commission % (optional)">
-    <label class="wide" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:700"><input id="pFeatured" type="checkbox" style="width:18px;height:18px"> <span id="featuredLabel">🔥 Feature this product in Trending</span></label>
-    <button class="primary wide" type="submit">Save product</button>
-   </form>
-   <div class="status" id="saveStatus"></div>
-   <div class="adminHead" style="margin-top:22px"><h2 id="manageTrendingTitle">Manage Trending products</h2></div><div id="adminProductManager" class="status">Loading product controls…</div>
-   <div class="status">Automatic imports: connector slots are prepared in the backend plan. They will be switched on after each retailer approves your affiliate account and provides its supported API/feed credentials.</div>
+ <div class="bar">
+  <div class="brand"><span class="mark">🛍️</span><span>Bolo<span style="color:#f27b00">Buy</span></span></div>
+  <div class="barRight">
+   <button class="pill" id="languageToggle" type="button">हिन्दी</button>
+   <button class="pill" id="installBtn" hidden>Install App</button>
+   <button class="pill" id="adminToggle">Admin</button>
   </div>
- </section>
-</main>
+ </div>
+ <div class="hero">
+  <div class="eyebrow">Today's special savings</div><h1>Great finds. Better prices.</h1>
+  <p>Big deals, limited-time offers — discover more and save every day.</p>
+  <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search" style="margin-left:5px">🎙️</button></div>
+ </div>
+</header>
+<div class="appShell">
+ <aside class="sidebar">
+  <button class="sideLink active" data-nav="home"><span>⌂</span>Home</button>
+  <button class="sideLink" data-nav="categories"><span>▦</span>Categories</button>
+  <button class="sideLink" data-nav="search"><span>⌕</span>Search</button>
+  <button class="sideLink" data-nav="offers"><span>％</span>Offers</button>
+  <button class="sideLink" data-nav="wishlist"><span>♥</span>Wishlist</button>
+  <button class="sideLink" data-nav="cart"><span>🛒</span>Cart</button>
+  <button class="sideLink" data-nav="orders"><span>▣</span>Orders & Tracking</button>
+  <button class="sideLink" data-nav="compare"><span>⚖</span>Compare</button>
+  <button class="sideLink" data-nav="voice"><span>🎙</span>Voice Search</button>
+  <button class="sideLink" data-nav="language"><span>◎</span>Language</button>
+  <button class="sideLink" data-nav="help"><span>?</span>Help Centre</button>
+  <button class="sideLink" data-nav="account"><span>●</span>My Account</button>
+ </aside>
+ <main class="mainContent">
+  <main class="wrap">
+   <div class="sectionHead"><div><h2>Shop by platform</h2><p>Choose where you want to browse</p></div></div>
+   <div class="platforms" id="platformFilters"><button class="filter active" data-platform="all">All stores</button><button class="filter" data-platform="trending">🔥 Trending</button><button class="filter" data-platform="amazon">Amazon</button><button class="filter" data-platform="flipkart">Flipkart</button><button class="filter" data-platform="meesho">Meesho</button></div>
+   <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
+   <div class="categories" id="categories"><button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button></div>
+   <div class="sectionHead"><div><h2 id="productsTitle">Top deals</h2><p id="productCount">Loading products…</p></div><select id="sort" class="filter"><option value="new">Latest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+   <div class="grid" id="products"><div class="empty"><b>Connecting to BoloBuy…</b>Please wait a moment.</div></div>
+   <div class="trustStrip">
+    <div class="trustItem"><b>🙂</b><span>Easy language<br>Shop with ease</span></div><div class="trustItem"><b>🛡️</b><span>Secure shopping<br>Trusted retailers</span></div><div class="trustItem"><b>🚚</b><span>Track your order<br>Anytime, anywhere</span></div><div class="trustItem"><b>🟢</b><span>Need help?<br>Customer support</span></div>
+   </div>
+   <p class="note">Affiliate disclosure: BoloBuy may earn a commission when you buy through qualifying links, at no additional cost to you. Prices and availability are controlled by the retailer and may change.</p>
+   <section class="admin hidden" id="adminPanel">
+    <div class="adminHead"><h2>Admin workspace</h2><button class="secondary hidden" id="signOut">Sign out</button></div>
+    <div id="loginBox"><p class="status">Sign in with the administrator account to manage listings. Admin access must first be enabled for your account.</p><form id="loginForm"><input class="wide" type="email" id="email" placeholder="Admin email" required><input class="wide" type="password" id="password" placeholder="Password" required><button class="primary wide" type="submit">Sign in</button></form><div class="status" id="loginStatus"></div></div>
+    <div id="adminTools" class="hidden">
+     <p class="status">Add a product with its approved affiliate link. Never paste secret API keys here.</p>
+     <form id="productForm">
+      <input id="pTitle" placeholder="Product title" required><select id="pPlatform"><option value="amazon">Amazon</option><option value="flipkart">Flipkart</option><option value="meesho">Meesho</option><option value="other">Other</option></select>
+      <input id="pPrice" type="number" min="0" step=".01" placeholder="Current price (INR)"><input id="pOriginal" type="number" min="0" step=".01" placeholder="Original price (INR)">
+      <select id="pCategory"><option value="">Select category</option></select><input id="pImage" type="url" placeholder="Main image URL">
+      <input id="pGallery" class="wide" placeholder="Extra 1–4 image URLs (comma separated)"><input id="pVideo" class="wide" type="url" placeholder="Product video URL (MP4 or YouTube)">
+      <textarea id="pDescription" class="wide" rows="3" placeholder="Full product description"></textarea><textarea id="pSpecs" class="wide" rows="3" placeholder="Specifications JSON e.g. Color and Warranty"></textarea>
+      <input id="pProductUrl" class="wide" type="url" placeholder="Original product URL" required><input id="pAffiliateUrl" class="wide" type="url" placeholder="Your approved affiliate URL" required>
+      <input id="pExternal" placeholder="Platform product ID (optional)"><input id="pCommission" type="number" min="0" step=".001" placeholder="Commission % (optional)">
+      <label class="wide" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:700"><input id="pFeatured" type="checkbox" style="width:18px;height:18px"> <span id="featuredLabel">🔥 Feature this product in Trending</span></label>
+      <button class="primary wide" type="submit">Save product</button>
+     </form>
+     <div class="status" id="saveStatus"></div><div class="adminHead" style="margin-top:22px"><h2 id="manageTrendingTitle">Manage Trending products</h2></div><div id="adminProductManager" class="status">Loading product controls…</div>
+     <div class="status">Automatic imports require retailer approval and supported API/feed credentials.</div>
+    </div>
+   </section>
+  </main>
+ </main>
+</div>
+<nav class="mobileNav">
+ <button class="active" data-nav="home"><span>⌂</span>Home</button><button data-nav="categories"><span>▦</span>Categories</button><button data-nav="wishlist"><span>♥</span>Wishlist</button><button data-nav="orders"><span>▣</span>Orders</button><button data-nav="account"><span>●</span>My Account</button>
+</nav>
 <footer class="footer"><b>BoloBuy</b><br>Discover • Compare • Shop<br>We redirect you to the retailer to complete your purchase.</footer>
 <div id="detailOverlay" class="detailOverlay"><div class="detailPanel"><div class="detailTop"><h2 id="detailTitle">Product details</h2><button class="closeDetail" id="closeDetail">×</button></div><div class="detailLayout"><div><div class="galleryMain" id="detailGallery"></div><div class="thumbs" id="detailThumbs"></div></div><div class="detailInfo"><h1 id="detailInfoTitle"></h1><div class="detailPrice" id="detailPrice"></div><div id="detailOldPrice" class="detailMeta"></div><p id="detailDescription"></p><div class="detailActions"><button class="buyNow" id="detailBuy">Buy now ↗</button></div></div></div><div class="detailSections"><section class="detailCard"><h3>Full product details</h3><p id="detailDescriptionCopy"></p></section><section class="detailCard"><h3>Specifications</h3><div id="detailSpecs"></div></section></div></div></div><div id="toast" class="toast hidden"></div>
 <script>
@@ -81,6 +143,9 @@ function applyLanguage(){
  document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');renderProducts();
 }
 $('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage()});
+$('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang=currentLanguage==='hi'?'hi-IN':'en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='language'){$('languageToggle').click();return}if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
+
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2800)}
 function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(v){return v==null?'':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v))}
@@ -108,9 +173,9 @@ function renderProducts(){
  $('products').innerHTML=items.map(p=>{
  const image=p.image_url?'<img loading="lazy" src="'+safeText(p.image_url)+'" alt="'+safeText(p.title)+'" onerror="this.remove()">':'<span class="placeholder">🛍️</span>';
  const discount=p.price&&p.original_price&&p.original_price>p.price?Math.round((1-p.price/p.original_price)*100)+'% off':'';
- return '<article class="product"><div class="photo">'+image+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(p.title)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">'+discount+'</div>':'')+'<button class="buy" data-details="'+p.id+'">'+T('details')+'</button></div></article>'
+ return '<article class="product"><div class="photo">'+image+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(p.title)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">-'+discount.replace(' off','')+'</div>':'')+'<div class="cardActions"><button class="viewBtn" data-details="'+p.id+'">'+T('details')+'</button><button class="buy" data-buy="'+p.id+'">'+T('buy')+'</button></div></div></article>'
  }).join('');
- document.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>openProduct(btn.dataset.details)));
+ document.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>openProduct(btn.dataset.details)));document.querySelectorAll('[data-buy]').forEach(btn=>btn.addEventListener('click',()=>{const p=allProducts.find(x=>x.id===btn.dataset.buy);if(p)buyProduct(p)}));
 }
 function openProduct(id){
  const p=allProducts.find(x=>x.id===id);if(!p)return;
