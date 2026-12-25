@@ -9,6 +9,23 @@
 :root{--navy:#061c49;--navy2:#08265e;--blue:#0968f3;--green:#079b58;--purple:#6536d4;--orange:#fb8500;--ink:#10203d;--muted:#68758b;--line:#cbd8ec;--bg:#edf3fb;--white:#fff}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Devanagari",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
 button:disabled{opacity:.55;cursor:not-allowed}
+/* Persistent click feedback for every option and action */
+button.clicked-option,.btn.clicked-option,a.btn.clicked-option,[role="button"].clicked-option{
+ background:#ffe27a!important;color:#08234f!important;border-color:#d6a000!important;
+ outline:2px solid #d6a000!important;outline-offset:1px;
+ box-shadow:0 2px 0 #b98500!important;
+}
+button:focus-visible,.btn:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{
+ outline:2px solid #ffd447;outline-offset:2px;
+}
+select.changed-option,input.changed-option,textarea.changed-option{
+ background:#fff9df!important;border-color:#d6a000!important;
+ box-shadow:inset 4px 0 0 #e3b329!important;
+}
+select:focus,input:focus,textarea:focus{
+ background:#fffdf3;border-color:#d6a000;box-shadow:0 0 0 3px #e9bf4b33;
+}
+
 .app{min-height:100vh;display:grid;grid-template-columns:268px minmax(0,1fr)}
 .sidebar{background:linear-gradient(180deg,#061b46,#08275f);color:#fff;min-height:100vh;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
 .logo{min-height:242px;padding:22px 18px 18px;text-align:center;border-bottom:1px solid #234477;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -150,6 +167,21 @@ const app=document.getElementById('app'),picker=document.getElementById('sourceP
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateLabel=s=>s?new Date(s).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'—';
+// Keep the clicked option visibly highlighted. In mutually exclusive groups,
+// move the highlight to the most recently chosen option.
+const CLICK_GROUPS='.nav,.top-actions,.medium-switch,.difficulty,.quick-grid,.action-grid,.chapter-actions,.material-actions,.form-actions,.chapter-section-head,.panel-head';
+document.addEventListener('click',event=>{
+ const target=event.target.closest('button,a.btn,[role="button"]');
+ if(!target||target.disabled||target.getAttribute('aria-disabled')==='true')return;
+ const group=target.closest(CLICK_GROUPS);
+ if(group)group.querySelectorAll('.clicked-option').forEach(item=>item.classList.remove('clicked-option'));
+ target.classList.add('clicked-option');
+},true);
+document.addEventListener('change',event=>{
+ const target=event.target;
+ if(target.matches('select,input,textarea'))target.classList.add('changed-option');
+},true);
+
 const shareUrl=code=>location.origin+location.pathname+'?quiz='+encodeURIComponent(code);
 let user=null,view='dashboard',medium='urdu',subject='Urdu',chapter='',difficulty='easy';
 let selectedFile=null,questions=[],quizMeta={},quizCache=[],attemptCache=[],timer=null;
