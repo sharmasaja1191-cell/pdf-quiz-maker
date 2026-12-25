@@ -349,11 +349,13 @@ function setMedium(next){
 
 const chapterMaterialTypes={
  pdf_notes:{label:'PDF Notes',icon:'📕',description:'Chapter notes in PDF format'},
- short_qa:{label:'Short Question–Answer',icon:'✍️',description:'Short-answer practice and revision'},
- long_qa:{label:'Long Question–Answer',icon:'📚',description:'Detailed exam-style answers'},
+ short_qa:{label:'Important Short Questions',icon:'✍️',description:'Important short questions with exam-ready answers'},
+ long_qa:{label:'Important Long Questions',icon:'📚',description:'Important long questions with detailed exam-ready answers'},
  objective_questions:{label:'Objective Questions',icon:'❔',description:'MCQs and objective practice'},
  chapter_story_pdf:{label:'Complete Chapter / Full Story PDF',icon:'📖',description:'Upload the complete chapter story/textbook PDF (max 30 MB)'},
- exercise_solutions:{label:'Exercise Solutions',icon:'📝',description:'Chapter exercise questions with their verified solutions'}
+ exercise_solutions:{label:'Exercise Solutions',icon:'📝',description:'Chapter exercise questions with their verified solutions'},
+ previous_year_papers:{label:'Previous Year Question Papers',icon:'📄',description:'Upload previous-year board question papers as PDF (max 30 MB)'},
+ previous_year_solutions:{label:'Previous Year Paper Solutions',icon:'🧾',description:'Solutions for each previous-year question paper, kept separately by year/title'}
 };
 let chapterMaterialCache=[];
 function chapterPublicUrl(){
@@ -390,7 +392,7 @@ async function chapterHubPage(){
  chapterMaterialCache=m.data||[];
  const chapterQuizzes=q.filter(x=>x.medium===medium&&x.subject===subject&&x.chapter===chapter);
  $('page').innerHTML='<div class="chapter-student-head"><div class="small" style="color:#c7dcff">BIHAR BOARD · CLASS 10 · '+(medium==='urdu'?'URDU MEDIUM':'NON-URDU MEDIUM')+'</div><h1>'+esc(subject)+' · '+esc(chapter)+'</h1><p>इस chapter की पूरी कहानी की PDF, notes, exercise solutions, question answers, objective practice और quizzes एक ही जगह रखें।</p><div class="form-actions"><button class="btn" id="shareChapter">↗ Share Chapter with Students</button><button class="btn secondary" id="chapterCreateQuiz">＋ Create Quiz</button></div></div><div class="chapter-grid">'+
- chapterMaterialCard('pdf_notes',chapterMaterialCache)+chapterMaterialCard('chapter_story_pdf',chapterMaterialCache)+chapterMaterialCard('short_qa',chapterMaterialCache)+chapterMaterialCard('long_qa',chapterMaterialCache)+chapterMaterialCard('exercise_solutions',chapterMaterialCache)+chapterMaterialCard('objective_questions',chapterMaterialCache)+
+ chapterMaterialCard('chapter_story_pdf',chapterMaterialCache)+chapterMaterialCard('pdf_notes',chapterMaterialCache)+chapterMaterialCard('exercise_solutions',chapterMaterialCache)+chapterMaterialCard('short_qa',chapterMaterialCache)+chapterMaterialCard('long_qa',chapterMaterialCache)+chapterMaterialCard('objective_questions',chapterMaterialCache)+chapterMaterialCard('previous_year_papers',chapterMaterialCache)+chapterMaterialCard('previous_year_solutions',chapterMaterialCache)+
  '</div><section class="panel" style="margin-top:14px"><header class="panel-head"><span>📝 Chapter Quizzes</span><button class="view-all" id="newChapterQuiz">+ Create Quiz</button></header><div class="chapter-section-body">'+
  (chapterQuizzes.length?chapterQuizzes.map(q=>'<article class="material-item"><div class="material-item-top"><div><div class="material-item-title">'+esc(q.title)+'</div><div class="small">'+q.question_count+' questions · '+(q.is_published?'Published':'Draft')+'</div></div></div><div class="material-actions"><button class="btn secondary" data-share-quiz="'+esc(q.share_code)+'">Copy Quiz Link</button><button class="btn secondary" data-view="'+q.id+'">View</button></div></article>').join(''):'<div class="empty">इस chapter के लिए कोई quiz नहीं है।</div>')+
  '</div></section>';
@@ -407,7 +409,7 @@ async function chapterHubPage(){
 function createQuizForChapter(){questions=[];quizMeta={medium,subject,chapter,difficulty};navigate('create')}
 function addChapterMaterial(type){
  if(!chapter||!chapter.trim())return toast('Chapter चुनना जरूरी है।');
- if(type==='pdf_notes'||type==='chapter_story_pdf'){
+ if(['pdf_notes','chapter_story_pdf','previous_year_papers'].includes(type)){
   const input=document.createElement('input');input.type='file';input.accept='.pdf,application/pdf';input.style.display='none';document.body.appendChild(input);
   input.onchange=async()=>{
    const file=input.files&&input.files[0];input.remove();if(!file)return;
@@ -418,7 +420,7 @@ function addChapterMaterial(type){
    if(upload.error)return toast('PDF upload error: '+upload.error.message);
    const saved=await db.from('chapter_materials').insert({teacher_id:user.id,board:'Bihar Board',class_level:10,medium,subject,chapter,material_type:type,title:file.name,content:{},file_path:path,file_name:file.name,file_size_bytes:file.size,is_published:false});
    if(saved.error){await db.storage.from('quiz-pdfs').remove([path]);return toast('PDF record save error: '+saved.error.message)}
-   toast((type==='chapter_story_pdf'?'Complete Chapter PDF':'PDF Notes')+' draft में save हो गई। Publish करने पर students देख सकेंगे।');chapterHubPage();
+   toast((type==='chapter_story_pdf'?'Complete Chapter PDF':type==='previous_year_papers'?'Previous Year Question Paper':'PDF Notes')+' draft में save हो गई। Publish करने पर students देख सकेंगे।');chapterHubPage();
   };
   input.click();return;
  }
@@ -435,7 +437,7 @@ function addChapterMaterial(type){
  $('makeMaterialPrompt').onclick=async()=>{
   const prompt=isObjective?
    'You are preparing Bihar Board Class 10 '+(medium==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' '+subject+', chapter '+chapter+'. Use only the attached textbook/source. Preserve facts and terminology; do not invent. Create objective MCQs with four options. Include correct_option only when verified from the source or answer key; otherwise leave it empty. Return JSON only: {"questions":[{"question":"...","options":{"A":"...","B":"...","C":"...","D":"..."},"correct_option":"","explanation":""}]}.':
-   'You are preparing Bihar Board Class 10 '+(medium==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' '+subject+', chapter '+chapter+'. Use only the attached textbook/source. Preserve meaning and textbook terminology. '+(type==='short_qa'?'Create concise 2-mark short questions and answers.':type==='exercise_solutions'?'Solve every exercise question from the attached chapter exactly in its original order. Keep each exercise question wording intact and provide a clear step-by-step, textbook-aligned solution. Do not skip questions or invent answers.':'Create detailed 5-mark long questions and structured answers.')+' Do not invent facts. Return JSON only: {"items":[{"question":"...","answer":"..."}]}.';
+   'You are preparing Bihar Board Class 10 '+(medium==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' '+subject+', chapter '+chapter+'. Use only the attached textbook/source. Preserve meaning and textbook terminology. '+(type==='short_qa'?'Create concise 2-mark short questions and answers.':type==='exercise_solutions'?'Solve every exercise question from the attached chapter exactly in its original order. Keep each exercise question wording intact and provide a clear step-by-step, textbook-aligned solution. Do not skip questions or invent answers.':type==='previous_year_solutions'?'Solve every question from the attached previous-year Bihar Board paper. Preserve question numbering and order, include the paper year/title, and provide accurate step-by-step answers. Do not skip questions or invent answers.':'Create detailed 5-mark long questions and structured answers.')+' Do not invent facts. Return JSON only: {"items":[{"question":"...","answer":"..."}]}.';
   window.open('https://chatgpt.com/','_blank','noopener');
   try{await navigator.clipboard.writeText(prompt);toast('Prompt copied. Chapter source attach करके JSON response वापस paste करें।')}
   catch(e){$('chapterMaterialJson').value=prompt;toast('Prompt modal में रखा है; उसे copy करके ChatGPT में इस्तेमाल करें।')}
@@ -494,13 +496,15 @@ async function studentChapterPage(params){
  const rows=m.data||[],quizzes=q.data||[];
  const section=(title,icon,items,contentFn)=>'<section class="chapter-student-section"><h2>'+icon+' '+title+'</h2>'+(items.length?items.map(contentFn).join(''):'<p class="small">अभी कोई प्रकाशित सामग्री उपलब्ध नहीं है।</p>')+'</section>';
  $('publicChapterContent').innerHTML=
- section('PDF Notes','📕',rows.filter(x=>x.material_type==='pdf_notes'),x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><button class="btn secondary" data-public-pdf="'+x.id+'">Open PDF Notes</button></div>')+
- section('Complete Chapter / Full Story PDF','📖',rows.filter(x=>x.material_type==='chapter_story_pdf'),x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><button class="btn secondary" data-public-pdf="'+x.id+'">Open Complete Chapter PDF</button></div>')+
- section('Short Question–Answer','✍️',rows.filter(x=>x.material_type==='short_qa'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
- section('Long Question–Answer','📚',rows.filter(x=>x.material_type==='long_qa'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
+ section('Complete Chapter / Full Story PDF','📖',rows.filter(x=>x.material_type==='chapter_story_pdf'),x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><button class="btn secondary" data-public-pdf="'+x.id+'">Open Chapter PDF</button></div>')+
+ section('Chapter Notes','📕',rows.filter(x=>x.material_type==='pdf_notes'),x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><button class="btn secondary" data-public-pdf="'+x.id+'">Open Notes PDF</button></div>')+
+ section('Important Short Questions','✍️',rows.filter(x=>x.material_type==='short_qa'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
+ section('Important Long Questions','📚',rows.filter(x=>x.material_type==='long_qa'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
  section('Exercise Solutions','📝',rows.filter(x=>x.material_type==='exercise_solutions'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
  section('Objective Questions','❔',rows.filter(x=>x.material_type==='objective_questions'),x=>(x.content.questions||[]).map((a,i)=>'<details class="chapter-objective"><summary>Q'+(i+1)+'. '+esc(a.question)+'</summary>'+['A','B','C','D'].map(k=>'<p>'+k+'. '+esc(a.options[k])+'</p>').join('')+'<p class="small">Answer: '+esc(a.correct_option||'Not provided')+(a.explanation?' · '+esc(a.explanation):'')+'</p></details>').join(''))+
- '<section class="chapter-student-section"><h2>📝 Chapter Quiz</h2>'+(quizzes.length?quizzes.map(x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><p>'+x.question_count+' questions</p><a class="btn green" href="'+esc(shareUrl(x.share_code))+'">Start Quiz</a></div>').join(''):'<p class="small">अभी कोई published quiz उपलब्ध नहीं है।</p>')+'</section>';
+ section('Previous Year Question Papers','📄',rows.filter(x=>x.material_type==='previous_year_papers'),x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><button class="btn secondary" data-public-pdf="'+x.id+'">Open Question Paper PDF</button></div>')+
+ section('Previous Year Paper Solutions','🧾',rows.filter(x=>x.material_type==='previous_year_solutions'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>'+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
+ '<section class="chapter-student-section"><h2>📝 Quiz</h2>'+(quizzes.length?quizzes.map(x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><p>'+x.question_count+' questions</p><a class="btn green" href="'+esc(shareUrl(x.share_code))+'">Start Quiz</a></div>').join(''):'<p class="small">अभी कोई published quiz उपलब्ध नहीं है।</p>')+'</section>';
  document.querySelectorAll('[data-public-pdf]').forEach(b=>b.onclick=async()=>{const row=rows.find(x=>x.id===b.dataset.publicPdf);if(!row)return;const signed=await db.storage.from('quiz-pdfs').createSignedUrl(row.file_path,3600);if(signed.error)return toast('PDF open error: '+signed.error.message);window.open(signed.data.signedUrl,'_blank','noopener')});
 }
 function blankQuestion(){return {question_text:'',question_text_en:'',option_a:'',option_b:'',option_c:'',option_d:'',option_a_en:'',option_b_en:'',option_c_en:'',option_d_en:'',correct_option:'',explanation:''}}
