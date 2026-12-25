@@ -123,6 +123,61 @@ body{background:#f4f6fb;color:var(--ink)}
 .promoArt{display:none}
 @media(max-width:620px){.brandLogo{width:46px;height:46px;flex-basis:46px}.promoBanner{min-height:116px;background-position:center;padding:11px 13px}.promoText{max-width:72%}.promoText h1{font-size:23px}.promoText p{font-size:11px;padding:4px 8px;margin:4px 0}.promoText button{font-size:11px;padding:6px 12px;margin-top:3px}}
 
+
+/* BoloBuy exact-reference layout pass */
+:root{--navy:#08285f;--blue:#0757df;--orange:#ff8500;--ink:#111827;--bg:#f7f8fc;--line:#dfe4ed}
+html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sans Devanagari",system-ui,sans-serif}
+.top{height:98px;padding:8px 22px;background:#fff;position:relative;top:auto;z-index:10}
+.bar{height:100%;max-width:none;display:grid;grid-template-columns:370px minmax(260px,1fr) auto;gap:18px;align-items:center}
+.brand{font-size:38px;line-height:1;color:#0a2b63;gap:12px;letter-spacing:-1px}
+.brandLogo{width:74px;height:74px;object-fit:contain;flex:0 0 74px}
+.tagline{display:block;font-size:15px;text-align:center;color:#111827;margin-top:4px;font-weight:800}
+.top .searchbox{position:static;display:flex;align-items:center;margin:0;width:100%;max-width:600px;height:54px;border:2px solid #e0e3ea;border-radius:28px;padding:4px 6px;box-shadow:none}
+.top .searchbox input{padding:10px 15px;font-size:17px}.top .searchbox #searchBtn{display:none}
+.top .searchbox #voiceSearch{height:46px;border-radius:25px;padding:0 18px;background:#0757df;font-size:17px}
+.barRight{display:flex;align-items:center;gap:8px;margin-left:0;white-space:nowrap}
+.barRight .pill{border:0;background:#f1f3f8;color:#111827;border-radius:24px;padding:10px 13px;font-size:14px;font-weight:800}
+.barRight .accountPill{width:44px;height:44px;border-radius:50%;padding:0;font-size:21px}
+#adminToggle{display:none}#installBtn{display:none!important}
+.appShell{max-width:none;width:100%;margin:0;padding:0 10px 76px;display:grid;grid-template-columns:155px minmax(0,1fr);gap:14px;align-items:stretch}
+.sidebar{margin:0;min-height:638px;background:#09285f;border-radius:0 0 14px 14px;padding:10px 8px;display:flex;flex-direction:column;gap:4px}
+.sideLink{font-size:16px;line-height:1.15;padding:11px 10px;border-radius:11px;min-height:44px;gap:10px;color:#fff}
+.sideLink span{font-size:22px;width:24px;flex:0 0 24px}.sideLink.active,.sideLink:first-child{background:#ff8500;color:#fff}
+.mainContent{min-width:0}.wrap{max-width:none;margin:0;padding:0}
+.promoBanner{width:100%;max-width:none;height:170px;min-height:170px;margin:0 0 12px;border-radius:16px;background-image:url("assets/bolobuy-sale-banner.svg");background-size:cover;background-position:center;display:flex;align-items:center;padding:14px 30px}
+.promoText{max-width:70%;position:relative;z-index:2}.promoText small{display:none}
+.promoText h1{font-size:clamp(34px,3.8vw,56px);font-weight:950;line-height:1;margin:0 0 7px;color:#08285f}
+.promoText p{display:inline-block;background:#d71936;color:#fff;font-size:23px;font-weight:900;padding:5px 18px;margin:0 0 6px;transform:skew(-7deg)}
+.promoText button{display:block;background:#e51e38;color:#fff;border:0;border-radius:26px;padding:9px 26px;font-size:17px;font-weight:900;margin:auto}
+.sectionHead{display:none}
+.categories{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;padding:0 0 10px;overflow:visible}
+.cat{min-width:0;min-height:104px;height:104px;border:0;border-radius:16px;padding:8px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.cat:before{font-size:34px;line-height:1.05}.cat b{font-size:16px;line-height:1.1;color:#111}.cat small{display:none}
+.cat:nth-child(2){background:#e1efff}.cat:nth-child(3){background:#eeecff}.cat:nth-child(4){background:#fff0e4}.cat:nth-child(5){background:#dff3ff}.cat:nth-child(6){background:#ffe8f5}.cat:nth-child(7){background:#e5f8e5}.cat:nth-child(8){background:#fff0e5}.cat:nth-child(9){background:#ececff}
+.platforms{display:flex;gap:9px;flex-wrap:nowrap;margin:0 0 9px}
+.filter{font-size:16px;padding:8px 18px;border-radius:24px;border:0;background:#fff;font-weight:900}
+.filter[data-platform=amazon]{background:#0757c9;color:#fff}.filter[data-platform=flipkart]{background:#ffdf18;color:#1649a0}.filter[data-platform=meesho]{background:#f5c4e4;color:#111}.filter[data-platform=all]{background:#fff;color:#0757c9}.filter[data-platform=trending]{background:#08285f;color:#fff}
+.shopGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(270px,1fr);gap:10px;align-items:stretch}
+#products{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start}
+.product{border:1px solid #d6dce5;border-radius:15px;box-shadow:none;min-height:258px}
+.photo{height:130px;background:#fff}.photo img{padding:4px;object-fit:contain}
+.pbody{padding:8px 10px}.pbody h3{font-size:15px;min-height:20px;margin:2px 0 5px;color:#111}
+.price{font-size:20px;color:#0757b8}.old{font-size:13px}.prices{gap:7px}
+.deal{position:absolute;top:8px;right:8px;background:#10a94b;color:#fff;padding:5px 8px;border-radius:9px;font-size:14px;font-weight:900}
+.cardActions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.cardActions button{padding:8px 4px;border-radius:10px;font-size:15px;font-weight:900}
+.viewBtn{background:#0757df;color:#fff}.buy{background:#ff7900;color:#fff}
+.trendingRail{border:1px solid #d8deea;border-radius:14px;background:#fff;box-shadow:none;align-self:start}
+.trendHead{background:#09285f;padding:10px 12px;font-size:16px}.trendHead button{font-size:14px}
+.trendRow{padding:8px;min-height:62px}.trendThumb{width:62px;height:52px;flex-basis:62px}.trendInfo strong{font-size:13px}.trendInfo b{font-size:16px}
+.trendOffer{margin:8px;background:linear-gradient(110deg,#ffe72b,#ffb900);padding:14px;border-radius:12px}.trendOffer b{font-size:16px}.trendOffer button{font-size:14px}
+.trustStrip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0;padding:10px;background:#eef0ff;border-radius:14px}
+.trustItem{font-size:14px;gap:8px}.trustItem b{font-size:28px}.note{font-size:10px;margin:8px 0}
+.mobileNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:8px;right:8px;bottom:7px;height:66px;background:#fff;border:1px solid #d9deea;border-radius:15px;z-index:40;padding:4px 0;box-shadow:0 3px 15px #10285b18}
+.mobileNav button{font-size:13px;gap:0}.mobileNav button span{font-size:23px}.footer{display:none}
+@media(max-width:1150px){.bar{grid-template-columns:260px minmax(200px,1fr) auto;gap:9px}.brand{font-size:29px}.brandLogo{width:58px;height:58px;flex-basis:58px}.barRight .locationPill{display:none}.appShell{grid-template-columns:130px minmax(0,1fr);gap:10px}.sideLink{font-size:13px;padding:9px 7px}.shopGrid{grid-template-columns:minmax(0,2.5fr) minmax(220px,1fr)}.cat b{font-size:13px}}
+@media(max-width:820px){.top{height:auto;padding:8px 12px}.bar{display:grid;grid-template-columns:1fr auto;gap:7px}.brand{font-size:26px}.brandLogo{width:48px;height:48px;flex-basis:48px}.tagline{font-size:10px}.top .searchbox{grid-column:1/-1;grid-row:2;height:44px;max-width:none}.top .searchbox #voiceSearch{height:36px}.barRight .accountPill{display:none}.barRight .pill{font-size:11px;padding:7px 9px}.appShell{display:block;padding:8px 10px 86px}.sidebar{display:none}.promoBanner{height:125px;min-height:125px;padding:10px 12px;margin-bottom:8px}.promoText h1{font-size:clamp(22px,5vw,34px)}.promoText p{font-size:13px;padding:4px 9px}.promoText button{font-size:12px;padding:6px 14px}.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cat{height:83px;min-height:83px}.cat:before{font-size:26px}.cat b{font-size:12px}.platforms{overflow-x:auto}.filter{font-size:12px;padding:7px 12px}.shopGrid{grid-template-columns:1fr}.trendingRail{display:grid;grid-template-columns:1fr 1fr}.trendHead{grid-column:1/-1}#products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product{min-height:0}.photo{height:115px}.pbody h3{font-size:12px}.price{font-size:16px}.cardActions button{font-size:12px}.trustStrip{grid-template-columns:repeat(2,1fr)}.trustItem{font-size:11px}.mobileNav{left:0;right:0;bottom:0;height:63px;border-radius:0;border-left:0;border-right:0;border-bottom:0}}
+@media(max-width:480px){.brand{font-size:23px}.barRight{gap:3px}.barRight .pill{font-size:10px}.promoBanner{height:112px;min-height:112px}.promoText h1{font-size:22px}.promoText p{font-size:11px}.cat{height:76px;min-height:76px}.cat b{font-size:11px}.trendHead{font-size:13px}.trendRow{gap:6px}.trendThumb{width:46px;height:42px;flex-basis:46px}}
+
 </style>
 </head>
 <body>
