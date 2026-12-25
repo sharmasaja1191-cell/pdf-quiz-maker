@@ -1,243 +1,384 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#21145b"><title>AI Quiz Master · Bihar Board Class 10</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061c49">
+<title>AI Quiz Master – Bihar Board Class 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#101a32;--navy2:#172540;--ink:#172033;--muted:#68758b;--line:#dce2ea;--purple:#5b43c5;--green:#137a4a;--red:#b42318;--bg:#f2f5f9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Devanagari",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border-radius:0}.top{display:none}#app{max-width:none;margin:0;padding:0}
-.app-shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}.sidebar{background:var(--navy);color:#fff;padding:22px 15px;display:flex;flex-direction:column;gap:24px;min-height:100vh}
-.brandmark{font-size:21px;font-weight:800;padding:8px 10px 20px;border-bottom:1px solid #34435e}.brandmark small{display:block;font-size:10px;color:#aebbd0;font-weight:600;letter-spacing:1.2px;margin-top:7px}
-.side-caption{font-size:10px;letter-spacing:1.4px;color:#91a0b8;font-weight:800;padding:0 10px 7px}.side-nav{display:grid;gap:5px}
-.side-nav button{background:transparent;color:#d9e1ef;text-align:left;padding:12px 11px;border:1px solid transparent;font-size:13px;font-weight:700;margin:0}.side-nav button.active,.side-nav button:hover{background:#243557;border-color:#425578;color:white}
-.side-bottom{margin-top:auto;border-top:1px solid #34435e;padding:16px 10px;color:#b5c0d2;font-size:12px;line-height:1.65}
-.workspace{min-width:0}.workspace-top{background:#fff;border-bottom:1px solid var(--line);padding:15px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px}.workspace-top b{display:block;font-size:15px}.workspace-top span{font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:800}
-.content-inner{max-width:1450px;margin:0 auto;padding:24px 26px 44px}.page-banner{background:var(--navy2);color:#fff;padding:25px 27px;margin-bottom:18px;border-left:5px solid #8876e8}.page-banner .eyebrow{font-size:10px;letter-spacing:1.7px;color:#c7c2ff;font-weight:800}.page-banner h1{font-size:27px;line-height:1.25;margin:9px 0}.page-banner p{color:#d1d9e7;margin:0;line-height:1.6}
-.card,.hero,.qcard,.listitem{background:#fff;border:1px solid var(--line);border-radius:0;padding:18px;margin-bottom:14px;box-shadow:none}.card h2{margin:0 0 12px;font-size:18px}
-label{display:block;font-size:12px;font-weight:800;color:#344054;margin:9px 0 5px}input,select,textarea{display:block;width:100%;border:1px solid #bfc9d6;border-radius:0;padding:11px;background:#fff;color:var(--ink);margin:5px 0 10px;min-width:0}textarea{min-height:90px;resize:vertical}
-button,.btn,.button{display:inline-block;border:1px solid var(--purple);border-radius:0;padding:10px 14px;font-weight:800;background:var(--purple);color:#fff;text-decoration:none;margin:4px 3px 4px 0}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#fff;color:#43358f;border:1px solid #8c83c8}.green{background:var(--green);border-color:var(--green)}.red{background:#fff;color:var(--red);border-color:#e2a9a5}.full{width:100%}
-.actions{display:flex;gap:7px;flex-wrap:wrap}.notice{padding:12px 14px;border:1px solid #d7d0ff;background:#f4f2ff;color:#43358f;font-size:13px;line-height:1.55;margin:10px 0}.notice.ok{background:#ecfdf3;border-color:#a6e4bf;color:#067647}.notice.error{background:#fff1f0;border-color:#fecdca;color:#b42318}
-.pill{padding:5px 9px;background:#eef1f5;color:#475467;font-size:11px;font-weight:800}.published{background:#e7f8ee;color:#14743b}.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.grid,.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stats div{background:#fff;border:1px solid var(--line);padding:14px}.stats b{display:block;font-size:24px;color:#392b8e}.stats span,.small{font-size:12px;color:var(--muted)}
-.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.subject-tile{background:#fff;color:var(--ink);border:1px solid var(--line);padding:15px;text-align:left;display:flex;flex-direction:column;gap:7px;min-height:105px}.subject-tile:hover{border-color:var(--purple);background:#faf9ff}.subject-tile small{font-size:10px;color:var(--muted);letter-spacing:1px}.subject-tile b{font-size:15px}.subject-tile span{font-size:11px;color:var(--purple);margin-top:auto}
-.medium-switch{display:flex;gap:8px;flex-wrap:wrap}.medium-switch button{background:#fff;color:var(--ink);border:1px solid var(--line)}.medium-switch button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.filebox{border:2px dashed #9ba8bb;background:#f8f9fc;padding:18px 12px;margin:12px 0;text-align:center}.filebox input{border:0}.qcard,.listitem{padding:13px}.option{display:flex;gap:8px;align-items:center;border:1px solid #d0d5dd;padding:10px;margin:7px 0;font-weight:400}.option input{width:auto;margin:0}.option.correct{border-color:#16a34a;background:#dcfce7;color:#14532d}.option.wrong{border-color:#ef4444;background:#fee2e2;color:#991b1b}
-.score{text-align:center;font-size:32px;font-weight:800;color:#15803d;padding:16px}.studentbar{background:var(--navy);color:#fff;padding:14px;margin-bottom:12px}.timer{text-align:center;background:#f3f0ff;color:#4a25a8;padding:10px}.foot{text-align:center;color:#98a2b3;font-size:12px;padding:17px}.hidden{display:none}.narrow{max-width:470px;margin:28px auto}
-@media(max-width:900px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-inner{padding:18px}}
-@media(max-width:650px){.app-shell{grid-template-columns:1fr}.sidebar{min-height:auto;padding:12px;gap:9px}.brandmark{padding:5px 8px 12px}.brandmark small{display:inline;margin-left:6px}.side-caption,.side-bottom{display:none}.side-nav{display:flex;overflow:auto;padding-bottom:2px}.side-nav button{white-space:nowrap;padding:10px}.workspace-top{padding:12px}.content-inner{padding:12px 10px 30px}.page-banner{padding:18px}.page-banner h1{font-size:22px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.qopts{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats b{font-size:20px}}
-
-</style></head><body><header class="top"><span class="brand">AI Quiz Master</span><span id="topRight"></span></header><main class="wrap" id="app"><section class="card">Loading…</section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
+:root{--navy:#061c49;--navy2:#08265e;--blue:#0968f3;--green:#079b58;--purple:#6536d4;--orange:#fb8500;--ink:#10203d;--muted:#68758b;--line:#cbd8ec;--bg:#edf3fb;--white:#fff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Devanagari",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.app{min-height:100vh;display:grid;grid-template-columns:268px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#061b46,#08275f);color:#fff;min-height:100vh;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{min-height:242px;padding:22px 18px 18px;text-align:center;border-bottom:1px solid #234477;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.trophy{font-size:60px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 3px 7px #00112c)}
+.logo-title{font-size:27px;font-weight:900;letter-spacing:-.7px;white-space:nowrap}.logo-title span{color:#ffd31a}.logo-sub{font-size:17px;font-weight:800;margin-top:7px}.gold-rule{height:4px;width:165px;background:#ffc928;margin:12px auto 0}
+.nav{display:grid;gap:2px;padding:0 0 14px}.nav button{width:100%;border:0;background:transparent;color:#f1f5ff;text-align:left;padding:14px 25px;font-size:16px;font-weight:650;display:flex;align-items:center;gap:17px;border-left:4px solid transparent}
+.nav button .ico{width:24px;text-align:center;font-size:22px}.nav button:hover{background:#123a7c}.nav button.active{background:#0968f3;border-left-color:#75adff}
+.side-promo{margin:auto 20px 20px;padding:14px 10px;border:1px solid #1c4684;text-align:center;background:#071f50;color:#ffd329;font-size:14px;font-weight:800}
+.side-promo small{display:block;color:white;font-size:12px;font-weight:500;margin-top:5px}
+.main{min-width:0}
+.topbar{min-height:107px;background:#fff;border-bottom:2px solid #bfd3f3;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.headline h1{font-size:29px;line-height:1.15;margin:0;color:#092553;font-weight:900;letter-spacing:-.8px}
+.headline p{font-size:19px;font-style:italic;font-weight:600;margin:5px 0 0;color:#1c355f}
+.top-actions{display:flex;align-items:center;gap:11px}
+.medium-top{border:1px solid #c7d7ed;background:#e8f0fb;color:#132e58;padding:12px 17px;min-width:155px;font-weight:800;font-size:14px;line-height:1.35}
+.medium-top.active{background:#0968f3;color:#fff;border-color:#0968f3}
+.top-divider{height:48px;width:1px;background:#c8d5e8}
+.profile{display:flex;align-items:center;gap:10px;padding-left:10px;font-size:14px;font-weight:800;white-space:nowrap}
+.avatar{width:43px;height:43px;background:#dbe7f7;border-radius:50%;display:grid;place-items:center;font-size:23px}
+.content{padding:26px 21px 32px;max-width:1800px;margin:0 auto}
+.action-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:29px}
+.action-card{min-height:220px;border:0;color:#fff;padding:15px 18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;box-shadow:0 3px 6px #0e28531a}
+.action-card .big-icon{font-size:48px;line-height:1.05;margin:4px 0 9px;font-weight:900}
+.action-card h2{font-size:23px;margin:0;font-weight:900;line-height:1.2}
+.action-card p{font-size:16px;margin:4px 0 14px;font-weight:600}
+.action-card button{margin-top:auto;width:100%;min-height:46px;background:#fff;color:#101e36;border:0;font-size:15px;font-weight:850}
+.action-card.blue{background:linear-gradient(135deg,#0872ff,#0561e7)}
+.action-card.green{background:linear-gradient(135deg,#08a85d,#008f4a)}
+.action-card.purple{background:linear-gradient(135deg,#7041e3,#552ac7)}
+.action-card.orange{background:linear-gradient(135deg,#ff9100,#f27600)}
+.two-col{display:grid;grid-template-columns:minmax(410px,.88fr) minmax(500px,1.12fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid #c5d5eb;box-shadow:0 2px 5px #0c2c5910;margin-bottom:17px;min-width:0}
+.panel-head{background:linear-gradient(90deg,#062253,#082a66);color:#fff;min-height:51px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:19px;font-weight:900}
+.panel-head .head-left{display:flex;align-items:center;gap:12px}
+.panel-head .head-icon{font-size:23px}
+.panel-body{padding:14px 11px 17px}
+.medium-switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.medium-switch button{min-height:48px;border:1px solid #cbd8ed;background:#e8effb;color:#132d57;font-weight:850;font-size:15px}
+.medium-switch button.active{background:#0968f3;border-color:#0968f3;color:#fff}
+.select-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{font-size:15px;font-weight:850;display:block;margin:4px 0 7px}
+input,select,textarea{width:100%;border:1px solid #c7d4e7;background:#fff;color:#162c50;padding:11px 13px;min-width:0;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#1670eb;box-shadow:0 0 0 2px #0c6cf31a}
+.difficulty{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 18px}
+.difficulty button{min-height:44px;border:1px solid #c5d3e8;background:#f8faff;color:#13213a;font-weight:850;font-size:15px}
+.difficulty button.active{background:#0968f3;border-color:#0968f3;color:#fff}
+.generate{width:100%;min-height:54px;border:0;background:linear-gradient(90deg,#079c58,#03994d);color:#fff;font-size:20px;font-weight:900}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 0 2px}
+.quick{min-height:117px;border:1px solid #c7d6e9;background:#f8fbff;color:#13203a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:850}
+.quick .qico{font-size:25px}.quick:hover{background:#eef5ff;border-color:#7ea6e2}
+.quick.import{background:#edf9f3}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:570px}
+th,td{padding:10px 9px;border:1px solid #dce5f2;text-align:left;white-space:nowrap}
+th{background:#edf3fc;color:#122846;font-weight:900}
+td{color:#152744}
+.table-action{border:0;padding:6px 9px;margin:0 2px;color:#fff;font-weight:900}
+.table-action.view{background:#0871ed}.table-action.share{background:#0aa35e}.table-action.del{background:#e53935}
+.view-all{background:#0871ed;border:0;color:#fff;padding:7px 15px;font-weight:850;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:4px}
+.stat{min-height:100px;display:flex;align-items:center;gap:16px;padding:15px 18px;border:1px solid}
+.stat .sico{font-size:36px}.stat strong{display:block;font-size:27px;line-height:1.05;color:#0c2244}.stat span{font-size:14px;color:#263d5b}
+.stat.students{background:#e2f0ff;border-color:#b7d8fb}.stat.quizzes{background:#e1f6eb;border-color:#b3e7cb}.stat.accuracy{background:#efe8ff;border-color:#d3c2ff}.stat.rating{background:#fff4d9;border-color:#f5dc9e}
+.page-title{font-size:24px;color:#0a2758;margin:0 0 14px;font-weight:900}
+.card{background:#fff;border:1px solid #c9d7e9;padding:17px;margin-bottom:15px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;padding:10px 15px;background:#0968f3;color:#fff;font-weight:800}
+.btn.secondary{background:#eef3fb;color:#17315a;border:1px solid #cad8ec}
+.btn.green{background:#079b58;color:#fff}
+.btn.red{background:#fff1f0;color:#b42318;border:1px solid #efc1be}
+.notice{background:#eff5ff;border:1px solid #c8d8f0;padding:11px 13px;color:#24456f;font-size:13px;line-height:1.5;margin:10px 0}
+.question-card{border:1px solid #d0dceb;padding:13px;margin:12px 0;background:#fbfdff}
+.question-card .option-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.question-card textarea{min-height:58px}
+.source-box{padding:15px;border:2px dashed #9fb6d6;text-align:center;background:#f8fbff;margin:10px 0}
+.small{font-size:12px;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:18px;background:#102c5c;color:white;padding:12px 16px;box-shadow:0 5px 18px #001a4560;z-index:99;max-width:min(440px,90vw);display:none}
+.modal-backdrop{position:fixed;inset:0;background:#071a3c88;display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal{background:#fff;width:min(760px,100%);max-height:90vh;overflow:auto;border:1px solid #b9cae1;box-shadow:0 15px 40px #071a3c44}
+.modal-head{padding:14px 18px;background:#08265e;color:#fff;font-weight:900;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.modal-body{padding:17px}
+.modal-close{background:transparent;border:0;color:#fff;font-size:22px}
+.auth-shell{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#061b46,#0b367c);padding:20px}
+.auth-card{width:min(440px,100%);background:#fff;padding:26px;border:1px solid #c6d5eb}
+.auth-card h1{margin:0;color:#092657}.auth-card p{color:#52627b}
+.student-wrap{max-width:850px;margin:25px auto;padding:0 14px}
+.student-head{background:#08265e;color:#fff;padding:18px}
+.student-question{background:#fff;border:1px solid #cdd9e8;padding:15px;margin:12px 0}
+.student-option{display:flex;gap:10px;padding:10px;border:1px solid #d0d9e6;margin:7px 0;align-items:flex-start}
+.student-option input{width:auto;margin:0}
+.correct{background:#e6f8ed;border-color:#16a34a}.wrong{background:#fff0ef;border-color:#df5651}
+.empty{padding:26px;text-align:center;color:#6c7890}
+.hidden{display:none!important}
+@media(max-width:1300px){.app{grid-template-columns:235px minmax(0,1fr)}.headline h1{font-size:24px}.action-card h2{font-size:20px}.two-col{grid-template-columns:minmax(360px,.9fr) minmax(440px,1.1fr)}.content{padding:20px 16px}}
+@media(max-width:1050px){.app{grid-template-columns:205px minmax(0,1fr)}.logo-title{font-size:22px}.logo-sub{font-size:15px}.headline h1{font-size:20px}.headline p{font-size:15px}.medium-top{min-width:120px;padding:10px;font-size:12px}.action-grid{gap:10px}.action-card{min-height:200px;padding:13px 10px}.action-card h2{font-size:17px}.action-card p{font-size:13px}.two-col{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:12px;gap:9px}.stat strong{font-size:22px}}
+@media(max-width:720px){.app{display:block}.sidebar{height:auto;min-height:0;position:relative}.logo{min-height:auto;flex-direction:row;justify-content:flex-start;padding:10px 14px;gap:10px;text-align:left}.trophy{font-size:34px;margin:0}.logo-title{font-size:19px}.logo-sub,.gold-rule,.side-promo{display:none}.nav{display:flex;overflow:auto;padding:0 7px 7px;gap:3px}.nav button{width:auto;white-space:nowrap;padding:10px 12px;border-left:0;border-bottom:3px solid transparent;font-size:12px;gap:6px}.nav button .ico{font-size:15px;width:auto}.nav button.active{border-bottom-color:#8abaff}.topbar{min-height:0;padding:13px 12px;align-items:flex-start;flex-direction:column;gap:10px}.headline h1{font-size:19px}.headline p{font-size:12px}.top-actions{width:100%;gap:7px}.medium-top{flex:1;min-width:0;padding:8px 5px;font-size:11px}.profile{margin-left:auto;padding:0}.avatar{width:33px;height:33px;font-size:17px}.top-divider{height:35px}.content{padding:13px 10px 25px}.action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}.action-card{min-height:166px;padding:11px 10px}.action-card .big-icon{font-size:34px}.action-card h2{font-size:16px}.action-card p{font-size:12px;margin-bottom:8px}.action-card button{min-height:37px;font-size:12px;padding:7px}.two-col{display:block}.panel-head{font-size:16px;min-height:44px;padding:10px 12px}.panel-body{padding:10px}.medium-switch{gap:7px}.medium-switch button{font-size:12px;min-height:42px}.select-row{gap:9px}.select-row label{font-size:12px}.select-row select{padding:9px 7px;font-size:12px}.difficulty{gap:6px}.difficulty button{font-size:12px;min-height:39px}.generate{font-size:16px;min-height:48px}.quick-grid{gap:6px}.quick{min-height:90px;font-size:12px}.quick .qico{font-size:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{min-height:82px;padding:10px}.stat .sico{font-size:28px}.stat strong{font-size:20px}.stat span{font-size:11px}.form-grid{grid-template-columns:1fr}.question-card .option-grid{grid-template-columns:1fr}.page-title{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<div id="modalBackdrop" class="modal-backdrop"><section class="modal"><header class="modal-head"><span id="modalTitle">Dialog</span><button class="modal-close" id="modalClose">×</button></header><div id="modalBody" class="modal-body"></div></section></div>
+<input id="sourcePicker" type="file" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp" hidden>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 (function(){
 'use strict';
-const db=supabase.createClient('https://zwcisohmsihqdbwbxime.supabase.co','sb_publishable_Kf6bgiS6CpXIONbO7R53ww_CiyI5zcv');
-const app=document.getElementById('app'),topRight=document.getElementById('topRight'),$=id=>document.getElementById(id);
+const SUPABASE_URL='https://zwcisohmsihqdbwbxime.supabase.co';
+const SUPABASE_KEY='sb_publishable_Kf6bgiS6CpXIONbO7R53ww_CiyI5zcv';
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const app=document.getElementById('app'),picker=document.getElementById('sourcePicker');
+const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const code=new URL(location.href).searchParams.get('quiz'),link=c=>location.origin+location.pathname+'?quiz='+encodeURIComponent(c);
-let user=null,qs=[],editId=null,pdfFile=null,pdfText='',stuQuiz=null,stuQs=[],answers={},stuName='',submitted=false,timer=null,selectedMedium='non_urdu',selectedSubject='Hindi';
-const blank=()=>({question_text:'',question_text_en:'',option_a:'',option_b:'',option_c:'',option_d:'',option_a_en:'',option_b_en:'',option_c_en:'',option_d_en:'',correct_option:'',explanation:''});
-function say(x){alert(x)}
-async function copy(x){try{await navigator.clipboard.writeText(x);say('लिंक copy हो गया।')}catch(_){say('लिंक को दबाकर copy करें:\n'+x)}}
-function busy(b,on,t){if(!b)return;if(on){b.disabled=true;b.dataset.old=b.textContent;b.textContent=t||'कृपया प्रतीक्षा करें…'}else{b.disabled=false;if(b.dataset.old)b.textContent=b.dataset.old}}
-function auth(){
-topRight.innerHTML='';
-app.innerHTML='<section class="card narrow"><div class="hero"><h1>AI Quiz Master</h1><p>Bihar Board Class 10 teacher account से Login करें या नया account बनाएं।</p></div><label>Email</label><input id="email" type="email" placeholder="your@email.com"><label>Password</label><input id="pw" type="password" placeholder="कम-से-कम 8 अक्षर"><div class="actions"><button id="login">Login</button><button class="secondary" id="signup">Create Account</button></div><p class="notice">विद्यार्थी बिना account के Quiz link से Quiz दे सकते हैं। Sign up के बाद email verification जरूरी हो सकता है।</p></section>';
-$('login').onclick=async()=>{let b=$('login');busy(b,true,'Login…');try{let r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});if(r.error)throw r.error}catch(e){say(e.message)}finally{busy(b,false)}};
-$('signup').onclick=async()=>{let b=$('signup');busy(b,true,'Creating…');try{let r=await db.auth.signUp({email:$('email').value.trim(),password:$('pw').value});if(r.error)throw r.error;say(r.data.session?'Account बन गया।':'Email खोलकर verification करें।')}catch(e){say(e.message)}finally{busy(b,false)}};
+const dateLabel=s=>s?new Date(s).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const shareUrl=code=>location.origin+location.pathname+'?quiz='+encodeURIComponent(code);
+let user=null,view='dashboard',medium='urdu',subject='Urdu',chapter='',difficulty='easy';
+let selectedFile=null,questions=[],quizMeta={},quizCache=[],attemptCache=[],timer=null;
+const subjectsFor=m=>m==='urdu'?['Urdu','Hindi','English','Mathematics','Science','Social Science','Sanskrit']:['Hindi','English','Mathematics','Science','Social Science','Sanskrit'];
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',3400)}
+function modal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalBackdrop').style.display='flex'}
+function closeModal(){$('modalBackdrop').style.display='none'}
+$('modalClose').onclick=closeModal;$('modalBackdrop').onclick=e=>{if(e.target===$('modalBackdrop'))closeModal()};
+function chooseFile(kind){
+ if(kind==='pdf')picker.accept='.pdf,application/pdf';
+ else if(kind==='image')picker.accept='image/jpeg,image/png,image/webp';
+ else picker.accept='.pdf,application/pdf,image/jpeg,image/png,image/webp';
+ picker.value='';picker.click();
 }
+picker.onchange=()=>{
+ const f=picker.files&&picker.files[0];if(!f)return;
+ const allowed=['application/pdf','image/jpeg','image/png','image/webp'];
+ if(!allowed.includes(f.type)){toast('कृपया PDF, JPG, PNG या WEBP चुनें।');return}
+ if(f.size>30*1024*1024){toast('File 30 MB से बड़ी है।');return}
+ selectedFile=f;toast('Source file selected: '+f.name);
+ if(view==='create')renderCreate();
+};
+function authPage(){
+ $('app').innerHTML='<main class="auth-shell"><section class="auth-card"><div style="font-size:42px">🏆</div><h1>AI Quiz Master</h1><p>Bihar Board Class 10 · Teacher Login</p><label>Email</label><input id="email" type="email" placeholder="teacher@email.com"><label>Password</label><input id="password" type="password" placeholder="Password"><div class="form-actions"><button class="btn" id="login">Login</button><button class="btn secondary" id="signup">Create Account</button></div><p class="small">विद्यार्थी published quiz link से बिना account के quiz दे सकते हैं।</p></section></main>';
+ $('login').onclick=async()=>{const b=$('login');b.disabled=true;const r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});b.disabled=false;if(r.error)toast(r.error.message)};
+ $('signup').onclick=async()=>{const b=$('signup');b.disabled=true;const r=await db.auth.signUp({email:$('email').value.trim(),password:$('password').value});b.disabled=false;toast(r.error?r.error.message:(r.data.session?'Account created':'Verification email sent. Please verify your email.'))};
+}
+const navItems=[
+ ['dashboard','⌂','Dashboard'],['library','▣','Quiz Library'],['create','⊞','Create Quiz'],
+ ['results','▥','Student Results'],['shares','⇧','Share Links'],['analytics','◷','Analytics'],
+ ['settings','⚙','Settings'],['help','?','Help & Support']
+];
 function shell(){
-topRight.innerHTML='';
-app.innerHTML='<div class="app-shell"><aside class="sidebar"><div class="brandmark">AI QUIZ MASTER<small>BIHAR BOARD · MATRIC</small></div><div><div class="side-caption">WORKSPACE</div><nav class="side-nav"><button data-page="dashboard">▦ Dashboard</button><button data-page="create">＋ Create Quiz</button><button data-page="quizzes">▤ Quiz Library</button><button data-page="results">▥ Student Results</button><button data-page="settings">⚙ Settings</button><button id="logout">↪ Logout</button></nav></div><div class="side-bottom">Class 10 · Bihar Board<br>Urdu & Non-Urdu Medium<br><span id="sideEmail"></span></div></aside><section class="workspace"><header class="workspace-top"><div><span>BIHAR SCHOOL EXAMINATION BOARD</span><b>Class 10 / Matric Learning Space</b></div><div class="small">'+esc(user.email||'Teacher')+'</div></header><div id="content" class="content-inner"></div></section></div>';
-$('sideEmail').textContent=user.email||'';
-$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
-openPage('dashboard');
+ $('app').innerHTML='<div class="app"><aside class="sidebar"><div class="logo"><div class="trophy">🏆</div><div><div class="logo-title">AI Quiz <span>Master</span></div><div class="logo-sub">Bihar Board Class 10</div><div class="gold-rule"></div></div></div><nav class="nav">'+navItems.map(n=>'<button data-nav="'+n[0]+'"><span class="ico">'+n[1]+'</span>'+n[2]+'</button>').join('')+'<button id="logout"><span class="ico">⇥</span>Logout</button></nav><div class="side-promo">🎓<br>Learn · Practice · Excel<small>Powered by AI</small></div></aside><main class="main"><header class="topbar"><div class="headline"><h1>AI Quiz Master – Bihar Board Class 10</h1><p>Smart Quiz Generator for Urdu & Non-Urdu Medium</p></div><div class="top-actions"><button class="medium-top" id="topUrdu">اردو میڈیم<br>Urdu Medium</button><div class="top-divider"></div><button class="medium-top" id="topHindi">हिंदी (दोनों माध्यम)<br>Hindi (Both Medium)</button><div class="top-divider"></div><div class="profile"><span class="avatar">👤</span><span>Teacher ⌄</span></div></div></header><section id="page" class="content"></section></main></div>';
+ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
+ $('logout').onclick=async()=>{await db.auth.signOut();user=null;authPage()};
+ $('topUrdu').onclick=()=>setMedium('urdu');$('topHindi').onclick=()=>setMedium('non_urdu');
+ navigate('dashboard');
 }
-
-function openPage(p){
-document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
-if(p==='dashboard')dashboardPage();if(p==='create')createPage();if(p==='quizzes')quizzesPage();if(p==='results')resultsPage();if(p==='settings')settingsPage();
+function navigate(next){view=next;document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===next));$('topUrdu').classList.toggle('active',medium==='urdu');$('topHindi').classList.toggle('active',medium==='non_urdu');
+ if(next==='dashboard')dashboardPage();if(next==='create')renderCreate();if(next==='library')libraryPage();if(next==='results')resultsPage();if(next==='shares')sharesPage();if(next==='analytics')analyticsPage();if(next==='settings')settingsPage();if(next==='help')helpPage();
 }
-function subjectGroups(medium){
-const core=['Hindi','English','Mathematics','Science','Social Science'];
-const languages=medium==='urdu'?['Urdu','Sanskrit','Arabic','Persian']:['Sanskrit','Bangla','Maithili','Bhojpuri'];
-const optional=['Advanced Mathematics','Commerce','Economics','Fine Arts','Home Science','Dance'];
-return {core,languages,optional};
+function setMedium(next){medium=next;const opts=subjectsFor(medium);if(!opts.includes(subject))subject=opts[0];if(view==='dashboard')dashboardPage();else navigate('dashboard');$('topUrdu').classList.toggle('active',medium==='urdu');$('topHindi').classList.toggle('active',medium==='non_urdu')}
+function blankQuestion(){return {question_text:'',question_text_en:'',option_a:'',option_b:'',option_c:'',option_d:'',option_a_en:'',option_b_en:'',option_c_en:'',option_d_en:'',correct_option:'',explanation:''}}
+async function getQuizzes(){
+ const r=await db.from('quizzes').select('id,title,description,language,question_count,is_published,share_code,created_at,medium,subject,chapter,difficulty').order('created_at',{ascending:false}).limit(500);
+ if(r.error){toast(r.error.message);return []}quizCache=r.data||[];return quizCache;
+}
+async function getAttempts(){
+ const r=await db.from('quiz_attempts').select('quiz_id,student_name,score,total_questions,submitted_at').order('submitted_at',{ascending:false}).limit(1000);
+ if(r.error){attemptCache=[];return []}attemptCache=r.data||[];return attemptCache;
+}
+function actionCard(color,icon,title,subtitle,button,id){
+ return '<article class="action-card '+color+'"><div class="big-icon">'+icon+'</div><h2>'+title+'</h2><p>'+subtitle+'</p><button id="'+id+'">'+button+'</button></article>';
+}
+function mainQuizRows(rows){
+ if(!rows.length)return '<tr><td colspan="6" class="empty">अभी कोई quiz नहीं है। ऊपर “Start Quiz Maker” दबाकर पहला quiz बनाइए।</td></tr>';
+ return rows.slice(0,5).map((q,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(q.title)+'</b><div class="small">'+esc(q.medium==='urdu'?'Urdu Medium':'Non-Urdu Medium')+'</div></td><td>'+esc(q.subject||'—')+'</td><td>'+q.question_count+'</td><td>'+dateLabel(q.created_at)+'</td><td><button class="table-action view" data-view="'+q.id+'" title="View">◉</button><button class="table-action share" data-share="'+esc(q.share_code)+'" title="Share">↗</button><button class="table-action del" data-delete="'+q.id+'" title="Delete">▣</button></td></tr>').join('');
 }
 async function dashboardPage(){
-const g=subjectGroups(selectedMedium);
-const tiles=(items,tag)=>items.map(s=>'<button class="subject-tile" data-pick="'+esc(s)+'"><small>'+tag+'</small><b>'+esc(s)+'</b><span>Create quiz →</span></button>').join('');
-$('content').innerHTML='<section class="page-banner"><div class="eyebrow">BIHAR BOARD · CLASS 10 · MATRIC</div><h1>आपका AI Quiz Master Dashboard</h1><p>अपनी किताब, chapter और medium चुनें। PDF या image से ChatGPT के माध्यम से प्रश्न तैयार करें और quiz विद्यार्थियों के साथ share करें।</p></section><section class="card"><div class="row"><h2>Medium चुनें</h2><span class="pill">Class 10</span></div><div class="medium-switch"><button id="nonUrdu" class="'+(selectedMedium==='non_urdu'?'active':'')+'">Non-Urdu Medium</button><button id="urdu" class="'+(selectedMedium==='urdu'?'active':'')+'">Urdu Medium</button></div><p class="small">Hindi दोनों medium में उपलब्ध है। Urdu language subject Urdu Medium section में शामिल है।</p></section><section class="card"><h2>मुख्य विषय</h2><div class="subject-grid">'+tiles(g.core,'CORE SUBJECT')+'</div></section><section class="card"><h2>भाषा विषय</h2><div class="subject-grid">'+tiles(g.languages,'LANGUAGE SUBJECT')+'</div></section><section class="card"><h2>वैकल्पिक विषय</h2><div class="subject-grid">'+tiles(g.optional,'OPTIONAL SUBJECT')+'</div><p class="small">विषय विकल्प BSEB के उपलब्ध Matric Model Paper विषयों के आधार पर रखे गए हैं। अपने विद्यालय/registration के अनुसार लागू विषय चुनें।</p></section><section class="card"><h2>Quick Actions</h2><div class="actions"><button id="quickCreate">＋ Create New Quiz</button><button class="secondary" id="quickLibrary">Open Quiz Library</button><button class="secondary" id="quickResults">View Results</button></div></section><section class="stats"><div><b id="statQuizzes">—</b><span>Saved quizzes</span></div><div><b id="statAttempts">—</b><span>Student attempts</span></div><div><b>30 MB</b><span>Source upload limit</span></div></section>';
-$('nonUrdu').onclick=()=>{selectedMedium='non_urdu';dashboardPage()};$('urdu').onclick=()=>{selectedMedium='urdu';dashboardPage()};
-document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{selectedSubject=b.dataset.pick;openPage('create')});
-$('quickCreate').onclick=()=>openPage('create');$('quickLibrary').onclick=()=>openPage('quizzes');$('quickResults').onclick=()=>openPage('results');
-const q=await db.from('quizzes').select('id',{count:'exact',head:true});const a=await db.from('quiz_attempts').select('id',{count:'exact',head:true});
-$('statQuizzes').textContent=q.error?'—':(q.count??0);$('statAttempts').textContent=a.error?'—':(a.count??0);
+ const page=$('page');
+ page.innerHTML='<section class="action-grid">'+
+ actionCard('blue','☁','Upload PDF / Image','Max: 30 MB','▣ Choose File','heroUpload')+
+ actionCard('green','✦','Create Quiz','with AI Power','▶ Start Quiz Maker','heroCreate')+
+ actionCard('purple','▣','Browse Library','Ready-Made Quizzes','◉ View Library','heroLibrary')+
+ actionCard('orange','▥','View Analytics','Track Performance','▥ Open Analytics','heroAnalytics')+
+ '</section><div class="two-col"><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">▣</span>Select Subject & Chapter</span></header><div class="panel-body"><div class="medium-switch"><button id="mediumUrdu">Urdu Medium</button><button id="mediumNonUrdu">Non-Urdu Medium</button></div><div class="select-row"><div><label>Select Subject:</label><select id="dashSubject"></select></div><div><label>Select Chapter:</label><input id="dashChapter" list="chapterList" placeholder="Choose or type chapter"><datalist id="chapterList"></datalist></div></div><label>Difficulty Level:</label><div class="difficulty">'+['easy','medium','hard','mixed'].map(v=>'<button data-difficulty="'+v+'">'+v[0].toUpperCase()+v.slice(1)+'</button>').join('')+'</div><button id="generateQuiz" class="generate">▶ Generate Quiz</button><p class="small" id="sourceLabel"></p></div></section><div><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">☷</span>Quick Actions</span></header><div class="panel-body"><div class="quick-grid"><button class="quick" id="addPdf"><span class="qico">📕</span><span>Add<br>PDF</span></button><button class="quick" id="addImage"><span class="qico">▧</span><span>Add<br>Image</span></button><button class="quick" id="addQuestions"><span class="qico">❔</span><span>Add<br>Questions</span></button><button class="quick import" id="importJson"><span class="qico">📥</span><span>Import<br>JSON</span></button></div></div></section><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">🏆</span>My Quizzes</span><button class="view-all" id="viewAll">View All →</button></header><div class="table-wrap"><table><thead><tr><th>#</th><th>Quiz Title</th><th>Subject</th><th>Questions</th><th>Created</th><th>Action</th></tr></thead><tbody id="recentRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div></section></div></div><section class="stats"><article class="stat students"><span class="sico">👥</span><div><strong id="statStudents">—</strong><span>Total Students</span></div></article><article class="stat quizzes"><span class="sico">✅</span><div><strong id="statQuizzes">—</strong><span>Quizzes Created</span></div></article><article class="stat accuracy"><span class="sico">▥</span><div><strong id="statAccuracy">—</strong><span>Avg. Accuracy</span></div></article><article class="stat rating"><span class="sico">⭐</span><div><strong id="statPublished">—</strong><span>Published Quizzes</span></div></article></section>';
+ $('heroUpload').onclick=()=>chooseFile('all');$('heroCreate').onclick=()=>navigate('create');$('heroLibrary').onclick=()=>navigate('library');$('heroAnalytics').onclick=()=>navigate('analytics');
+ $('addPdf').onclick=()=>chooseFile('pdf');$('addImage').onclick=()=>chooseFile('image');$('addQuestions').onclick=()=>{questions=[blankQuestion()];navigate('create')};$('importJson').onclick=()=>openImportModal();$('viewAll').onclick=()=>navigate('library');
+ $('mediumUrdu').onclick=()=>{medium='urdu';const s=subjectsFor(medium);if(!s.includes(subject))subject=s[0];dashboardPage();$('topUrdu').classList.add('active');$('topHindi').classList.remove('active')};
+ $('mediumNonUrdu').onclick=()=>{medium='non_urdu';const s=subjectsFor(medium);if(!s.includes(subject))subject=s[0];dashboardPage();$('topHindi').classList.add('active');$('topUrdu').classList.remove('active')};
+ const subj=$('dashSubject');subj.innerHTML=subjectsFor(medium).map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');subj.value=subjectsFor(medium).includes(subject)?subject:subjectsFor(medium)[0];
+ subj.onchange=()=>subject=subj.value;$('dashChapter').value=chapter;$('dashChapter').oninput=()=>chapter=$('dashChapter').value;
+ document.querySelectorAll('[data-difficulty]').forEach(b=>{b.classList.toggle('active',b.dataset.difficulty===difficulty);b.onclick=()=>{difficulty=b.dataset.difficulty;document.querySelectorAll('[data-difficulty]').forEach(x=>x.classList.toggle('active',x===b))}});
+ $('generateQuiz').onclick=()=>{subject=$('dashSubject').value;chapter=$('dashChapter').value.trim();quizMeta={medium,subject,chapter,difficulty};questions=[];navigate('create');if(selectedFile)toast('Source ready. “Send to ChatGPT” दबाकर original questions तैयार करें।')};
+ if(selectedFile)$('sourceLabel').textContent='Selected source: '+selectedFile.name;
+ const [quizzes,attempts]=await Promise.all([getQuizzes(),getAttempts()]);
+ $('recentRows').innerHTML=mainQuizRows(quizzes);
+ $('statStudents').textContent=String(new Set(attempts.map(a=>a.student_name.trim().toLowerCase())).size);
+ $('statQuizzes').textContent=String(quizzes.length);
+ const total=attempts.reduce((v,a)=>v+(Number(a.total_questions)||0),0),correct=attempts.reduce((v,a)=>v+(Number(a.score)||0),0);
+ $('statAccuracy').textContent=total?((correct/total)*100).toFixed(1)+'%':'—';
+ $('statPublished').textContent=String(quizzes.filter(q=>q.is_published).length);
+ bindQuizRowActions();
+ const chaps=[...new Set(quizzes.filter(q=>q.medium===medium&&q.subject===subject&&q.chapter).map(q=>q.chapter))];
+ $('chapterList').innerHTML=chaps.map(c=>'<option value="'+esc(c)+'"></option>').join('');
 }
-
-function settingsPage(){
-$('content').innerHTML='<section class="page-banner"><div class="eyebrow">APP SETTINGS</div><h1>AI Quiz Master</h1><p>ChatGPT से प्रश्न तैयार करें और JSON यहाँ import करें। इस workflow में Gemini API key की जरूरत नहीं है।</p></section><section class="card"><h2>Quiz Rules</h2><p>हर quiz में अधिकतम 100 प्रश्न रखे जाते हैं। 100 से अधिक imported प्रश्न अपने-आप Quiz 1, Quiz 2 आदि में बाँटे जाएँगे।</p><p>Source PDF/image की अधिकतम सीमा 30 MB है। Private Supabase storage में source file रखी जाती है।</p><p>Scanned PDF/image से text extraction browser में नहीं होती; उसे ChatGPT को share/attach करके JSON परिणाम import करें।</p><p class="notice">सही उत्तर source में उपलब्ध न हो तो उसे अनुमान से न भरें। Question Editor में सही विकल्प teacher द्वारा verify करना जरूरी है।</p></section><section class="card"><h2>Medium & Subject</h2><p>Hindi दोनों medium में अलग subject library के रूप में रखी जाती है। Urdu language subject केवल Urdu Medium की सूची में है। Chapter और subject के आधार पर quiz library व्यवस्थित होती है।</p></section><section class="card"><h2>Account</h2><p>'+esc(user.email||'Teacher account')+'</p><button class="red" id="logoutSettings">Logout</button></section>';
-$('logoutSettings').onclick=async()=>{await db.auth.signOut();location.reload()};
+function bindQuizRowActions(){
+ document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>copyText(shareUrl(b.dataset.share)));
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewQuiz(b.dataset.view));
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteQuiz(b.dataset.delete));
 }
-
-function createPage(){
-editId=null;qs=[];pdfFile=null;pdfText='';
-const g=subjectGroups(selectedMedium),allSubjects=g.core.concat(g.languages,g.optional);
-if(!allSubjects.includes(selectedSubject))selectedSubject=g.core[0];
-$('content').innerHTML='<section class="page-banner"><div class="eyebrow">QUIZ BUILDER · BIHAR BOARD CLASS 10</div><h1>नया Quiz बनाइए</h1><p>PDF/image को ChatGPT में भेजें, प्रश्नों का JSON paste करें और publish करें।</p></section><section class="card"><h2>Quiz Details</h2><div class="grid"><div><label>Medium</label><select id="medium"><option value="non_urdu">Non-Urdu Medium</option><option value="urdu">Urdu Medium</option></select></div><div><label>Subject</label><select id="subject">'+allSubjects.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('')+'</select></div><div><label>Chapter / पाठ</label><input id="chapter" placeholder="Chapter number and name"></div><div><label>Difficulty</label><select id="difficulty"><option value="auto">Auto</option><option value="mixed" selected>Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div></div><label>Quiz Title</label><input id="title" placeholder="Subject – Chapter"><label>Description (optional)</label><textarea id="desc" placeholder="Quiz instructions or source details"></textarea><div class="grid"><div><label>Question Language</label><select id="lang"><option value="both">Hindi + English</option><option value="hi">Hindi / Devanagari</option><option value="en">English</option></select></div><div><label>Time Limit (minutes, optional)</label><input id="time" type="number" min="1" max="600" placeholder="30"></div></div></section><section class="card"><h2>Source PDF / Image</h2><div class="filebox"><b>📄 PDF या प्रश्न-पत्र की image चुनें</b><p class="small">अधिकतम 30 MB · PDF, JPG, PNG, WEBP</p><input id="source" type="file" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp"><p id="pdfstatus" class="small">कोई source file नहीं चुनी गई।</p></div><div class="actions"><button id="chatgpt" class="green">Send PDF / Image to ChatGPT</button></div><p class="notice">Mobile पर share sheet खुलेगी। ChatGPT चुनें। यदि share उपलब्ध न हो, prompt copy होगा; ChatGPT खोलकर वही PDF/image attach करें।</p><label>ChatGPT response – JSON paste करें</label><textarea id="jsoninput" rows="7" placeholder="Paste ChatGPT JSON response here"></textarea><div class="actions"><button id="importJson">Import JSON Questions</button><button id="clearJson" class="secondary">Clear</button></div><div id="genmsg" class="notice hidden"></div></section><section class="card"><div class="row"><h2>Question Editor</h2><span class="pill" id="qcount">0 Questions</span></div><p class="small">प्रश्न और चारों विकल्प जाँचें। Source में answer key न हो तो correct option स्वयं verify करके चुनें।</p><div id="editor"></div><div class="actions"><button class="secondary" id="add">＋ Add Question</button><button class="secondary" id="draft">Save Draft</button><button class="green" id="publish">Publish & Share</button></div></section>';
-$('medium').value=selectedMedium;$('subject').value=selectedSubject;
-let titleManual=false;
-const autoQuizTitle=()=>{if(!titleManual){const ch=$('chapter').value.trim();$('title').value=$('subject').value+(ch?' - '+ch:'')}};
-$('title').oninput=()=>titleManual=true;
-$('medium').onchange=()=>{selectedMedium=$('medium').value;const x=subjectGroups(selectedMedium),list=x.core.concat(x.languages,x.optional);$('subject').innerHTML=list.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');selectedSubject=list.includes(selectedSubject)?selectedSubject:x.core[0];$('subject').value=selectedSubject;autoQuizTitle()};
-$('subject').onchange=()=>{selectedSubject=$('subject').value;autoQuizTitle()};
-$('chapter').oninput=autoQuizTitle;
-autoQuizTitle();
-$('source').onchange=async()=>{
- pdfFile=$('source').files[0]||null;pdfText='';if(!pdfFile)return;
- const allowed=['application/pdf','image/jpeg','image/png','image/webp'];
- if(pdfFile.size>30*1024*1024){pdfFile=null;$('source').value='';return say('File 30 MB से बड़ी है।')}
- if(!allowed.includes(pdfFile.type)){pdfFile=null;$('source').value='';return say('केवल PDF, JPG, PNG या WEBP file चुनें।')}
- $('pdfstatus').textContent=pdfFile.name+' · '+(pdfFile.size/1024/1024).toFixed(2)+' MB';
- if(pdfFile.type==='application/pdf'){try{pdfText=await readPdf(pdfFile);$('pdfstatus').textContent+=' · '+pdfText.length+' text characters extracted'}catch(e){say(e.message)}}
- else $('pdfstatus').textContent+=' · Image selected; attach it in ChatGPT for reading.';
-};
-$('chatgpt').onclick=shareSourceToChatGPT;$('importJson').onclick=importQuestionsJson;
-$('clearJson').onclick=()=>{$('jsoninput').value='';$('genmsg').classList.add('hidden')};
-$('add').onclick=()=>{readEditor();qs.push(blank());renderEditor()};
-$('draft').onclick=()=>saveQuiz(false);$('publish').onclick=()=>saveQuiz(true);renderEditor();
+async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Share link copied.')}catch(e){modal('Copy share link','<input id="copyFallback" readonly value="'+esc(text)+'"><button class="btn" id="copySelect">Select link</button>');$('copySelect').onclick=()=>{$('copyFallback').select();toast('Link selected.')}}}
+async function viewQuiz(id){
+ const r=await db.rpc('get_teacher_quiz',{p_quiz_id:id});if(r.error)return toast(r.error.message);
+ const q=r.data.quiz,items=r.data.questions||[];
+ modal('Quiz details · '+q.title,'<p class="notice">'+esc(q.medium==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' · '+esc(q.subject)+' · '+esc(q.chapter||'General')+' · '+items.length+' questions</p>'+items.map((x,i)=>'<div class="question-card"><b>Q'+(i+1)+'. '+esc(x.question_text)+'</b><p class="small">Correct answer: '+esc(x.correct_option)+'</p></div>').join('')+'<button class="btn secondary" id="closeDetails">Close</button>');
+ $('closeDetails').onclick=closeModal;
 }
-async function shareSourceToChatGPT(){
- if(!pdfFile)return say('पहले PDF या image चुनें।');
- const med=$('medium').value==='urdu'?'Urdu Medium':'Non-Urdu Medium',sub=$('subject').value,chap=$('chapter').value.trim();
- const prompt='I am preparing a Bihar Board Class 10 ('+med+') quiz for '+sub+(chap?' chapter '+chap:'')+'. Read the attached source carefully. Preserve every original question exactly; do not paraphrase, omit, invent, or add questions. Keep options exactly as printed. Return JSON only in this schema: {"questions":[{"question_text":"","question_text_en":"","option_a":"","option_b":"","option_c":"","option_d":"","option_a_en":"","option_b_en":"","option_c_en":"","option_d_en":"","correct_option":"","explanation":""}]}. Use correct_option A/B/C/D only when the source answer key clearly confirms it; otherwise leave it empty and do not guess. If there are more than 100 questions, return all questions; this app will split them into quizzes of at most 100. Question language preference: '+$('lang').value+'. Difficulty: '+$('difficulty').value+'.';
- try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[pdfFile]})){await navigator.share({title:'AI Quiz Master · Source Questions',text:prompt,files:[pdfFile]});return}}catch(e){if(e&&e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(prompt)}catch(e){}window.open('https://chatgpt.com/','_blank','noopener');
- say('Prompt copy किया गया है। ChatGPT में यह PDF/image attach करें, JSON response copy करके नीचे paste करें।');
+async function deleteQuiz(id){
+ if(!confirm('क्या इस quiz को और इससे जुड़े student attempts को delete करना है?'))return;
+ const r=await db.from('quizzes').delete().eq('id',id);if(r.error)toast(r.error.message);else{toast('Quiz deleted.');if(view==='dashboard')dashboardPage();else libraryPage()}
 }
-function importQuestionsJson(){
- const raw=$('jsoninput').value.trim();if(!raw)return say('पहले ChatGPT का JSON response paste करें।');
+function openImportModal(){
+ modal('Import questions from ChatGPT JSON','<p class="small">ChatGPT का पूरा JSON response paste करें। प्रश्नों को मूल source wording के साथ रखें। 100 से अधिक प्रश्न अपने-आप अलग quizzes में बनेंगे।</p><textarea id="modalJson" rows="12" placeholder="Paste JSON with a questions array"></textarea><div class="form-actions"><button id="parseJson" class="btn">Import Questions</button><button id="cancelJson" class="btn secondary">Cancel</button></div>');
+ $('cancelJson').onclick=closeModal;$('parseJson').onclick=()=>{const r=parseQuestionJson($('modalJson').value);if(r.error)return toast(r.error);closeModal();quizMeta={medium,subject,chapter,difficulty};navigate('create');renderCreate();renderQuestionEditor();toast(r.count+' original questions imported.')};
+}
+function parseQuestionJson(raw){
  try{
-  const parsed=JSON.parse(raw),arr=Array.isArray(parsed)?parsed:parsed.questions;
-  if(!Array.isArray(arr)||!arr.length)throw new Error('JSON में questions array नहीं मिला।');
-  qs=arr.map(item=>{
-   const q=Object.assign(blank(),item);
-   if(!q.question_text&&item.question)q.question_text=item.question;
-   if(!q.option_a&&item.options)q.option_a=item.options.A||item.options.a||'';
-   if(!q.option_b&&item.options)q.option_b=item.options.B||item.options.b||'';
-   if(!q.option_c&&item.options)q.option_c=item.options.C||item.options.c||'';
-   if(!q.option_d&&item.options)q.option_d=item.options.D||item.options.d||'';
+  const p=JSON.parse(raw),a=Array.isArray(p)?p:p.questions;if(!Array.isArray(a)||!a.length)return {error:'JSON में questions array नहीं मिला।'};
+  if(a.length>5000)return {error:'एक बार में अधिकतम 5000 questions import करें।'};
+  questions=a.map(o=>{
+   const q=Object.assign(blankQuestion(),o);
+   if(!q.question_text&&o.question)q.question_text=o.question;
+   if(o.options){['a','b','c','d'].forEach(k=>{if(!q['option_'+k])q['option_'+k]=o.options[k.toUpperCase()]||o.options[k]||''})}
    q.correct_option=['A','B','C','D'].includes(String(q.correct_option||'').toUpperCase())?String(q.correct_option).toUpperCase():'';
    return q;
-  });
-  renderEditor();$('genmsg').classList.remove('hidden','error');$('genmsg').textContent=qs.length+' original questions imported. '+Math.ceil(qs.length/100)+' quiz batch(es) will be created; verify correct answers before saving.';
- }catch(e){$('genmsg').classList.remove('hidden');$('genmsg').classList.add('error');$('genmsg').textContent='JSON import error: '+e.message}
+  });return {count:questions.length};
+ }catch(e){return {error:'JSON पढ़ने में समस्या: '+e.message}}
 }
-
-async function readPdf(f){
-if(!window.pdfjsLib)throw Error('PDF reader load नहीं हुआ।');
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,a=[];
-for(let i=1;i<=Math.min(d.numPages,200);i++){const p=await d.getPage(i),c=await p.getTextContent();a.push(c.items.map(x=>x.str).join(' '))}
-return a.join('\n').slice(0,100000);
+function renderCreate(){
+ view='create';document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav==='create'));
+ const meta=quizMeta||{};
+ $('page').innerHTML='<h2 class="page-title">Create Quiz · Bihar Board Class 10</h2><section class="card"><div class="form-grid"><div><label>Medium</label><select id="cMedium"><option value="urdu">Urdu Medium</option><option value="non_urdu">Non-Urdu Medium</option></select></div><div><label>Subject</label><select id="cSubject"></select></div><div><label>Chapter</label><input id="cChapter" placeholder="Enter chapter name"></div><div><label>Difficulty</label><select id="cDifficulty"><option value="auto">Auto</option><option value="mixed">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div></div><label>Quiz Title</label><input id="cTitle" placeholder="Class 10 – Subject – Chapter"><label>Description (optional)</label><textarea id="cDescription" rows="2"></textarea><div class="form-grid"><div><label>Question Language</label><select id="cLanguage"><option value="both">Hindi + English</option><option value="hi">Hindi / Devanagari</option><option value="en">English</option></select></div><div><label>Time limit (minutes, optional)</label><input id="cTime" type="number" min="1" max="600" placeholder="30"></div></div></section><section class="card"><h3>Source PDF / Image</h3><div class="source-box"><b>📄 '+(selectedFile?esc(selectedFile.name):'Choose PDF or image')+'</b><p class="small">Maximum 30 MB · PDF, JPG, PNG, WEBP</p><button class="btn secondary" id="chooseSource">Choose source file</button><button class="btn green" id="sendToChatGPT">Send to ChatGPT</button></div><p class="notice">ChatGPT से original questions और options जस-के-तस रखने को कहें। जहाँ answer key नहीं है वहाँ सही answer अनुमान से न भरें। JSON response नीचे import करें।</p><label>ChatGPT JSON response</label><textarea id="createJson" rows="5" placeholder="Paste the ChatGPT questions JSON here"></textarea><div class="form-actions"><button class="btn" id="importCreateJson">Import JSON</button><button class="btn secondary" id="addManual">Add a question manually</button></div></section><section class="card"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><h3>Question Editor</h3><b id="questionCount">'+questions.length+' Questions</b></div><div id="questionEditor"></div><div class="form-actions"><button class="btn secondary" id="addMore">＋ Add Question</button><button class="btn secondary" id="saveDraft">Save Draft</button><button class="btn green" id="publishQuiz">Publish & Share</button></div></section>';
+ $('cMedium').value=meta.medium||medium;
+ function fillSubjects(){const list=subjectsFor($('cMedium').value);$('cSubject').innerHTML=list.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');$('cSubject').value=list.includes(meta.subject||subject)?(meta.subject||subject):list[0]}
+ fillSubjects();$('cMedium').onchange=fillSubjects;
+ $('cChapter').value=meta.chapter||chapter||'';$('cDifficulty').value=meta.difficulty||difficulty;
+ $('cTitle').value=meta.title||(($('cSubject').value||subject)+(($('cChapter').value)?' – '+$('cChapter').value:''));$('cSubject').onchange=()=>{if(!$('cTitle').dataset.manual)$('cTitle').value=$('cSubject').value+($('cChapter').value?' – '+$('cChapter').value:'')};
+ $('cChapter').oninput=()=>{if(!$('cTitle').dataset.manual)$('cTitle').value=$('cSubject').value+($('cChapter').value?' – '+$('cChapter').value:'')};
+ $('cTitle').oninput=()=>$('cTitle').dataset.manual='1';
+ $('chooseSource').onclick=()=>chooseFile('all');$('sendToChatGPT').onclick=sendSourceToChatGPT;
+ $('importCreateJson').onclick=()=>{const r=parseQuestionJson($('createJson').value);if(r.error)return toast(r.error);renderQuestionEditor();toast(r.count+' questions imported.')};
+ $('addManual').onclick=()=>{readQuestionEditor();questions.push(blankQuestion());renderQuestionEditor()};
+ $('addMore').onclick=()=>{readQuestionEditor();questions.push(blankQuestion());renderQuestionEditor()};
+ $('saveDraft').onclick=()=>saveCurrentQuiz(false);$('publishQuiz').onclick=()=>saveCurrentQuiz(true);
+ renderQuestionEditor();
 }
-async 
-function renderEditor(){
-$('qcount').textContent=qs.length+' Questions';
-if(!qs.length){$('editor').innerHTML='<p class="notice">PDF से AI Quiz बनाएं या Add Question दबाएं।</p>';return}
-$('editor').innerHTML=qs.map((q,i)=>{
-let opt=['a','b','c','d'].map(v=>'<div class="qopt"><label>Option '+v.toUpperCase()+'</label><input data-i="'+i+'" data-f="option_'+v+'" value="'+esc(q['option_'+v])+'"><label>English option</label><input data-i="'+i+'" data-f="option_'+v+'_en" value="'+esc(q['option_'+v+'_en'])+'"></div>').join('');
-return '<article class="qcard"><div class="row"><b>Question '+(i+1)+'</b><button class="red" data-del="'+i+'">Delete</button></div><label>प्रश्न / Main Question</label><textarea data-i="'+i+'" data-f="question_text">'+esc(q.question_text)+'</textarea><label>English Translation</label><textarea data-i="'+i+'" data-f="question_text_en">'+esc(q.question_text_en)+'</textarea><div class="qopts">'+opt+'</div><label>Correct Option</label><select data-i="'+i+'" data-f="correct_option"><option value="">Select verified answer</option><option>A</option><option>B</option><option>C</option><option>D</option></select><label>Explanation</label><textarea data-i="'+i+'" data-f="explanation">'+esc(q.explanation)+'</textarea></article>';
-}).join('');
-document.querySelectorAll('[data-i][data-f="correct_option"]').forEach(x=>x.value=qs[Number(x.dataset.i)].correct_option);
-document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{readEditor();qs.splice(Number(b.dataset.del),1);renderEditor()});
+function renderQuestionEditor(){
+ const host=$('questionEditor');if(!host)return;
+ $('questionCount').textContent=questions.length+' Questions';
+ if(!questions.length){host.innerHTML='<div class="empty">No questions yet. Import ChatGPT JSON or add a question.</div>';return}
+ host.innerHTML=questions.map((q,i)=>'<article class="question-card"><div class="row" style="display:flex;justify-content:space-between"><b>Question '+(i+1)+'</b><button class="btn red" data-remove-q="'+i+'">Remove</button></div><label>Question / प्रश्न</label><textarea data-q="'+i+'" data-f="question_text">'+esc(q.question_text)+'</textarea><label>English translation</label><textarea data-q="'+i+'" data-f="question_text_en">'+esc(q.question_text_en)+'</textarea><div class="option-grid">'+['a','b','c','d'].map(k=>'<div><label>Option '+k.toUpperCase()+'</label><input data-q="'+i+'" data-f="option_'+k+'" value="'+esc(q['option_'+k])+'"><label>English option</label><input data-q="'+i+'" data-f="option_'+k+'_en" value="'+esc(q['option_'+k+'_en'])+'"></div>').join('')+'</div><label>Verified correct answer</label><select data-q="'+i+'" data-f="correct_option"><option value="">Select answer key</option>'+['A','B','C','D'].map(k=>'<option value="'+k+'">'+k+'</option>').join('')+'</select><label>Explanation (optional)</label><textarea data-q="'+i+'" data-f="explanation">'+esc(q.explanation)+'</textarea></article>').join('');
+ document.querySelectorAll('[data-q][data-f="correct_option"]').forEach(x=>x.value=questions[Number(x.dataset.q)].correct_option||'');
+ document.querySelectorAll('[data-remove-q]').forEach(b=>b.onclick=()=>{readQuestionEditor();questions.splice(Number(b.dataset.removeQ),1);renderQuestionEditor()});
 }
-function readEditor(){document.querySelectorAll('[data-i][data-f]').forEach(x=>{const i=Number(x.dataset.i);if(qs[i])qs[i][x.dataset.f]=x.value})}
-async function saveQuiz(publish){
- readEditor();const title=$('title').value.trim();
- if(!title||!qs.length)return say('Quiz title और कम-से-कम एक प्रश्न जरूरी है।');
- if(qs.some(q=>!q.question_text.trim()||['a','b','c','d'].some(v=>!String(q['option_'+v]||'').trim())))return say('हर प्रश्न और चारों विकल्प भरें।');
- if(qs.some(q=>!['A','B','C','D'].includes(q.correct_option)))return say('हर प्रश्न का सही उत्तर verify करके चुनें। बिना answer key के अनुमान न लगाएँ।');
- const language=$('lang').value,time=$('time').value.trim();
- const metadata={board:'Bihar Board',class_level:10,medium:$('medium').value,subject:$('subject').value,chapter:$('chapter').value.trim()||null,difficulty:$('difficulty').value};
- const batches=[];for(let i=0;i<qs.length;i+=100)batches.push(qs.slice(i,i+100));
- const btn=publish?$('publish'):$('draft');busy(btn,true,'Saving…');const created=[];
+function readQuestionEditor(){document.querySelectorAll('[data-q][data-f]').forEach(x=>{const i=Number(x.dataset.q);if(questions[i])questions[i][x.dataset.f]=x.value})}
+async function sendSourceToChatGPT(){
+ if(!selectedFile)return toast('पहले PDF या image चुनें।');
+ const m=$('cMedium').value,sub=$('cSubject').value,ch=$('cChapter').value.trim();
+ const prompt='Read the attached source and prepare a Bihar Board Class 10 '+(m==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' quiz for '+sub+(ch?' chapter '+ch:'')+'. Preserve all original questions and all four options exactly. Do not invent or omit anything. Return JSON only: {"questions":[{"question_text":"","question_text_en":"","option_a":"","option_b":"","option_c":"","option_d":"","option_a_en":"","option_b_en":"","option_c_en":"","option_d_en":"","correct_option":"","explanation":""}]}. Fill correct_option with A/B/C/D only when the answer key is clearly present; otherwise leave it empty. Return all questions even when more than 100; the app will split them into quiz batches of at most 100. Language: '+$('cLanguage').value+'. Difficulty: '+$('cDifficulty').value+'.';
+ try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[selectedFile]})){await navigator.share({title:'AI Quiz Master source questions',text:prompt,files:[selectedFile]});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(prompt)}catch(e){}
+ window.open('https://chatgpt.com/','_blank','noopener');toast('Prompt copied. ChatGPT में source attach करें और JSON response वापस paste करें।');
+}
+async function uploadSource(file,path){
+ const r=await db.storage.from('quiz-pdfs').upload(path,file,{contentType:file.type,upsert:false});
+ if(r.error)throw r.error;return r.data;
+}
+async function saveCurrentQuiz(publish){
+ readQuestionEditor();
+ const title=$('cTitle').value.trim();
+ if(!title||!questions.length)return toast('Quiz title और कम-से-कम एक question जरूरी है।');
+ if(questions.some(q=>!q.question_text.trim()||['a','b','c','d'].some(k=>!String(q['option_'+k]||'').trim())))return toast('हर प्रश्न और चारों options भरें।');
+ if(questions.some(q=>!['A','B','C','D'].includes(q.correct_option)))return toast('हर सही उत्तर verify करके select करें। बिना answer key के अनुमान न लगाएँ।');
+ const meta={board:'Bihar Board',class_level:10,medium:$('cMedium').value,subject:$('cSubject').value,chapter:$('cChapter').value.trim()||null,difficulty:$('cDifficulty').value};
+ const language=$('cLanguage').value,time=$('cTime').value.trim();
+ const batches=[];for(let i=0;i<questions.length;i+=100)batches.push(questions.slice(i,i+100));
+ const btn=publish?$('publishQuiz'):$('saveDraft');btn.disabled=true;const old=btn.textContent;btn.textContent='Saving…';const made=[];
  try{
   for(let i=0;i<batches.length;i++){
-   const batchTitle=batches.length>1?(title+' - Quiz '+(i+1)):title;
-   const r=await db.rpc('save_teacher_quiz',{p_quiz_id:null,p_title:batchTitle,p_description:$('desc').value.trim(),p_language:language,p_time_limit_minutes:time?Number(time):null,p_questions:batches[i],p_publish:publish});
-   if(r.error)throw r.error;const id=r.data.quiz_id;
-   const m=await db.from('quizzes').update(metadata).eq('id',id);if(m.error)throw m.error;
-   const q=await db.from('quizzes').select('title,share_code').eq('id',id).single();if(q.error)throw q.error;
-   created.push({id,title:q.data.title,share_code:q.data.share_code,question_count:batches[i].length});
+   const name=batches.length>1?title+' - Quiz '+(i+1):title;
+   const saved=await db.rpc('save_teacher_quiz',{p_quiz_id:null,p_title:name,p_description:$('cDescription').value.trim(),p_language:language,p_time_limit_minutes:time?Number(time):null,p_questions:batches[i],p_publish:publish});
+   if(saved.error)throw saved.error;const id=saved.data.quiz_id;
+   const up=await db.from('quizzes').update(meta).eq('id',id);if(up.error)throw up.error;
+   const row=await db.from('quizzes').select('id,title,share_code').eq('id',id).single();if(row.error)throw row.error;
+   made.push({id,title:row.data.title,share_code:row.data.share_code,count:batches[i].length});
   }
-  let sourceNote='';
-  if(pdfFile&&created.length){
-   const path=user.id+'/sources/'+Date.now()+'_'+pdfFile.name.replace(/[^A-Za-z0-9._-]/g,'_');
-   const up=await db.storage.from('quiz-pdfs').upload(path,pdfFile,{contentType:pdfFile.type,upsert:false});
-   if(up.error)sourceNote=' Quiz saved, but source upload failed: '+up.error.message;
-   else{const sr=await db.from('quiz_source_files').insert({teacher_id:user.id,quiz_id:created[0].id,file_path:path,original_name:pdfFile.name,file_size_bytes:pdfFile.size});if(sr.error)sourceNote=' Source file uploaded but its library record failed: '+sr.error.message}
+  let srcMessage='';
+  if(selectedFile&&made.length){
+   const path=user.id+'/sources/'+Date.now()+'_'+selectedFile.name.replace(/[^A-Za-z0-9._-]/g,'_');
+   await uploadSource(selectedFile,path);
+   const record=await db.from('quiz_source_files').insert({teacher_id:user.id,quiz_id:made[0].id,file_path:path,original_name:selectedFile.name,file_size_bytes:selectedFile.size});
+   if(record.error)srcMessage=' Source file record warning: '+record.error.message;
   }
+  questions=[];quizMeta={};
   if(publish){
-   const rows=created.map(q=>'<article class="listitem"><b>'+esc(q.title)+'</b><p class="small">'+q.question_count+' questions</p><input readonly value="'+esc(link(q.share_code))+'"><button class="secondary" data-copylink="'+esc(q.share_code)+'">Copy link</button></article>').join('');
-   $('content').innerHTML='<section class="page-banner"><div class="eyebrow">PUBLISHED</div><h1>'+created.length+' quiz batch(es) ready</h1><p>हर quiz में अधिकतम 100 questions हैं।'+esc(sourceNote)+'</p></section><section class="card"><h2>Student Share Links</h2>'+rows+'<div class="actions"><button id="allLinks">Copy all links</button><button class="secondary" id="libraryBack">Open Quiz Library</button></div></section>';
-   document.querySelectorAll('[data-copylink]').forEach(x=>x.onclick=()=>copy(link(x.dataset.copylink)));
-   $('allLinks').onclick=()=>copy(created.map(q=>q.title+'\n'+link(q.share_code)).join('\n\n'));$('libraryBack').onclick=()=>openPage('quizzes');
-  }else{say(created.length+' draft quiz batch(es) save हो गए।'+sourceNote);openPage('quizzes')}
- }catch(e){say('Save error: '+e.message)}finally{busy(btn,false)}
+   $('page').innerHTML='<h2 class="page-title">Quiz published successfully</h2><div class="card"><p class="notice">Created '+made.length+' quiz batch(es), maximum 100 questions each.'+esc(srcMessage)+'</p>'+made.map(q=>'<article class="question-card"><b>'+esc(q.title)+'</b><p class="small">'+q.count+' questions</p><input readonly value="'+esc(shareUrl(q.share_code))+'"><button class="btn secondary" data-copy-published="'+esc(q.share_code)+'">Copy student link</button></article>').join('')+'<button class="btn" id="returnDashboard">Back to Dashboard</button></div>';
+   document.querySelectorAll('[data-copy-published]').forEach(b=>b.onclick=()=>copyText(shareUrl(b.dataset.copyPublished)));$('returnDashboard').onclick=()=>navigate('dashboard');
+  }else{toast('Draft quiz saved.'+srcMessage);navigate('library')}
+ }catch(e){toast('Save error: '+e.message)}
+ finally{btn.disabled=false;btn.textContent=old}
 }
-
-async function quizzesPage(){
- $('content').innerHTML='<section class="card"><div class="row"><h2>Quiz Library</h2><button id="new">＋ New Quiz</button></div><div id="qlist">Loading…</div></section>';$('new').onclick=()=>openPage('create');
- const r=await db.from('quizzes').select('id,title,question_count,is_published,share_code,created_at,medium,subject,chapter,difficulty').order('created_at',{ascending:false});
- if(r.error)return $('qlist').textContent=r.error.message;if(!r.data.length)return $('qlist').textContent='अभी कोई Quiz नहीं है।';
- const grouped={};
- r.data.forEach(q=>{const folder=(q.medium||'non_urdu')+'|'+(q.subject||'General')+'|'+(q.chapter||'General');if(!grouped[folder])grouped[folder]=[];grouped[folder].push(q)});
- $('qlist').innerHTML=Object.keys(grouped).map(folder=>{
-  const arr=grouped[folder],q=arr[0],medium=q.medium==='urdu'?'Urdu Medium':'Non-Urdu Medium';
-  const folderLabel=medium+' / '+(q.subject||'General')+' / '+(q.chapter||'General');
-  const cards=arr.map(x=>'<article class="listitem"><div class="row"><b>'+esc(x.title)+'</b><span class="pill '+(x.is_published?'published':'')+'">'+(x.is_published?'Published':'Draft')+'</span></div><p class="small">'+x.question_count+' Questions · '+esc(x.difficulty||'mixed')+'</p><div class="actions"><button class="secondary" data-copy="'+esc(x.share_code)+'">Copy Link</button><button class="green" data-pub="'+x.id+'">Publish</button><button class="red" data-remove="'+x.id+'">Delete</button></div></article>').join('');
-  return '<section class="card"><div class="row"><h2>'+esc(folderLabel)+'</h2><span class="pill">'+arr.length+' quiz(es)</span></div><p class="small">Auto folder: '+esc(folderLabel)+'</p>'+cards+'</section>';
- }).join('');
- document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(link(b.dataset.copy)));
- document.querySelectorAll('[data-pub]').forEach(b=>b.onclick=async()=>{const x=await db.from('quizzes').update({is_published:true,updated_at:new Date().toISOString()}).eq('id',b.dataset.pub);if(x.error)say(x.error.message);else quizzesPage()});
- document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{if(!confirm('Quiz और उसके परिणाम delete होंगे। जारी रखें?'))return;const x=await db.from('quizzes').delete().eq('id',b.dataset.remove);if(x.error)say(x.error.message);else quizzesPage()});
+async function libraryPage(){
+ const rows=await getQuizzes();
+ $('page').innerHTML='<h2 class="page-title">Quiz Library</h2><section class="panel"><header class="panel-head"><span>Saved Quizzes</span><button class="view-all" id="newQuiz">＋ Create Quiz</button></header><div class="table-wrap"><table><thead><tr><th>#</th><th>Quiz Title</th><th>Medium</th><th>Subject / Chapter</th><th>Questions</th><th>Status</th><th>Actions</th></tr></thead><tbody id="libraryRows"></tbody></table></div></section>';
+ $('newQuiz').onclick=()=>{questions=[];quizMeta={medium,subject,chapter,difficulty};navigate('create')};
+ $('libraryRows').innerHTML=rows.length?rows.map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(q.title)+'</td><td>'+esc(q.medium==='urdu'?'Urdu':'Non-Urdu')+'</td><td>'+esc(q.subject||'—')+(q.chapter?' / '+esc(q.chapter):'')+'</td><td>'+q.question_count+'</td><td>'+(q.is_published?'Published':'Draft')+'</td><td><button class="table-action view" data-view="'+q.id+'">◉</button><button class="table-action share" data-share="'+esc(q.share_code)+'">↗</button><button class="table-action del" data-delete="'+q.id+'">▣</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">No quizzes saved yet.</td></tr>';
+ bindQuizRowActions();
 }
-
+async function sharesPage(){
+ const rows=await getQuizzes();$('page').innerHTML='<h2 class="page-title">Student Share Links</h2><section class="card">'+(rows.filter(q=>q.is_published).length?rows.filter(q=>q.is_published).map(q=>'<article class="question-card"><b>'+esc(q.title)+'</b><p class="small">'+esc(q.subject)+' · '+q.question_count+' questions</p><input readonly value="'+esc(shareUrl(q.share_code))+'"><button class="btn secondary" data-share="'+esc(q.share_code)+'">Copy link</button></article>').join(''):'<div class="empty">No published quizzes yet.</div>')+'</section>';
+ document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>copyText(shareUrl(b.dataset.share)));
+}
 async function resultsPage(){
-$('content').innerHTML='<section class="card"><h2>Student Results</h2><div id="rlist">Loading…</div></section>';
-const q=await db.from('quizzes').select('id,title');if(q.error)return $('rlist').textContent=q.error.message;if(!q.data.length)return $('rlist').textContent='पहले Quiz बनाएं।';
-const ids=q.data.map(x=>x.id),names=Object.fromEntries(q.data.map(x=>[x.id,x.title]));
-const r=await db.from('quiz_attempts').select('quiz_id,student_name,score,total_questions,submitted_at').in('quiz_id',ids).order('submitted_at',{ascending:false}).limit(300);if(r.error)return $('rlist').textContent=r.error.message;
-const avg=r.data.length?Math.round(r.data.reduce((s,x)=>s+(x.total_questions?x.score*100/x.total_questions:0),0)/r.data.length):0;
-$('rlist').innerHTML='<div class="stats"><div><b>'+r.data.length+'</b><span>Attempts</span></div><div><b>'+q.data.length+'</b><span>Quizzes</span></div><div><b>'+avg+'%</b><span>Average</span></div></div>'+(r.data.length?r.data.map(x=>'<article class="listitem"><div class="row"><b>'+esc(x.student_name)+'</b><b>'+x.score+'/'+x.total_questions+'</b></div><p class="small">'+esc(names[x.quiz_id]||'Quiz')+' · '+new Date(x.submitted_at).toLocaleString()+'</p></article>').join(''):'<p class="notice">अभी कोई Result नहीं आया।</p>');
+ const [rows,attempts]=await Promise.all([getQuizzes(),getAttempts()]);
+ const names=Object.fromEntries(rows.map(q=>[q.id,q.title]));
+ $('page').innerHTML='<h2 class="page-title">Student Results</h2><section class="stats"><article class="stat students"><span class="sico">👥</span><div><strong>'+new Set(attempts.map(a=>a.student_name.toLowerCase())).size+'</strong><span>Students</span></div></article><article class="stat quizzes"><span class="sico">📝</span><div><strong>'+attempts.length+'</strong><span>Attempts</span></div></article><article class="stat accuracy"><span class="sico">✓</span><div><strong>'+accuracyLabel(attempts)+'</strong><span>Average score</span></div></article><article class="stat rating"><span class="sico">🏆</span><div><strong>'+rows.filter(q=>q.is_published).length+'</strong><span>Published quizzes</span></div></article></section><section class="panel"><header class="panel-head">Recent Student Attempts</header><div class="table-wrap"><table><thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Submitted</th></tr></thead><tbody>'+(attempts.length?attempts.map(a=>'<tr><td>'+esc(a.student_name)+'</td><td>'+esc(names[a.quiz_id]||'Quiz')+'</td><td>'+a.score+'/'+a.total_questions+'</td><td>'+dateLabel(a.submitted_at)+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">No student attempts yet.</td></tr>')+'</tbody></table></div></section>';
 }
-async function studentPage(){
-topRight.textContent='Student Quiz';app.innerHTML='<section class="card">Quiz loading…</section>';
-try{const a=await db.from('published_quizzes').select('*').eq('share_code',code).single();if(a.error)throw a.error;const b=await db.from('published_quiz_questions').select('*').eq('quiz_id',a.data.id).order('position');if(b.error)throw b.error;if(!b.data.length)throw Error('इस Quiz में प्रश्न नहीं हैं।');stuQuiz=a.data;stuQs=b.data;studentIntro()}catch(e){app.innerHTML='<section class="card"><h2>Quiz नहीं मिला</h2><p>'+esc(e.message)+'</p></section>'}
+function accuracyLabel(a){const total=a.reduce((s,x)=>s+(Number(x.total_questions)||0),0),score=a.reduce((s,x)=>s+(Number(x.score)||0),0);return total?((score/total)*100).toFixed(1)+'%':'—'}
+async function analyticsPage(){
+ const [rows,attempts]=await Promise.all([getQuizzes(),getAttempts()]);
+ const total=attempts.reduce((s,a)=>s+(+a.total_questions||0),0),score=attempts.reduce((s,a)=>s+(+a.score||0),0);
+ $('page').innerHTML='<h2 class="page-title">Performance Analytics</h2><section class="stats"><article class="stat students"><span class="sico">👥</span><div><strong>'+new Set(attempts.map(a=>a.student_name.toLowerCase())).size+'</strong><span>Total Students</span></div></article><article class="stat quizzes"><span class="sico">✅</span><div><strong>'+rows.length+'</strong><span>Quizzes Created</span></div></article><article class="stat accuracy"><span class="sico">▥</span><div><strong>'+accuracyLabel(attempts)+'</strong><span>Average Accuracy</span></div></article><article class="stat rating"><span class="sico">📝</span><div><strong>'+attempts.length+'</strong><span>Quiz Attempts</span></div></article></section><section class="panel"><header class="panel-head">Quiz Performance</header><div class="table-wrap"><table><thead><tr><th>Quiz</th><th>Subject</th><th>Questions</th><th>Published</th><th>Attempts</th></tr></thead><tbody>'+(rows.length?rows.map(q=>'<tr><td>'+esc(q.title)+'</td><td>'+esc(q.subject||'—')+'</td><td>'+q.question_count+'</td><td>'+(q.is_published?'Yes':'No')+'</td><td>'+attempts.filter(a=>a.quiz_id===q.id).length+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">Analytics will appear after creating quizzes and receiving attempts.</td></tr>')+'</tbody></table></div></section>';
 }
-function studentIntro(){
-app.innerHTML='<section class="card"><div class="studentbar"><h2>'+esc(stuQuiz.title)+'</h2><p>'+stuQs.length+' Questions · '+esc(stuQuiz.language)+'</p></div><p>'+esc(stuQuiz.description||'अपना नाम लिखें और Quiz शुरू करें।')+'</p><label>विद्यार्थी का नाम / Student Name</label><input id="sname" maxlength="120" placeholder="अपना नाम"><button id="start" class="full">Start Quiz</button></section>';
-$('start').onclick=()=>{stuName=$('sname').value.trim();if(!stuName)return say('अपना नाम लिखें।');renderStudent()};
+function settingsPage(){
+ $('page').innerHTML='<h2 class="page-title">Settings</h2><section class="card"><h3>Teacher Account</h3><p>'+esc(user.email||'')+'</p><p class="small">Backend: Supabase · Frontend: GitHub Pages</p><div class="notice">Upload limit: 30 MB. Source files are stored in a private Supabase bucket. Browser uses a publishable key; no service-role key is embedded in the page.</div><button class="btn red" id="logoutSettings">Logout</button></section><section class="card"><h3>Quiz Defaults</h3><p>Board: Bihar Board · Class: 10 / Matric</p><p>Question batches: maximum 100 per quiz. Larger imports are split into Quiz 1, Quiz 2, etc.</p><p>Languages: Hindi / Devanagari, English and bilingual.</p></section>';
+ $('logoutSettings').onclick=async()=>{await db.auth.signOut();user=null;authPage()};
 }
-function renderStudent(){
-answers={};submitted=false;
-const cards=stuQs.map((q,i)=>'<article class="qcard"><b>Q'+(i+1)+'. '+esc(q.question_text)+'</b>'+(q.question_text_en?'<p class="small">'+esc(q.question_text_en)+'</p>':'')+['a','b','c','d'].map(v=>'<label class="option"><input type="radio" name="q_'+q.id+'" value="'+v.toUpperCase()+'"><span><b>'+v.toUpperCase()+'.</b> '+esc(q['option_'+v])+(stuQuiz.language==='both'&&q['option_'+v+'_en']?' <small>('+esc(q['option_'+v+'_en'])+')</small>':'')+'</span></label>').join('')+'</article>').join('');
-app.innerHTML='<section class="card"><div class="studentbar"><h2>'+esc(stuQuiz.title)+'</h2><p>'+esc(stuName)+'</p></div>'+cards+'<button id="submit" class="green full">Submit Quiz</button></section>';
-document.querySelectorAll('input[type="radio"]').forEach(x=>x.onchange=()=>answers[x.name.slice(2)]=x.value);
-$('submit').onclick=submitStudent;
-if(stuQuiz.time_limit_minutes){let secs=stuQuiz.time_limit_minutes*60,display=document.createElement('p');display.className='timer';display.id='timer';display.textContent=stuQuiz.time_limit_minutes+':00';$('submit').before(display);timer=setInterval(()=>{secs--;const t=$('timer');if(t)t.textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');if(secs<=0)submitStudent()},1000)}
+function helpPage(){
+ $('page').innerHTML='<h2 class="page-title">Help & Support</h2><section class="card"><h3>How to create a quiz</h3><ol><li>Choose Urdu or Non-Urdu Medium.</li><li>Select subject and enter chapter.</li><li>Upload the original PDF/image and send it to ChatGPT.</li><li>Paste the returned JSON and verify correct answers.</li><li>Publish and share the student link.</li></ol><div class="notice">Source questions should remain verbatim. Do not guess correct answers when the source has no answer key.</div></section>';
 }
-async function submitStudent(){
-if(submitted)return;submitted=true;if(timer){clearInterval(timer);timer=null}const b=$('submit');busy(b,true,'Submitting…');
-try{const r=await db.rpc('submit_quiz_attempt',{p_share_code:code,p_student_name:stuName,p_answers:answers});if(r.error)throw r.error;studentReview(r.data)}catch(e){submitted=false;busy(b,false);say(e.message)}
+function accuracyLabelShort(a){return accuracyLabel(a)}
+async function studentPage(code){
+ $('app').innerHTML='<main class="student-wrap"><section class="student-head"><h2>AI Quiz Master · Bihar Board Class 10</h2><p>Student Quiz</p></section><section id="studentContent" class="card">Loading quiz…</section></main>';
+ try{
+  const a=await db.from('published_quizzes').select('*').eq('share_code',code).single();if(a.error)throw a.error;
+  const b=await db.from('published_quiz_questions').select('*').eq('quiz_id',a.data.id).order('position');if(b.error)throw b.error;
+  if(!b.data.length)throw new Error('No questions found');const quiz=a.data,qs=b.data;
+  $('studentContent').innerHTML='<h2>'+esc(quiz.title)+'</h2><p>'+esc(quiz.description||'')+'</p><p class="small">'+qs.length+' questions · '+esc(quiz.language)+'</p><label>Student name</label><input id="studentName" placeholder="Enter your name"><button class="btn green" id="startQuiz">Start Quiz</button>';
+  $('startQuiz').onclick=()=>{const name=$('studentName').value.trim();if(!name)return toast('अपना नाम लिखें।');runStudentQuiz(quiz,qs,name,code)};
+ }catch(e){$('studentContent').textContent='Quiz unavailable: '+e.message}
 }
-function studentReview(data){
-const map=Object.fromEntries(data.review.map(x=>[x.question_id,x]));
-const cards=stuQs.map((q,i)=>{const r=map[q.id]||{};const opts=['a','b','c','d'].map(v=>{const L=v.toUpperCase();let c='option';if(L===r.correct_option)c+=' correct';if(L===r.chosen_option&&L!==r.correct_option)c+=' wrong';return '<div class="'+c+'"><b>'+L+'.</b> '+esc(q['option_'+v])+(L===r.correct_option?' ✓':(L===r.chosen_option?' ✕':''))+'</div>'}).join('');return '<article class="qcard"><b>Q'+(i+1)+'. '+esc(q.question_text)+'</b>'+opts+(r.is_unanswered?'<p class="small">Unattempted — सही उत्तर Green में दिखाया गया है।</p>':'')+(q.explanation?'<p class="notice">'+esc(q.explanation)+'</p>':'')+'</article>'}).join('');
-const pct=data.total_questions?Math.round(data.score*100/data.total_questions):0;
-app.innerHTML='<section class="card"><div class="studentbar"><h2>Quiz Result</h2><p>'+esc(stuQuiz.title)+'</p></div><div class="score">'+data.score+' / '+data.total_questions+' · '+pct+'%</div><p class="notice">Green = सही उत्तर · Red = गलत चुना गया उत्तर · Unattempted का सही उत्तर Green</p></section><section class="card"><h2>Answer Review</h2>'+cards+'</section>';
+function runStudentQuiz(quiz,qs,name,code){
+ let answers={},done=false,seconds=(quiz.time_limit_minutes||0)*60;
+ const draw=()=>{
+  $('studentContent').innerHTML='<h2>'+esc(quiz.title)+'</h2><p>'+esc(name)+(seconds?' · Time remaining: <b id="remaining"></b>':'')+'</p>'+qs.map((q,i)=>'<article class="student-question"><b>Q'+(i+1)+'. '+esc(q.question_text)+'</b>'+(q.question_text_en?'<p class="small">'+esc(q.question_text_en)+'</p>':'')+['a','b','c','d'].map(k=>'<label class="student-option"><input type="radio" name="q'+q.id+'" value="'+k.toUpperCase()+'"><span>'+k.toUpperCase()+'. '+esc(q['option_'+k])+'</span></label>').join('')+'</article>').join('')+'<button class="btn green" id="submitStudent">Submit Quiz</button>';
+  document.querySelectorAll('input[type="radio"]').forEach(x=>x.onchange=()=>answers[x.name.slice(1)]=x.value);
+  $('submitStudent').onclick=submit;
+  if(seconds){const tick=()=>{const el=$('remaining');if(!el)return;el.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)submit();else{seconds--;timer=setTimeout(tick,1000)}};tick()}
+ };
+ const submit=async()=>{if(done)return;done=true;clearTimeout(timer);$('submitStudent').disabled=true;const r=await db.rpc('submit_quiz_attempt',{p_share_code:code,p_student_name:name,p_answers:answers});if(r.error){done=false;toast(r.error.message);return}review(r.data)};
+ const review=data=>{
+  const byId=Object.fromEntries(data.review.map(x=>[x.question_id,x]));
+  $('studentContent').innerHTML='<h2>Result: '+data.score+'/'+data.total_questions+'</h2><p class="notice">Green = correct answer · Red = your incorrect selection.</p>'+qs.map((q,i)=>{const x=byId[q.id];return '<article class="student-question"><b>Q'+(i+1)+'. '+esc(q.question_text)+'</b>'+['a','b','c','d'].map(k=>{const L=k.toUpperCase(),cl='student-option '+(L===x.correct_option?'correct':(L===x.chosen_option?'wrong':''));return '<div class="'+cl+'">'+L+'. '+esc(q['option_'+k])+'</div>'}).join('')+(q.explanation?'<p class="small">'+esc(q.explanation)+'</p>':'')+'</article>'}).join('');
+ };
+ draw();
 }
-if(code)studentPage();else{
-db.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;if(user)shell();else auth()});
-db.auth.onAuthStateChange((_e,s)=>{user=s?s.user:null;if(user&&!document.querySelector('[data-page]'))shell();if(!user&&!code)auth()});
+const code=new URL(location.href).searchParams.get('quiz');
+if(code)studentPage(code);
+else{
+ db.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;if(user)shell();else authPage()});
+ db.auth.onAuthStateChange((_e,s)=>{user=s?s.user:null;if(user&&!document.querySelector('.app'))shell();if(!user&&!code&&!document.querySelector('.auth-shell'))authPage()});
 }
 })();
-</script></body></html>
+</script>
+</body>
+</html>
