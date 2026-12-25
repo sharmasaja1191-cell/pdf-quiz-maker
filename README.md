@@ -27,6 +27,17 @@ https://sharmasaja1191-cell.github.io/pdf-quiz-maker/
 - Import ChatGPT's JSON response, review questions and verify answer keys before publishing.
 - Up to 100 questions per quiz. Larger imports are split into Quiz 1, Quiz 2, and so on.
 - Teacher quiz library, student share links, student attempts and results.
+- Chapter Study Hub for every selected subject/chapter: PDF notes, short Q&A, long Q&A, objective questions, and linked chapter quizzes.
+- Teacher can save materials as drafts, publish/unpublish them, and share a student-facing chapter link.
+- Published chapter PDFs remain in the private Storage bucket; Storage RLS permits student downloads only for PDFs linked to published chapter material rows.
+- ChatGPT prompt hand-off plus JSON import for short answers, long answers, and objective question sets.
+
+
+## Chapter Study Hub
+
+Each selected chapter has five sections: PDF Notes, Short Question–Answer, Long Question–Answer, Objective Questions, and Chapter Quiz. Teachers can add content, save it as a draft, publish or unpublish it, and share a chapter page with students. For Q&A and objective content, use the in-app ChatGPT prompt, attach the matching textbook/source, and import the JSON response. The app does not silently invent textbook questions or answer keys.
+
+Chapter names are entered by the teacher or suggested from that teacher's existing quizzes and saved chapter materials. A verified, complete BSEB chapter catalogue has not yet been seeded; the official BSEB Matric Model Question Paper 2027 subject list is available at https://biharboardonline.com/modelpapermatric.html.
 
 ## Question accuracy and scanned files
 
