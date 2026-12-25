@@ -61,7 +61,12 @@ create policy "Teachers delete their own chapter materials"
   on public.chapter_materials for delete to authenticated
   using (teacher_id = (select auth.uid()));
 
-grant select on public.chapter_materials to anon, authenticated;
+grant select on public.chapter_materials to authenticated;
+revoke select on public.chapter_materials from anon;
+grant select (
+  id, board, class_level, medium, subject, chapter, material_type,
+  title, content, file_path, file_name, file_size_bytes, is_published, created_at
+) on public.chapter_materials to anon;
 grant insert, update, delete on public.chapter_materials to authenticated;
 
 drop policy if exists "Students read published chapter PDFs" on storage.objects;
