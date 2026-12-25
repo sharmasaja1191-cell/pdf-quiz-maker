@@ -702,6 +702,50 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .promoBanner.referenceBanner .promoText p,.promoBanner.referenceBanner .promoText button{animation:none!important}
 }
 
+
+/* Premium large banner typography — restore the bold, prominent headline scale */
+.promoBanner.referenceBanner .promoText{
+ gap:8px!important;
+}
+.promoBanner.referenceBanner .promoText h1{
+ font-family:Impact,"Arial Black",Arial,sans-serif!important;
+ font-size:clamp(38px,3.35vw,54px)!important;
+ font-weight:1000!important;
+ font-style:italic!important;
+ letter-spacing:-1.15px!important;
+ line-height:1.02!important;
+ text-shadow:0 2px 0 rgba(255,255,255,.45),0 3px 0 rgba(8,40,95,.12)!important;
+}
+.promoBanner.referenceBanner .promoText p{
+ font-family:Impact,"Arial Black",Arial,sans-serif!important;
+ font-size:clamp(18px,1.75vw,26px)!important;
+ font-weight:950!important;
+ letter-spacing:.1px!important;
+ padding:6px 22px!important;
+ line-height:1.08!important;
+ box-shadow:0 3px 0 rgba(150,20,27,.14);
+}
+.promoBanner.referenceBanner .promoText button{
+ font-family:Impact,"Arial Black",Arial,sans-serif!important;
+ font-size:clamp(17px,1.35vw,21px)!important;
+ font-weight:900!important;
+ letter-spacing:.15px!important;
+ padding:8px 28px!important;
+ text-shadow:0 1px 1px rgba(90,0,0,.2);
+}
+@media(max-width:1150px){
+ .promoBanner.referenceBanner .promoText{gap:5px!important}
+ .promoBanner.referenceBanner .promoText h1{font-size:clamp(25px,3.8vw,39px)!important;letter-spacing:-.65px!important}
+ .promoBanner.referenceBanner .promoText p{font-size:clamp(14px,2vw,20px)!important;padding:4px 12px!important}
+ .promoBanner.referenceBanner .promoText button{font-size:clamp(13px,1.65vw,17px)!important;padding:6px 17px!important}
+}
+@media(max-width:620px){
+ .promoBanner.referenceBanner .promoText{gap:3px!important}
+ .promoBanner.referenceBanner .promoText h1{font-size:clamp(16px,4.25vw,23px)!important;letter-spacing:-.3px!important}
+ .promoBanner.referenceBanner .promoText p{font-size:clamp(9px,2.4vw,13px)!important;padding:3px 7px!important}
+ .promoBanner.referenceBanner .promoText button{font-size:clamp(9px,2.1vw,12px)!important;padding:4px 10px!important}
+}
+
 </style>
 </head>
 <body>
