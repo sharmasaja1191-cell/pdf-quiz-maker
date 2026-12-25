@@ -110,19 +110,32 @@ body{background:#f4f6fb;color:var(--ink)}
 @media(max-width:1100px){.shopGrid{grid-template-columns:minmax(0,1fr)}.trendingRail{display:grid;grid-template-columns:1fr 1fr}.trendHead{grid-column:1/-1}.trendOffer{margin:8px}.trendRow{min-width:0}}
 @media(max-width:620px){.shopGrid{grid-template-columns:1fr}.trendingRail{display:block}#products{grid-template-columns:repeat(2,minmax(0,1fr))}.trendHead{font-size:13px}.trendRow{padding:7px}.trendThumb{width:48px;height:45px;flex-basis:48px}}
 
+
+/* Brand artwork matching the supplied BoloBuy reference */
+.brandLogo{width:64px;height:64px;object-fit:contain;flex:0 0 64px}
+.promoBanner{background-image:url("assets/bolobuy-sale-banner.svg");background-size:cover;background-position:center;min-height:165px;padding:20px 34px}
+.promoBanner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,214,0,.20),rgba(255,185,0,.05) 55%,transparent);pointer-events:none}
+.promoText{max-width:70%;z-index:2}
+.promoText small{display:none}
+.promoText h1{font-size:clamp(34px,4vw,54px);font-weight:950;color:#09285f;text-shadow:0 1px 0 #fff6}
+.promoText p{display:inline-block;background:#d81731;color:white;padding:7px 18px;transform:skew(-8deg);font-size:20px;font-weight:900}
+.promoText button{display:block;margin-top:5px;background:#df1234;padding:10px 26px;font-size:17px}
+.promoArt{display:none}
+@media(max-width:620px){.brandLogo{width:46px;height:46px;flex-basis:46px}.promoBanner{min-height:116px;background-position:center;padding:11px 13px}.promoText{max-width:72%}.promoText h1{font-size:23px}.promoText p{font-size:11px;padding:4px 8px;margin:4px 0}.promoText button{font-size:11px;padding:6px 12px;margin-top:3px}}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="bar">
-  <div class="brand"><span class="mark">🛍️</span><span>Bolo<span style="color:#f27b00">Buy</span><small class="tagline">Jo chahiye, aasani se</small></span></div>
+  <div class="brand"><img class="brandLogo" src="assets/bolobuy-logo.svg" alt="BoloBuy logo"><span>Bolo<span style="color:#f27b00">Buy</span><small class="tagline">Jo chahiye, aasani se</small></span></div>
   <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️</button></div>
   <div class="barRight"><button class="pill locationPill">📍 Delhi</button><button class="pill" id="languageToggle" type="button">हिन्दी | English</button><button class="pill accountPill" aria-label="Account">●</button><button class="pill accountPill" aria-label="Wishlist">♥</button><button class="pill accountPill" aria-label="Cart">🛒</button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
  </div>
 </header>
 <div class="promoBanner">
  <div class="promoText"><small>LIMITED TIME OFFER</small><h1>Today's Special Savings</h1><p>Big discounts. Limited time only!</p><button type="button" id="promoShop">Shop now&nbsp; ›</button></div>
- <div class="promoArt" aria-hidden="true">🛍️　🎁</div>
+ 
 </div>
 <div class="appShell">
  <aside class="sidebar">
@@ -205,7 +218,9 @@ function applyLanguage(){
  document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');renderProducts();
 }
 $('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage();$('languageToggle').textContent=currentLanguage==='hi'?'English':'हिन्दी | English'});
-$('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});$('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});
+$('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});
+function syncPromoLanguage(){if(!$('promoTitle'))return;const hi=currentLanguage==='hi';$('promoTitle').textContent=hi?'आज की खास बचत':"Today's Special Savings";$('promoSubtitle').textContent=hi?'बड़ी छूट, सीमित समय के लिए!':'Big discounts, limited time only!';$('promoShop').textContent=hi?'अभी खरीदें  ›':'Shop now  ›'}
+const originalApplyLanguage=applyLanguage;applyLanguage=function(){originalApplyLanguage();syncPromoLanguage()};syncPromoLanguage();$('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});
 $('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang=currentLanguage==='hi'?'hi-IN':'en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='language'){$('languageToggle').click();return}if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
 
