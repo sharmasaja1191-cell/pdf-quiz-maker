@@ -494,8 +494,27 @@ async function dashboardPage(){
  $('mediumUrdu').onclick=()=>setMedium('urdu');
  $('mediumNonUrdu').onclick=()=>setMedium('non_urdu');
  syncMediumUI();
- const subj=$('dashSubject');subj.innerHTML=subjectsFor(medium).map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');subj.value=subjectsFor(medium).includes(subject)?subject:subjectsFor(medium)[0];
- subj.onchange=()=>subject=subj.value;$('dashChapter').value=chapter;$('dashChapter').oninput=()=>chapter=$('dashChapter').value;
+ const subj=$('dashSubject');
+ let dashboardQuizzes=[],dashboardChapterRows=[];
+ const renderChapterOptions=()=>{
+  const selectedSubject=subj.value;
+  const chaps=[...new Set([
+   ...catalogChaptersFor(medium,selectedSubject),
+   ...dashboardQuizzes.filter(q=>q.medium===medium&&q.subject===selectedSubject&&q.chapter).map(q=>q.chapter),
+   ...dashboardChapterRows.filter(x=>x.medium===medium&&x.subject===selectedSubject&&x.chapter).map(x=>x.chapter)
+  ])];
+  $('chapterList').innerHTML=chaps.map(c=>'<option value="'+esc(c)+'"></option>').join('');
+ };
+ subj.innerHTML=subjectsFor(medium).map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
+ subj.value=subjectsFor(medium).includes(subject)?subject:subjectsFor(medium)[0];
+ subj.onchange=()=>{
+  subject=subj.value;
+  chapter='';
+  $('dashChapter').value='';
+  renderChapterOptions();
+ };
+ $('dashChapter').value=chapter;
+ $('dashChapter').oninput=()=>chapter=$('dashChapter').value;
  document.querySelectorAll('[data-difficulty]').forEach(b=>{b.classList.toggle('active',b.dataset.difficulty===difficulty);b.onclick=()=>{difficulty=b.dataset.difficulty;document.querySelectorAll('[data-difficulty]').forEach(x=>x.classList.toggle('active',x===b))}});
  $('generateQuiz').onclick=()=>{subject=$('dashSubject').value;chapter=$('dashChapter').value.trim();quizMeta={medium,subject,chapter,difficulty};questions=[];navigate('create');if(selectedFile)toast('Source ready. “Send to ChatGPT” दबाकर original questions तैयार करें।')};
  $('openChapter').onclick=()=>{subject=$('dashSubject').value;chapter=$('dashChapter').value.trim();if(!chapter)return toast('Chapter का नाम चुनें या लिखें।');quizMeta={medium,subject,chapter,difficulty};navigate('chapter')};
@@ -511,12 +530,9 @@ async function dashboardPage(){
  $('statAccuracy').textContent=total?((correct/total)*100).toFixed(1)+'%':'—';
  $('statPublished').textContent=String(quizzes.filter(q=>q.is_published).length);
  bindQuizRowActions();
- const chaps=[...new Set([
-  ...catalogChaptersFor(medium,subject),
-  ...quizzes.filter(q=>q.medium===medium&&q.subject===subject&&q.chapter).map(q=>q.chapter),
-  ...((chapterRows.data||[]).filter(x=>x.medium===medium&&x.subject===subject).map(x=>x.chapter))
- ])];
- $('chapterList').innerHTML=chaps.map(c=>'<option value="'+esc(c)+'"></option>').join('');
+ dashboardQuizzes=quizzes||[];
+ dashboardChapterRows=chapterRows.data||[];
+ renderChapterOptions();
 }
 function bindQuizRowActions(){
  document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>copyText(shareUrl(b.dataset.share)));
@@ -554,13 +570,27 @@ function parseQuestionJson(raw){
 function renderCreate(){
  view='create';document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav==='create'));
  const meta=quizMeta||{};
- $('page').innerHTML='<h2 class="page-title">Create Quiz · Bihar Board Class 10</h2><section class="card"><div class="form-grid"><div><label>Medium</label><select id="cMedium"><option value="urdu">Urdu Medium</option><option value="non_urdu">Non-Urdu Medium</option></select></div><div><label>Subject</label><select id="cSubject"></select></div><div><label>Chapter</label><input id="cChapter" placeholder="Enter chapter name"></div><div><label>Difficulty</label><select id="cDifficulty"><option value="auto">Auto</option><option value="mixed">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div></div><label>Quiz Title</label><input id="cTitle" placeholder="Class 10 – Subject – Chapter"><label>Description (optional)</label><textarea id="cDescription" rows="2"></textarea><div class="form-grid"><div><label>Question Language</label><select id="cLanguage"><option value="both">Hindi + English</option><option value="hi">Hindi / Devanagari</option><option value="en">English</option></select></div><div><label>Time limit (minutes, optional)</label><input id="cTime" type="number" min="1" max="600" placeholder="30"></div></div></section><section class="card"><h3>Source PDF / Image</h3><div class="source-box"><b>📄 '+(selectedFile?esc(selectedFile.name):'Choose PDF or image')+'</b><p class="small">Maximum 30 MB · PDF, JPG, PNG, WEBP</p><button class="btn secondary" id="chooseSource">Choose source file</button><button class="btn green" id="sendToChatGPT">Send to ChatGPT</button></div><p class="notice">ChatGPT से original questions और options जस-के-तस रखने को कहें। जहाँ answer key नहीं है वहाँ सही answer अनुमान से न भरें। JSON response नीचे import करें।</p><label>ChatGPT JSON response</label><textarea id="createJson" rows="5" placeholder="Paste the ChatGPT questions JSON here"></textarea><div class="form-actions"><button class="btn" id="importCreateJson">Import JSON</button><button class="btn secondary" id="addManual">Add a question manually</button></div></section><section class="card"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><h3>Question Editor</h3><b id="questionCount">'+questions.length+' Questions</b></div><div id="questionEditor"></div><div class="form-actions"><button class="btn secondary" id="addMore">＋ Add Question</button><button class="btn secondary" id="saveDraft">Save Draft</button><button class="btn green" id="publishQuiz">Publish & Share</button></div></section>';
+ $('page').innerHTML='<h2 class="page-title">Create Quiz · Bihar Board Class 10</h2><section class="card"><div class="form-grid"><div><label>Medium</label><select id="cMedium"><option value="urdu">Urdu Medium</option><option value="non_urdu">Non-Urdu Medium</option></select></div><div><label>Subject</label><select id="cSubject"></select></div><div><label>Chapter</label><input id="cChapter" list="createChapterList" placeholder="Choose or enter chapter"><datalist id="createChapterList"></datalist></div><div><label>Difficulty</label><select id="cDifficulty"><option value="auto">Auto</option><option value="mixed">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div></div><label>Quiz Title</label><input id="cTitle" placeholder="Class 10 – Subject – Chapter"><label>Description (optional)</label><textarea id="cDescription" rows="2"></textarea><div class="form-grid"><div><label>Question Language</label><select id="cLanguage"><option value="both">Hindi + English</option><option value="hi">Hindi / Devanagari</option><option value="en">English</option></select></div><div><label>Time limit (minutes, optional)</label><input id="cTime" type="number" min="1" max="600" placeholder="30"></div></div></section><section class="card"><h3>Source PDF / Image</h3><div class="source-box"><b>📄 '+(selectedFile?esc(selectedFile.name):'Choose PDF or image')+'</b><p class="small">Maximum 30 MB · PDF, JPG, PNG, WEBP</p><button class="btn secondary" id="chooseSource">Choose source file</button><button class="btn green" id="sendToChatGPT">Send to ChatGPT</button></div><p class="notice">ChatGPT से original questions और options जस-के-तस रखने को कहें। जहाँ answer key नहीं है वहाँ सही answer अनुमान से न भरें। JSON response नीचे import करें।</p><label>ChatGPT JSON response</label><textarea id="createJson" rows="5" placeholder="Paste the ChatGPT questions JSON here"></textarea><div class="form-actions"><button class="btn" id="importCreateJson">Import JSON</button><button class="btn secondary" id="addManual">Add a question manually</button></div></section><section class="card"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><h3>Question Editor</h3><b id="questionCount">'+questions.length+' Questions</b></div><div id="questionEditor"></div><div class="form-actions"><button class="btn secondary" id="addMore">＋ Add Question</button><button class="btn secondary" id="saveDraft">Save Draft</button><button class="btn green" id="publishQuiz">Publish & Share</button></div></section>';
  addDashboardBack();
  $('cMedium').value=meta.medium||medium;
- function fillSubjects(){const list=subjectsFor($('cMedium').value);$('cSubject').innerHTML=list.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');$('cSubject').value=list.includes(meta.subject||subject)?(meta.subject||subject):list[0]}
- fillSubjects();$('cMedium').onchange=fillSubjects;
+ function fillChapterSuggestions(){
+  const options=catalogChaptersFor($('cMedium').value,$('cSubject').value);
+  $('createChapterList').innerHTML=options.map(c=>'<option value="'+esc(c)+'"></option>').join('');
+ }
+ function fillSubjects(){
+  const list=subjectsFor($('cMedium').value);
+  $('cSubject').innerHTML=list.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
+  $('cSubject').value=list.includes(meta.subject||subject)?(meta.subject||subject):list[0];
+  fillChapterSuggestions();
+ }
+ fillSubjects();
+ $('cMedium').onchange=()=>{fillSubjects();$('cChapter').value='';};
  $('cChapter').value=meta.chapter||chapter||'';$('cDifficulty').value=meta.difficulty||difficulty;
- $('cTitle').value=meta.title||(($('cSubject').value||subject)+(($('cChapter').value)?' – '+$('cChapter').value:''));$('cSubject').onchange=()=>{if(!$('cTitle').dataset.manual)$('cTitle').value=$('cSubject').value+($('cChapter').value?' – '+$('cChapter').value:'')};
+ $('cTitle').value=meta.title||(($('cSubject').value||subject)+(($('cChapter').value)?' – '+$('cChapter').value:''));
+ $('cSubject').onchange=()=>{
+  fillChapterSuggestions();$('cChapter').value='';
+  if(!$('cTitle').dataset.manual)$('cTitle').value=$('cSubject').value;
+ };
  $('cChapter').oninput=()=>{if(!$('cTitle').dataset.manual)$('cTitle').value=$('cSubject').value+($('cChapter').value?' – '+$('cChapter').value:'')};
  $('cTitle').oninput=()=>$('cTitle').dataset.manual='1';
  $('chooseSource').onclick=()=>chooseFile('all');$('sendToChatGPT').onclick=sendSourceToChatGPT;
