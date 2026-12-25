@@ -106,7 +106,7 @@ function renderProducts(){
  $('products').innerHTML=items.map(p=>{
  const image=p.image_url?'<img loading="lazy" src="'+safeText(p.image_url)+'" alt="'+safeText(p.title)+'" onerror="this.remove()">':'<span class="placeholder">🛍️</span>';
  const discount=p.price&&p.original_price&&p.original_price>p.price?Math.round((1-p.price/p.original_price)*100)+'% off':'';
- return '<article class="product"><div class="photo">'+image+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(p.title)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">'+discount+'</div>':'')+'<button class="buy" data-details="'+p.id+'">View details</button></div></article>'
+ return '<article class="product"><div class="photo">'+image+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(p.title)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">'+discount+'</div>':'')+'<button class="buy" data-details="'+p.id+'">'+T('details')+'</button></div></article>'
  }).join('');
  document.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>openProduct(btn.dataset.details)));
 }
