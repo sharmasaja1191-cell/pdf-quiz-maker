@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827"><meta name="description" content="Smart Shopping — discover deals from trusted shopping platforms.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>BoloBuy | बोलो और खरीदो</title>
+<title>BoloBuy | Shop smarter</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <style>
 :root{--ink:#172033;--muted:#687386;--line:#e8ebf1;--bg:#f5f7fb;--card:#fff;--navy:#101827;--blue:#365cf5;--green:#11845b;--shadow:0 12px 34px rgba(18,32,58,.08)}
@@ -17,7 +17,7 @@
 </head>
 <body>
 <header class="top">
- <div class="bar"><div class="brand"><span class="mark">🛍</span> BoloBuy</div><div class="barRight"><button class="pill" id="installBtn" hidden>Install App</button><button class="pill" id="adminToggle">Admin</button></div></div>
+ <div class="bar"><div class="brand"><span class="mark">🛍</span> BoloBuy</div><div class="barRight"><button class="pill" id="languageToggle" type="button">हिन्दी</button><button class="pill" id="installBtn" hidden>Install App</button><button class="pill" id="adminToggle">Admin</button></div></div>
  <div class="hero"><div><div class="eyebrow">Shop smarter • Save more</div><h1>Great finds.<br>Better prices.</h1><p>Explore products from popular shopping platforms in one simple place.</p><div class="searchbox"><input id="search" placeholder="Search mobiles, fashion, home essentials…"><button id="searchBtn">Search</button></div></div><div class="heroBadge"><strong>One place to discover deals</strong><span>Compare listings, explore categories and shop directly on the original retailer's website.</span></div></div>
 </header>
 <main class="wrap">
@@ -26,8 +26,8 @@
  <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
  <div class="categories" id="categories"><button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button></div>
  <div class="sectionHead"><div><h2 id="productsTitle">Latest products</h2><p id="productCount">Loading products…</p></div><select id="sort" class="filter"><option value="new">Latest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
- <div class="grid" id="products"><div class="empty"><b>Connecting to Smart Shopping…</b>Please wait a moment.</div></div>
- <p class="note">Affiliate disclosure: Smart Shopping may earn a commission when you buy through qualifying links, at no additional cost to you. Prices and availability are controlled by the retailer and may change.</p>
+ <div class="grid" id="products"><div class="empty"><b>Connecting to BoloBuy…</b>Please wait a moment.</div></div>
+ <p class="note">Affiliate disclosure: BoloBuy may earn a commission when you buy through qualifying links, at no additional cost to you. Prices and availability are controlled by the retailer and may change.</p>
  <section class="admin hidden" id="adminPanel">
   <div class="adminHead"><h2>Admin workspace</h2><button class="secondary hidden" id="signOut">Sign out</button></div>
   <div id="loginBox"><p class="status">Sign in with the administrator account to manage listings. Admin access must first be enabled for your account.</p><form id="loginForm"><input class="wide" type="email" id="email" placeholder="Admin email" required><input class="wide" type="password" id="password" placeholder="Password" required><button class="primary wide" type="submit">Sign in</button></form><div class="status" id="loginStatus"></div></div>
@@ -51,14 +51,34 @@
   </div>
  </section>
 </main>
-<footer class="footer"><b>smart shopping</b><br>Discover • Compare • Shop<br>We redirect you to the retailer to complete your purchase.</footer>
-<div id="detailOverlay" class="detailOverlay"><div class="detailPanel"><div class="detailTop"><h2 id="detailTitle">Product details</h2><button class="closeDetail" id="closeDetail">×</button></div><div class="detailLayout"><div><div class="galleryMain" id="detailGallery"></div><div class="thumbs" id="detailThumbs"></div></div><div class="detailInfo"><h1 id="detailInfoTitle"></h1><div class="detailPrice" id="detailPrice"></div><div id="detailOldPrice" class="detailMeta"></div><p id="detailDescription"></p><div class="detailActions"><button class="buyNow" id="detailBuy">Abhi kharidein ↗</button></div></div></div><div class="detailSections"><section class="detailCard"><h3>Product ki poori jaankari</h3><p id="detailDescriptionCopy"></p></section><section class="detailCard"><h3>Specifications / विशेषताएँ</h3><div id="detailSpecs"></div></section></div></div></div><div id="toast" class="toast hidden"></div>
+<footer class="footer"><b>BoloBuy</b><br>Discover • Compare • Shop<br>We redirect you to the retailer to complete your purchase.</footer>
+<div id="detailOverlay" class="detailOverlay"><div class="detailPanel"><div class="detailTop"><h2 id="detailTitle">Product details</h2><button class="closeDetail" id="closeDetail">×</button></div><div class="detailLayout"><div><div class="galleryMain" id="detailGallery"></div><div class="thumbs" id="detailThumbs"></div></div><div class="detailInfo"><h1 id="detailInfoTitle"></h1><div class="detailPrice" id="detailPrice"></div><div id="detailOldPrice" class="detailMeta"></div><p id="detailDescription"></p><div class="detailActions"><button class="buyNow" id="detailBuy">Buy now ↗</button></div></div></div><div class="detailSections"><section class="detailCard"><h3>Full product details</h3><p id="detailDescriptionCopy"></p></section><section class="detailCard"><h3>Specifications</h3><div id="detailSpecs"></div></section></div></div></div><div id="toast" class="toast hidden"></div>
 <script>
 const SUPABASE_URL='https://zwcisohmsihqdbwbxime.supabase.co';
 const SUPABASE_KEY='sb_publishable_Kf6bgiS6CpXIONbO7R53ww_CiyI5zcv';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let allProducts=[],allCategories=[],activePlatform='all',activeCategory='all',isAdmin=false;
+let allProducts=[],allCategories=[],activePlatform='all',activeCategory='all',isAdmin=false,currentLanguage='en';
 const $=id=>document.getElementById(id);
+
+const LANG={
+en:{install:'Install App',admin:'Admin',eyebrow:'Shop smarter • Save more',hero:'Great finds.<br>Better prices.',intro:'Explore products from popular shopping platforms in one simple place.',search:'Search mobiles, fashion, home essentials…',searchBtn:'Search',heroBadge:'One place to discover deals',heroSub:"Compare listings, explore categories and shop directly on the original retailer's website.",platformTitle:'Shop by platform',platformSub:'Choose where you want to browse',allStores:'All stores',categoryTitle:'Popular categories',categorySub:"Find something you'll love",allItems:'All items',browseAll:'Browse all',explore:'Explore',productsTitle:'Latest products',latest:'Latest',low:'Price: low to high',high:'Price: high to low',affiliate:'Affiliate disclosure: BoloBuy may earn a commission when you buy through qualifying links, at no additional cost to you. Prices and availability are controlled by the retailer and may change.',adminTitle:'Admin workspace',signOut:'Sign out',loginHelp:'Sign in with the administrator account to manage listings.',email:'Admin email',password:'Password',signIn:'Sign in',addHelp:'Add a product with its approved affiliate link. Never paste secret API keys here.',productTitle:'Product title',currentPrice:'Current price (INR)',originalPrice:'Original price (INR)',selectCategory:'Select category',mainImage:'Main image URL',extraImages:'Extra 1–4 image URLs (comma separated)',video:'Product video URL (MP4 or YouTube)',description:'Full product description',specs:'Specifications JSON (optional)',productUrl:'Original product URL',affiliateUrl:'Approved affiliate URL',external:'Platform product ID (optional)',commission:'Commission % (optional)',save:'Save product',autoImport:'Automatic imports require retailer approval and supported API/feed credentials.',footer:'Discover • Compare • Shop',redirect:'We redirect you to the retailer to complete your purchase.',details:'View details',buy:'Buy now ↗',fullDetails:'Full product details',specifications:'Specifications',noSpecs:'Specifications have not been added yet.',noDescription:'Full product details will be added soon.',noProducts:'No products listed yet',noProductsSub:'Products will appear here after approved listings are imported or added by the admin.',searchResults:'Search results',loading:'Loading products…',videoLabel:'▶ Video',noLink:'Shopping link is not available yet.'},
+hi:{install:'ऐप इंस्टॉल करें',admin:'एडमिन',eyebrow:'समझदारी से खरीदें • ज्यादा बचत करें',hero:'बेहतरीन चीज़ें।<br>बेहतर कीमतें।',intro:'लोकप्रिय शॉपिंग प्लेटफ़ॉर्म के प्रोडक्ट एक ही जगह देखें।',search:'मोबाइल, फैशन और घर का सामान खोजें…',searchBtn:'खोजें',heroBadge:'शानदार ऑफ़र एक ही जगह',heroSub:'प्रोडक्ट की तुलना करें और सीधे रिटेलर की वेबसाइट से खरीदें।',platformTitle:'प्लेटफ़ॉर्म के अनुसार खरीदें',platformSub:'अपनी पसंद का स्टोर चुनें',allStores:'सभी स्टोर',categoryTitle:'लोकप्रिय श्रेणियाँ',categorySub:'अपनी पसंद की चीज़ें खोजें',allItems:'सभी प्रोडक्ट',browseAll:'सभी देखें',explore:'देखें',productsTitle:'नए प्रोडक्ट',latest:'नए',low:'कम से ज्यादा कीमत',high:'ज्यादा से कम कीमत',affiliate:'एफिलिएट जानकारी: योग्य लिंक से खरीदारी करने पर BoloBuy को कमीशन मिल सकता है। इससे आपकी कीमत नहीं बढ़ती। कीमत और उपलब्धता रिटेलर तय करता है।',adminTitle:'एडमिन पैनल',signOut:'लॉग आउट',loginHelp:'प्रोडक्ट मैनेज करने के लिए एडमिन अकाउंट से साइन इन करें।',email:'एडमिन ईमेल',password:'पासवर्ड',signIn:'साइन इन',addHelp:'स्वीकृत एफिलिएट लिंक के साथ प्रोडक्ट जोड़ें। सीक्रेट API की यहाँ न डालें।',productTitle:'प्रोडक्ट का नाम',currentPrice:'मौजूदा कीमत (INR)',originalPrice:'पुरानी कीमत (INR)',selectCategory:'श्रेणी चुनें',mainImage:'मुख्य फोटो का लिंक',extraImages:'1–4 अतिरिक्त फोटो लिंक (कॉमा से अलग करें)',video:'प्रोडक्ट वीडियो लिंक (MP4 या YouTube)',description:'प्रोडक्ट की पूरी जानकारी',specs:'स्पेसिफिकेशन JSON (वैकल्पिक)',productUrl:'मूल प्रोडक्ट लिंक',affiliateUrl:'स्वीकृत एफिलिएट लिंक',external:'प्लेटफ़ॉर्म प्रोडक्ट ID (वैकल्पिक)',commission:'कमीशन % (वैकल्पिक)',save:'प्रोडक्ट सेव करें',autoImport:'रिटेलर की अनुमति और API/feed जानकारी मिलने के बाद ऑटो इम्पोर्ट शुरू होगा।',footer:'खोजें • तुलना करें • खरीदें',redirect:'खरीदारी पूरी करने के लिए आपको रिटेलर की वेबसाइट पर भेजा जाएगा।',details:'पूरी जानकारी देखें',buy:'अभी खरीदें ↗',fullDetails:'प्रोडक्ट की पूरी जानकारी',specifications:'विशेषताएँ',noSpecs:'अभी विशेषताएँ नहीं जोड़ी गई हैं।',noDescription:'प्रोडक्ट की पूरी जानकारी जल्द जोड़ी जाएगी।',noProducts:'अभी कोई प्रोडक्ट उपलब्ध नहीं है',noProductsSub:'स्वीकृत एफिलिएट लिस्टिंग या एडमिन द्वारा जोड़े गए प्रोडक्ट यहाँ दिखेंगे।',searchResults:'खोज के परिणाम',loading:'प्रोडक्ट लोड हो रहे हैं…',videoLabel:'▶ वीडियो',noLink:'शॉपिंग लिंक अभी उपलब्ध नहीं है।'}
+};
+function T(k){return LANG[currentLanguage][k]||LANG.en[k]||k}
+function applyLanguage(){
+ const h=currentLanguage==='hi';document.documentElement.lang=h?'hi':'en';$('languageToggle').textContent=h?'English':'हिन्दी';
+ $('installBtn').textContent=T('install');$('adminToggle').textContent=T('admin');document.querySelector('.eyebrow').textContent=T('eyebrow');document.querySelector('.hero h1').innerHTML=T('hero');document.querySelector('.hero p').textContent=T('intro');$('search').placeholder=T('search');$('searchBtn').textContent=T('searchBtn');
+ document.querySelector('.heroBadge strong').textContent=T('heroBadge');document.querySelector('.heroBadge span').textContent=T('heroSub');
+ const heads=document.querySelectorAll('main.wrap>.sectionHead');[[0,'platformTitle','platformSub'],[1,'categoryTitle','categorySub']].forEach(([i,a,b])=>{if(heads[i]){heads[i].querySelector('h2').textContent=T(a);heads[i].querySelector('p').textContent=T(b)}});
+ document.querySelector('[data-platform="all"]').textContent=T('allStores');document.querySelector('[data-category="all"] b').textContent='✨ '+T('allItems');document.querySelector('[data-category="all"] small').textContent=T('browseAll');
+ const names={'Mobiles & Electronics':'मोबाइल और इलेक्ट्रॉनिक्स','Fashion':'फैशन','Home & Kitchen':'घर और किचन','Beauty & Personal Care':'ब्यूटी और पर्सनल केयर','Footwear':'जूते-चप्पल','Grocery':'किराना','Kids & Toys':'बच्चों के सामान और खिलौने','Sports & Fitness':'खेल और फिटनेस'};
+ allCategories.forEach(c=>{const b=document.querySelector('[data-category="'+c.id+'"]');if(b){b.querySelector('b').textContent=h?(names[c.name]||c.name):c.name;b.querySelector('small').textContent=T('explore')}});
+ if(heads[2])heads[2].querySelector('h2').textContent=T('productsTitle');$('sort').options[0].textContent=T('latest');$('sort').options[1].textContent=T('low');$('sort').options[2].textContent=T('high');
+ document.querySelector('.note').textContent=T('affiliate');document.querySelector('.adminHead h2').textContent=T('adminTitle');$('signOut').textContent=T('signOut');document.querySelector('#loginBox .status').textContent=T('loginHelp');$('email').placeholder=T('email');$('password').placeholder=T('password');$('loginForm button').textContent=T('signIn');document.querySelector('#adminTools>p').textContent=T('addHelp');
+ const ph={pTitle:'productTitle',pPrice:'currentPrice',pOriginal:'originalPrice',pCategory:'selectCategory',pImage:'mainImage',pGallery:'extraImages',pVideo:'video',pDescription:'description',pSpecs:'specs',pProductUrl:'productUrl',pAffiliateUrl:'affiliateUrl',pExternal:'external',pCommission:'commission'};Object.entries(ph).forEach(([id,k])=>$(id).placeholder=T(k));$('pCategory').options[0].textContent=T('selectCategory');$('productForm button').textContent=T('save');const auto=document.querySelector('#adminTools .status:last-child');if(auto)auto.textContent=T('autoImport');
+ document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');renderProducts();
+}
+$('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage()});
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2800)}
 function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(v){return v==null?'':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v))}
@@ -81,31 +101,31 @@ function renderProducts(){
  let items=allProducts.filter(p=>(activePlatform==='all'||p.platform===activePlatform)&&(activeCategory==='all'||p.category_id===activeCategory)&&(!q||(p.title+' '+(p.description||'')+' '+p.platform).toLowerCase().includes(q)));
  const sort=$('sort').value;if(sort==='low')items.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort==='high')items.sort((a,b)=>(b.price??-1)-(a.price??-1));
  $('productCount').textContent=items.length+' product'+(items.length===1?'':'s');
- $('productsTitle').textContent=q?'Search results':'Latest products';
- if(!items.length){$('products').innerHTML='<div class="empty"><b>No products listed yet</b>Products will appear here after approved affiliate listings are imported or added by the admin.</div>';return}
+ $('productsTitle').textContent=q?T('searchResults'):T('productsTitle');
+ if(!items.length){$('products').innerHTML='<div class="empty"><b>'+T('noProducts')+'</b>'+T('noProductsSub')+'</div>';return}
  $('products').innerHTML=items.map(p=>{
  const image=p.image_url?'<img loading="lazy" src="'+safeText(p.image_url)+'" alt="'+safeText(p.title)+'" onerror="this.remove()">':'<span class="placeholder">🛍️</span>';
  const discount=p.price&&p.original_price&&p.original_price>p.price?Math.round((1-p.price/p.original_price)*100)+'% off':'';
- return '<article class="product"><div class="photo">'+image+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(p.title)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">'+discount+'</div>':'')+'<button class="buy" data-details="'+p.id+'">पूरी जानकारी देखें</button></div></article>'
+ return '<article class="product"><div class="photo">'+image+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(p.title)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">'+discount+'</div>':'')+'<button class="buy" data-details="'+p.id+'">View details</button></div></article>'
  }).join('');
  document.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>openProduct(btn.dataset.details)));
 }
 function openProduct(id){
  const p=allProducts.find(x=>x.id===id);if(!p)return;
  const imgs=[p.image_url,...(Array.isArray(p.gallery_images)?p.gallery_images:[])].filter(Boolean).slice(0,5);
- $('detailTitle').textContent=p.title;$('detailInfoTitle').textContent=p.title;
- $('detailPrice').textContent=money(p.price)||'Price dekhein';$('detailOldPrice').textContent=p.original_price?money(p.original_price):'';
- $('detailDescription').textContent=p.description||'Product ki poori jaankari jald jodi jayegi.';$('detailDescriptionCopy').textContent=p.description||'Product ki poori jaankari jald jodi jayegi.';
+ $('detailTitle').textContent=p.title;$('detailInfoTitle').textContent=p.title;$('detailBuy').textContent=T('buy');document.querySelector('.detailSections .detailCard:first-child h3').textContent=T('fullDetails');document.querySelector('.detailSections .detailCard:last-child h3').textContent=T('specifications');
+ $('detailPrice').textContent=money(p.price)||'View price';$('detailOldPrice').textContent=p.original_price?money(p.original_price):'';
+ $('detailDescription').textContent=p.description||'Full product details will be added soon.';$('detailDescriptionCopy').textContent=p.description||'Product ki poori jaankari jald jodi jayegi.';
  $('detailGallery').innerHTML=imgs.length?'<img src="'+safeText(imgs[0])+'" alt="'+safeText(p.title)+'">':'<div class="placeholder">🛍️</div>';
  $('detailThumbs').innerHTML=imgs.map((u,i)=>'<button class="thumb '+(i===0?'active':'')+'" data-thumb="'+i+'"><img src="'+safeText(u)+'" alt="Photo '+(i+1)+'"></button>').join('');
  document.querySelectorAll('[data-thumb]').forEach(b=>b.addEventListener('click',()=>{$('detailGallery').innerHTML='<img src="'+safeText(imgs[Number(b.dataset.thumb)])+'" alt="'+safeText(p.title)+'">';document.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('active',t===b))}));
  if(p.video_url){$('detailThumbs').insertAdjacentHTML('beforeend','<button class="thumb" id="videoThumb">▶ Video</button>');$('videoThumb').addEventListener('click',()=>{const m=p.video_url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);$('detailGallery').innerHTML=m?'<iframe src="https://www.youtube-nocookie.com/embed/'+safeText(m[1])+'" allowfullscreen></iframe>':'<video controls playsinline src="'+safeText(p.video_url)+'"></video>'})}
  const specs=p.specifications&&typeof p.specifications==='object'?Object.entries(p.specifications):[];
- $('detailSpecs').innerHTML=specs.length?specs.map(([k,v])=>'<div class="specRow"><b>'+safeText(k)+'</b><span>'+safeText(v)+'</span></div>').join(''):'<p class="status">Specifications abhi add nahi ki gayi hain.</p>';
+ $('detailSpecs').innerHTML=specs.length?specs.map(([k,v])=>'<div class="specRow"><b>'+safeText(k)+'</b><span>'+safeText(v)+'</span></div>').join(''):'<p class="status">Specifications have not been added yet.</p>';
  $('detailOverlay').classList.add('open');document.body.style.overflow='hidden';
  $('detailBuy').onclick=()=>buyProduct(p);
 }
-async function buyProduct(p){if(!p.affiliate_url){toast('Shopping link abhi uplabdh nahi hai.');return}const {error}=await db.from('smart_shopping_clicks').insert({product_id:p.id,source_page:location.pathname,visitor_id:localStorage.getItem('ss_visitor')||null});if(error)console.warn(error);window.open(p.affiliate_url,'_blank','noopener,noreferrer')}
+async function buyProduct(p){if(!p.affiliate_url){toast('Shopping link is not available yet.');return}const {error}=await db.from('smart_shopping_clicks').insert({product_id:p.id,source_page:location.pathname,visitor_id:localStorage.getItem('ss_visitor')||null});if(error)console.warn(error);window.open(p.affiliate_url,'_blank','noopener,noreferrer')}
 
 $('closeDetail').addEventListener('click',()=>{$('detailOverlay').classList.remove('open');document.body.style.overflow=''});
 $('detailOverlay').addEventListener('click',e=>{if(e.target===$('detailOverlay')){$('detailOverlay').classList.remove('open');document.body.style.overflow=''}});
@@ -125,12 +145,12 @@ $('signOut').addEventListener('click',async()=>{await db.auth.signOut();await ch
 $('productForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!isAdmin)return;
  $('saveStatus').textContent='Saving…';
- const payload={title:$('pTitle').value.trim(),platform:$('pPlatform').value,price:$('pPrice').value?Number($('pPrice').value):null,original_price:$('pOriginal').value?Number($('pOriginal').value):null,category_id:$('pCategory').value||null,image_url:$('pImage').value.trim()||null,product_url:$('pProductUrl').value.trim(),affiliate_url:$('pAffiliateUrl').value.trim(),external_id:$('pExternal').value.trim()||null,commission_rate:$('pCommission').value?Number($('pCommission').value):null,description:$('pDescription').value.trim()||null,gallery_images:$('pGallery').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,4),video_url:$('pVideo').value.trim()||null,specifications:(()=>{try{return $('pSpecs').value.trim()?JSON.parse($('pSpecs').value):{}}catch(e){throw new Error('Specifications JSON invalid')}})(),source:'manual',is_active:true};
+ const payload={title:$('pTitle').value.trim(),platform:$('pPlatform').value,price:$('pPrice').value?Number($('pPrice').value):null,original_price:$('pOriginal').value?Number($('pOriginal').value):null,category_id:$('pCategory').value||null,image_url:$('pImage').value.trim()||null,product_url:$('pProductUrl').value.trim(),affiliate_url:$('pAffiliateUrl').value.trim(),external_id:$('pExternal').value.trim()||null,commission_rate:$('pCommission').value?Number($('pCommission').value):null,description:$('pDescription').value.trim()||null,gallery_images:$('pGallery').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,4),video_url:$('pVideo').value.trim()||null,specifications:(()=>{try{return $('pSpecs').value.trim()?JSON.parse($('pSpecs').value):{}}catch(e){throw new Error('Invalid specifications JSON')}})(),source:'manual',is_active:true};
  const {error}=await db.from('smart_shopping_products').insert(payload);
  if(error){$('saveStatus').textContent=error.message;return}
  $('productForm').reset();$('saveStatus').textContent='Product saved.';toast('Product added');await loadProducts();
 });
-(async()=>{if(!localStorage.getItem('ss_visitor'))localStorage.setItem('ss_visitor',crypto.randomUUID());await loadCategories();await loadProducts();await checkAdmin();db.auth.onAuthStateChange(()=>setTimeout(checkAdmin,0));})();
+(async()=>{if(!localStorage.getItem('ss_visitor'))localStorage.setItem('ss_visitor',crypto.randomUUID());await loadCategories();applyLanguage();await loadProducts();await checkAdmin();db.auth.onAuthStateChange(()=>setTimeout(checkAdmin,0));})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});
 $('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true});
