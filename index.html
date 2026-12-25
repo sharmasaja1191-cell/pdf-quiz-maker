@@ -184,10 +184,21 @@ const CHAPTER_CATALOG={
  },
  urdu:{
   Mathematics:null,Science:null,'Social Science':null,English:null,Sanskrit:null,
-  Hindi:{book:'Urdu Medium Hindi textbook — अलग सूची',chapters:[]},
-  Urdu:{book:'दरख़्शाँ / लाल-ओ-गुल — Urdu textbooks',chapters:[]}
+  Hindi:{book:'किसलय भाग-3 · Urdu Medium Hindi / अहिंदी',chapters:[
+   'गद्य 01 · ईदगाह','गद्य 02 · बालगोबिन भगत','गद्य 03 · हुंडरू का जलप्रपात','गद्य 04 · ठेस','गद्य 05 · अशोक का शस्त्र-त्याग','गद्य 06 · ईर्ष्या: तू न गई मेरे मन से','गद्य 07 · विक्रमशिला','गद्य 08 · दीदी की डायरी','गद्य 09 · दीनबन्धु निराला','गद्य 10 · खेमा','गद्य 11 · हौसले की उड़ान','गद्य 12 · जननायक कर्पूरी ठाकुर','गद्य 13 · चिकित्सा का चक्कर',
+   'पद्य 01 · तू जिन्दा है तो','पद्य 02 · कर्मवीर','पद्य 03 · बिहारी के दोहे','पद्य 04 · बच्चे की दुआ','पद्य 05 · कबीर के पद','पद्य 06 · पीपल','पद्य 07 · खुशबू रचते हैं हाथ','पद्य 08 · झाँसी की रानी','पद्य 09 · सुदामा चरित','पद्य 10 · राह भटके हिरण के बच्चे को'
+  ]},
+  Urdu:{book:'दरख़्शाँ हिस्सा-2 (Darakhshan Part-2)',chapters:[
+   '01 · Hamd (حمد)','02 · Bhabhi Jaan (بھابھی جان)','03 · Faraar (فرار)','04 · Kati Hui Shaakh (کٹی ہوئی شاخ)','05 · Aashiyana (آشیانہ)','06 · Aalmi Hiddat (عالمی حدّت)','07 · Riya (ریا)','08 · Adab Ki Pehchan (ادب کی پہچان)','09 · Hindustani Aain Ke Memaar: Dr Bhim Rao Ambedkar','10 · Urdu Drama Nigari Aur Agha Hashr','11 · Arya Bhatt Aur Taregna','12 · Fahmida Aur Hamida Ki Guftagu','13 · Khat — Karamat Hussain Hamdani Ke Naam','14 · Khat — Apni Beti Sughra Ke Naam','15 · Khat — Maqbool Ahmad Samdani Ke Naam','16 · Bedi Se Interview','17 · Nazm — Manazir-e-Fitrat','18 · Nazm — India Gate','19 · Nazm — Hum Naujawan Hain','20 · Nazm — Bijli Ka Khamba aur Bahut Aasan Thi Pehle','21 · Nazm — Khada Dinner','22 · Marsiya — Aarif Ki Maut Par','23 · Masnavi — Zehr-e-Ishq','24 · Masnavi — Gulzar-e-Naseem','25 · Masnavi — Jazba-e-Ishq','26 · Ghazal — Mubarak Azimabadi','27 · Ghazal — Ahmad Faraz','28 · Ghazal — Hasan Naim','29 · Ghazal — Parveen Shakir','30 · Ghazal — Irfan Siddiqui','31 · Doha — Zafar Gorakhpuri','32 · Geet — Jamuna Ki Lehren'
+  ]}
  }
 };
+// Core textbooks are bilingual / shared across the two medium sections. Each medium
+// receives its own catalogue object so subject and chapter records remain distinct.
+for(const subjectName of ['Mathematics','Science','Social Science','English','Sanskrit']){
+ const item=CHAPTER_CATALOG.non_urdu[subjectName];
+ CHAPTER_CATALOG.urdu[subjectName]={book:item.book,chapters:[...item.chapters]};
+}
 function catalogChaptersFor(m,s){
  const item=CHAPTER_CATALOG[m]&&CHAPTER_CATALOG[m][s];
  return item&&Array.isArray(item.chapters)?item.chapters:[];
