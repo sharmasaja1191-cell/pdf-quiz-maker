@@ -154,6 +154,45 @@ const shareUrl=code=>location.origin+location.pathname+'?quiz='+encodeURICompone
 let user=null,view='dashboard',medium='urdu',subject='Urdu',chapter='',difficulty='easy';
 let selectedFile=null,questions=[],quizMeta={},quizCache=[],attemptCache=[],timer=null;
 const subjectsFor=m=>m==='urdu'?['Urdu','Hindi','English','Mathematics','Science','Social Science','Sanskrit']:['Hindi','English','Mathematics','Science','Social Science','Sanskrit'];
+
+const CHAPTER_CATALOG={
+ non_urdu:{
+  Mathematics:{book:'गणित / Mathematics',chapters:[
+   'वास्तविक संख्याएँ','बहुपद','दो चर वाले रैखिक समीकरण युग्म','द्विघात समीकरण','समांतर श्रेढ़ियाँ','त्रिभुज','निर्देशांक ज्यामिति','त्रिकोणमिति का परिचय','त्रिकोणमिति के कुछ अनुप्रयोग','वृत्त','वृत्तों से संबंधित क्षेत्रफल','पृष्ठीय क्षेत्रफल और आयतन','सांख्यिकी','प्रायिकता'
+  ]},
+  Science:{book:'विज्ञान / Science',chapters:[
+   'रासायनिक अभिक्रियाएँ एवं समीकरण','अम्ल, क्षारक एवं लवण','धातु एवं अधातु','कार्बन एवं उसके यौगिक','तत्वों का आवर्त वर्गीकरण','जैव प्रक्रम','नियंत्रण एवं समन्वय','जीव जनन कैसे करते हैं?','आनुवंशिकता एवं जैव विकास','प्रकाश – परावर्तन तथा अपवर्तन','मानव नेत्र तथा रंग-बिरंगा संसार','विद्युत','विद्युत धारा के चुंबकीय प्रभाव','ऊर्जा के स्रोत','हमारा पर्यावरण','प्राकृतिक संसाधनों का प्रबंधन'
+  ]},
+  'Social Science':{book:'इतिहास की दुनिया + भारत: संसाधन एवं उपयोग + लोकतांत्रिक राजनीति + हमारी अर्थव्यवस्था',chapters:[
+   'इतिहास 01 · यूरोप में राष्ट्रवाद का उदय','इतिहास 02 · भारत में राष्ट्रवाद','इतिहास 03 · भूमंडलीकृत विश्व का बनना','इतिहास 04 · औद्योगीकरण का युग','इतिहास 05 · मुद्रण संस्कृति और आधुनिक दुनिया',
+   'भूगोल 01 · संसाधन एवं विकास','भूगोल 02 · वन एवं वन्य जीव संसाधन','भूगोल 03 · जल संसाधन','भूगोल 04 · कृषि','भूगोल 05 · खनिज तथा ऊर्जा संसाधन','भूगोल 06 · विनिर्माण उद्योग','भूगोल 07 · राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ',
+   'नागरिक शास्त्र 01 · सत्ता की साझेदारी','नागरिक शास्त्र 02 · संघवाद','नागरिक शास्त्र 03 · जाति, धर्म और लैंगिक मसले','नागरिक शास्त्र 04 · राजनीतिक दल','नागरिक शास्त्र 05 · लोकतंत्र के परिणाम','नागरिक शास्त्र 06 · लोकतंत्र की चुनौतियाँ',
+   'अर्थशास्त्र 01 · विकास','अर्थशास्त्र 02 · भारतीय अर्थव्यवस्था के क्षेत्रक','अर्थशास्त्र 03 · मुद्रा और साख','अर्थशास्त्र 04 · वैश्वीकरण और भारतीय अर्थव्यवस्था','अर्थशास्त्र 05 · उपभोक्ता अधिकार'
+  ]},
+  English:{book:'Panorama Part-II + Panorama English Reader Part-II',chapters:[
+   'Prose 01 · The Pace for Living','Prose 02 · Me and the Ecology Bit','Prose 03 · Gillu','Prose 04 · What Is Wrong with Indian Films?','Prose 05 · Acceptance Speech','Prose 06 · Once Upon a Time','Prose 07 · The Unity of Indian Culture','Prose 08 · Little Girls Wiser Than Men',
+   'Poetry 01 · God Made the Country','Poetry 02 · Ode on Solitude','Poetry 03 · Polythene Bag','Poetry 04 · Thinner Than a Crescent','Poetry 05 · The Empty Heart','Poetry 06 · Koel','Poetry 07 · The Sleeping Porter','Poetry 08 · Martha',
+   'Reader 01 · January Night','Reader 02 · Allergy','Reader 03 · The Bet','Reader 04 · Quality','Reader 05 · Sun and Moon','Reader 06 · Two Horizons','Reader 07 · Love Defiled'
+  ]},
+  Hindi:{book:'गोधूलि भाग-2 (मुख्य पुस्तक) · Non-Urdu Medium',chapters:[
+   'गद्य 01 · श्रम विभाजन और जाति प्रथा','गद्य 02 · विष के दाँत','गद्य 03 · भारत से हम क्या सीखें','गद्य 04 · नाखून क्यों बढ़ते हैं','गद्य 05 · नागरी लिपि','गद्य 06 · बहादुर','गद्य 07 · परंपरा का मूल्यांकन','गद्य 08 · जित-जित मैं निरखत हूँ','गद्य 09 · आविन्यों','गद्य 10 · मछली','गद्य 11 · नौबतखाने में इबादत','गद्य 12 · शिक्षा और संस्कृति',
+   'काव्य 01 · राम बिनु किछुये जनि जनमा','काव्य 02 · प्रेम-अयनि श्री राधिका','काव्य 03 · अति सूधो सनेह को मारग है','काव्य 04 · स्वदेशी','काव्य 05 · भारतमाता','काव्य 06 · जनतंत्र का जन्म','काव्य 07 · हिरोशिमा','काव्य 08 · एक वृक्ष की हत्या','काव्य 09 · हमारी नींद','काव्य 10 · अक्षर-ज्ञान','काव्य 11 · लौटकर आऊँगा फिर','काव्य 12 · मेरे बिना तुम प्रभु'
+  ]},
+  Sanskrit:{book:'पीयूषम् द्वितीयो भागः',chapters:[
+   'महत्तमः','पाटलिपुत्रवैभवम्','अलसकथा','संस्कृतसाहित्ये लेखिकाः','भारतमहिमा','भारतीयसंस्काराः','नीतिश्लोकाः','कर्मवीरकथा','स्वामी दयानन्दः','मन्दाकिनीवर्णनम्','वाच्यपरिवर्तनम्','कर्णस्य दानवीरता','विद्याविभूतिः','शास्त्रकाराः'
+  ]}
+ },
+ urdu:{
+  Mathematics:null,Science:null,'Social Science':null,English:null,Sanskrit:null,
+  Hindi:{book:'Urdu Medium Hindi textbook — अलग सूची',chapters:[]},
+  Urdu:{book:'दरख़्शाँ / लाल-ओ-गुल — Urdu textbooks',chapters:[]}
+ }
+};
+function catalogChaptersFor(m,s){
+ const item=CHAPTER_CATALOG[m]&&CHAPTER_CATALOG[m][s];
+ return item&&Array.isArray(item.chapters)?item.chapters:[];
+}
+
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',3400)}
 function modal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalBackdrop').style.display='flex'}
 function closeModal(){$('modalBackdrop').style.display='none'}
@@ -408,6 +447,7 @@ async function dashboardPage(){
  $('statPublished').textContent=String(quizzes.filter(q=>q.is_published).length);
  bindQuizRowActions();
  const chaps=[...new Set([
+  ...catalogChaptersFor(medium,subject),
   ...quizzes.filter(q=>q.medium===medium&&q.subject===subject&&q.chapter).map(q=>q.chapter),
   ...((chapterRows.data||[]).filter(x=>x.medium===medium&&x.subject===subject).map(x=>x.chapter))
  ])];
