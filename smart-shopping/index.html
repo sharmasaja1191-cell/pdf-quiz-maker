@@ -44,24 +44,68 @@ body{background:#f4f6fb;color:var(--ink)}
 @media(max-width:900px){.appShell{grid-template-columns:1fr;padding:12px}.sidebar{display:none}.categories{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{min-height:145px}.searchbox{position:relative;top:auto;right:auto;width:100%;margin-top:13px}.hero:after{right:4%;font-size:75px}.trustStrip{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.top{padding:9px 12px 12px}.bar{gap:8px;flex-wrap:wrap}.brand{font-size:24px}.mark{width:38px;height:38px;font-size:22px}.barRight{margin-left:auto}.barRight .pill{padding:7px 10px;font-size:11px}.hero{margin-top:9px;padding:14px 15px;min-height:0}.hero h1{font-size:25px;max-width:75%}.hero p{font-size:12px;max-width:75%}.hero:after{font-size:62px;right:1%;bottom:3px}.searchbox{margin-top:12px}.appShell{padding:8px 10px 82px}.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.cat{min-height:78px;padding:7px 3px}.cat:before{font-size:24px}.cat b{font-size:11px}.platforms{gap:6px}.filter{padding:8px 12px;font-size:11px}#products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:130px}.pbody{padding:9px}.pbody h3{font-size:12px;min-height:34px}.price{font-size:15px}.cardActions{gap:5px}.cardActions button{font-size:11px;padding:8px 3px}.trustStrip{grid-template-columns:repeat(2,1fr);padding:9px}.trustItem{font-size:10px;gap:5px}.trustItem b{font-size:19px}.mobileNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dce1e9;z-index:20;padding:7px 3px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 15px #14284b12}.mobileNav button{border:0;background:transparent;color:#273246;font-size:10px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:2px}.mobileNav button span{font-size:19px}.mobileNav button.active{color:#0757df}}
 
+
+/* Reference fidelity pass: header/search row and promotional hero */
+.top{position:relative;background:#fff;color:#10285b;padding:12px 22px;border-bottom:1px solid #e4e8f0}
+.bar{max-width:1600px;display:flex;align-items:center;gap:22px}
+.brand{font-size:34px;line-height:1;gap:10px;flex:0 0 auto}
+.mark{width:58px;height:58px;border-radius:17px;background:linear-gradient(145deg,#ffb42c,#f47a00);box-shadow:0 3px 7px #10285b20}
+.tagline{display:block;font-size:12px;letter-spacing:0;color:#172033;text-align:center;margin-top:5px;font-weight:800}
+.top .searchbox{position:static;flex:1;max-width:590px;width:auto;margin:0 0 0 8px;border:1px solid #d8dce5;border-radius:28px;padding:4px;box-shadow:0 2px 7px #12264a10}
+.top .searchbox input{padding:11px 16px;font-size:16px}
+.top .searchbox button{border-radius:24px;padding:0 15px;white-space:nowrap}
+.top .searchbox #voiceSearch{background:#0757df;font-size:18px;padding:0 15px}
+.barRight{margin-left:auto;align-items:center;gap:6px}
+.barRight .pill{background:#f2f4f8;color:#172033;padding:9px 11px;border:0}
+.barRight .locationPill{white-space:nowrap}
+.barRight .accountPill{font-size:18px;border-radius:50%;width:38px;height:38px;padding:0}
+.promoBanner{max-width:1600px;margin:12px auto 0;border-radius:18px;min-height:165px;padding:22px 34px;overflow:hidden;position:relative;background:linear-gradient(110deg,#ffdf00 0%,#ffb900 52%,#ff8e00 100%);display:flex;align-items:center;justify-content:space-between;color:#08285f}
+.promoText{position:relative;z-index:1}.promoText small{font-weight:900;letter-spacing:1.4px;color:#8d3900}.promoText h1{font-size:clamp(30px,4vw,48px);line-height:1;margin:7px 0;color:#08285f;font-weight:950}.promoText p{font-size:17px;color:#742c00;font-weight:800;margin:7px 0 12px}.promoText button{border:0;border-radius:24px;background:#e51e38;color:white;font-weight:900;padding:10px 24px;font-size:15px}
+.promoArt{font-size:75px;min-width:28%;text-align:center;filter:drop-shadow(0 6px 3px #72390030)}
+.appShell{max-width:1640px;padding-top:14px;grid-template-columns:190px minmax(0,1fr);gap:14px}
+.sidebar{border-radius:14px;min-height:600px;padding:10px 8px;background:#08285f}
+.sideLink{font-size:15px;padding:12px 11px}
+.sideLink:first-child{background:#ff8500}
+.mainContent .sectionHead{margin:12px 0 7px}
+.mainContent .sectionHead h2{font-size:18px}
+.platforms{margin:10px 0 12px}
+.categories{grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}
+.cat{border-radius:14px;min-height:100px;background:#edf2ff;justify-content:flex-end;position:relative;padding:8px 4px}
+.cat:before{content:"📦";font-size:31px;line-height:1.1}
+.cat:nth-child(2):before{content:"📱"}.cat:nth-child(3):before{content:"👕"}.cat:nth-child(4):before{content:"🍲"}.cat:nth-child(5):before{content:"👟"}.cat:nth-child(6):before{content:"🧴"}.cat:nth-child(7):before{content:"🥕"}.cat:nth-child(8):before{content:"🧸"}.cat:nth-child(9):before{content:"⚽"}
+.cat:nth-child(2){background:#e8f1ff}.cat:nth-child(3){background:#f0efff}.cat:nth-child(4){background:#fff0e3}.cat:nth-child(5){background:#e4f5ff}.cat:nth-child(6){background:#ffe8f5}.cat:nth-child(7){background:#e4f8e8}.cat:nth-child(8){background:#fff0e6}.cat:nth-child(9){background:#eeeefe}
+.cat b{font-size:13px;text-align:center}
+#products{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.product{border-radius:15px}
+.photo{height:170px}
+.pbody{padding:10px 12px}
+.cardActions button{font-size:13px}
+.trustStrip{margin-top:13px}
+@media(max-width:1050px){.bar{flex-wrap:wrap}.top .searchbox{order:3;flex-basis:100%;max-width:none}.promoBanner{margin-left:12px;margin-right:12px}.appShell{grid-template-columns:165px minmax(0,1fr)}}
+@media(max-width:900px){.appShell{grid-template-columns:1fr}.sidebar{display:none}.categories{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){
+ .top{padding:9px 11px}.bar{gap:8px}.brand{font-size:25px}.mark{width:42px;height:42px}.tagline{font-size:9px;margin-top:3px}
+ .barRight{gap:4px}.barRight .locationPill,.barRight .accountPill{display:none}.barRight .pill{font-size:11px;padding:7px 8px}
+ .top .searchbox{order:4;flex-basis:100%;margin:3px 0 0}.top .searchbox input{font-size:14px;padding:9px 11px}.top .searchbox button{padding:0 10px;font-size:12px}
+ .promoBanner{min-height:116px;padding:12px 15px;margin:9px 10px 0;border-radius:13px}.promoText h1{font-size:23px;max-width:75%}.promoText p{font-size:11px;margin:5px 0 8px}.promoText small{font-size:9px}.promoText button{font-size:11px;padding:7px 14px}.promoArt{font-size:42px;min-width:25%}
+ .appShell{padding:7px 10px 80px}.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cat{min-height:78px}.cat:before{font-size:24px}.cat b{font-size:11px}
+ #products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:130px}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="bar">
-  <div class="brand"><span class="mark">🛍️</span><span>Bolo<span style="color:#f27b00">Buy</span></span></div>
-  <div class="barRight">
-   <button class="pill" id="languageToggle" type="button">हिन्दी</button>
-   <button class="pill" id="installBtn" hidden>Install App</button>
-   <button class="pill" id="adminToggle">Admin</button>
-  </div>
- </div>
- <div class="hero">
-  <div class="eyebrow">Today's special savings</div><h1>Great finds. Better prices.</h1>
-  <p>Big deals, limited-time offers — discover more and save every day.</p>
-  <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search" style="margin-left:5px">🎙️</button></div>
+  <div class="brand"><span class="mark">🛍️</span><span>Bolo<span style="color:#f27b00">Buy</span><small class="tagline">Jo chahiye, aasani se</small></span></div>
+  <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️</button></div>
+  <div class="barRight"><button class="pill locationPill">📍 Delhi</button><button class="pill" id="languageToggle" type="button">हिन्दी | English</button><button class="pill accountPill" aria-label="Account">●</button><button class="pill accountPill" aria-label="Wishlist">♥</button><button class="pill accountPill" aria-label="Cart">🛒</button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
  </div>
 </header>
+<div class="promoBanner">
+ <div class="promoText"><small>LIMITED TIME OFFER</small><h1>Today's Special Savings</h1><p>Big discounts. Limited time only!</p><button type="button" id="promoShop">Shop now&nbsp; ›</button></div>
+ <div class="promoArt" aria-hidden="true">🛍️　🎁</div>
+</div>
 <div class="appShell">
  <aside class="sidebar">
   <button class="sideLink active" data-nav="home"><span>⌂</span>Home</button>
@@ -132,7 +176,7 @@ function T(k){return LANG[currentLanguage][k]||LANG.en[k]||k}
 function applyLanguage(){
  const h=currentLanguage==='hi';document.documentElement.lang=h?'hi':'en';$('languageToggle').textContent=h?'English':'हिन्दी';
  $('installBtn').textContent=T('install');$('adminToggle').textContent=T('admin');document.querySelector('.eyebrow').textContent=T('eyebrow');document.querySelector('.hero h1').innerHTML=T('hero');document.querySelector('.hero p').textContent=T('intro');$('search').placeholder=T('search');$('searchBtn').textContent=T('searchBtn');
- document.querySelector('.heroBadge strong').textContent=T('heroBadge');document.querySelector('.heroBadge span').textContent=T('heroSub');
+
  const heads=document.querySelectorAll('main.wrap>.sectionHead');[[0,'platformTitle','platformSub'],[1,'categoryTitle','categorySub']].forEach(([i,a,b])=>{if(heads[i]){heads[i].querySelector('h2').textContent=T(a);heads[i].querySelector('p').textContent=T(b)}});
  document.querySelector('[data-platform="all"]').textContent=T('allStores');document.querySelector('[data-platform="trending"]').textContent=T('trending');document.querySelector('[data-category="all"] b').textContent='✨ '+T('allItems');document.querySelector('[data-category="all"] small').textContent=T('browseAll');
  const names={'Mobiles & Electronics':'मोबाइल और इलेक्ट्रॉनिक्स','Fashion':'फैशन','Home & Kitchen':'घर और किचन','Beauty & Personal Care':'ब्यूटी और पर्सनल केयर','Footwear':'जूते-चप्पल','Grocery':'किराना','Kids & Toys':'बच्चों के सामान और खिलौने','Sports & Fitness':'खेल और फिटनेस'};
@@ -142,7 +186,8 @@ function applyLanguage(){
  const ph={pTitle:'productTitle',pPrice:'currentPrice',pOriginal:'originalPrice',pCategory:'selectCategory',pImage:'mainImage',pGallery:'extraImages',pVideo:'video',pDescription:'description',pSpecs:'specs',pProductUrl:'productUrl',pAffiliateUrl:'affiliateUrl',pExternal:'external',pCommission:'commission'};Object.entries(ph).forEach(([id,k])=>$(id).placeholder=T(k));$('pCategory').options[0].textContent=T('selectCategory');$('productForm button').textContent=T('save');const auto=document.querySelector('#adminTools .status:last-child');if(auto)auto.textContent=T('autoImport');$('featuredLabel').textContent=T('featuredLabel');$('manageTrendingTitle').textContent=T('manageTrending');renderAdminProducts();
  document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');renderProducts();
 }
-$('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage()});
+$('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage();$('languageToggle').textContent=currentLanguage==='hi'?'English':'हिन्दी | English'});
+$('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});
 $('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang=currentLanguage==='hi'?'hi-IN':'en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='language'){$('languageToggle').click();return}if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
 
