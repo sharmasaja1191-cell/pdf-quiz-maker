@@ -59,6 +59,29 @@ input:focus,select:focus,textarea:focus{border-color:#1670eb;box-shadow:0 0 0 2p
 .difficulty button{min-height:44px;border:1px solid #c5d3e8;background:#f8faff;color:#13213a;font-weight:850;font-size:15px}
 .difficulty button.active{background:#0968f3;border-color:#0968f3;color:#fff}
 .generate{width:100%;min-height:54px;border:0;background:linear-gradient(90deg,#079c58,#03994d);color:#fff;font-size:20px;font-weight:900}
+.chapter-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.chapter-open{min-height:50px;border:1px solid #0a66e8;background:#eaf2ff;color:#082a60;font-size:15px;font-weight:900}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chapter-section{background:#fff;border:1px solid #c9d8eb;min-width:0}
+.chapter-section-head{background:#eef4fd;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #d6e1f0}
+.chapter-section-head strong{font-size:17px;color:#0a2a60}
+.chapter-section-body{padding:12px 14px}
+.material-item{border:1px solid #dce5f0;padding:11px;margin:8px 0;background:#fbfdff}
+.material-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+.material-item-title{font-weight:800;color:#17345f}
+.material-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.material-actions button{font-size:11px;padding:7px 9px;margin:0}
+.status-draft{color:#8a5600;background:#fff4d6;padding:4px 7px;font-size:10px;font-weight:900}
+.status-published{color:#067647;background:#e6f8ef;padding:4px 7px;font-size:10px;font-weight:900}
+.chapter-student-head{background:#08265e;color:#fff;padding:20px;margin-bottom:14px}
+.chapter-student-head h1{margin:0 0 5px;font-size:25px}
+.chapter-student-section{background:#fff;border:1px solid #cbd8e9;margin:12px 0;padding:14px}
+.chapter-student-section h2{margin:0 0 10px;font-size:19px;color:#0b2b60}
+.chapter-qa{border-top:1px solid #e4eaf2;padding:11px 0}
+.chapter-qa b{display:block;color:#102c57;margin-bottom:6px}
+.chapter-qa p{white-space:pre-wrap;margin:0;color:#344866;line-height:1.6}
+.chapter-objective{border:1px solid #dce5f0;padding:11px;margin:8px 0}
+.chapter-objective summary{font-weight:800;cursor:pointer}
 .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 0 2px}
 .quick{min-height:117px;border:1px solid #c7d6e9;background:#f8fbff;color:#13203a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:850}
 .quick .qico{font-size:25px}.quick:hover{background:#eef5ff;border-color:#7ea6e2}
@@ -108,7 +131,7 @@ td{color:#152744}
 .hidden{display:none!important}
 @media(max-width:1300px){.app{grid-template-columns:235px minmax(0,1fr)}.headline h1{font-size:24px}.action-card h2{font-size:20px}.two-col{grid-template-columns:minmax(360px,.9fr) minmax(440px,1.1fr)}.content{padding:20px 16px}}
 @media(max-width:1050px){.app{grid-template-columns:205px minmax(0,1fr)}.logo-title{font-size:22px}.logo-sub{font-size:15px}.headline h1{font-size:20px}.headline p{font-size:15px}.medium-top{min-width:120px;padding:10px;font-size:12px}.action-grid{gap:10px}.action-card{min-height:200px;padding:13px 10px}.action-card h2{font-size:17px}.action-card p{font-size:13px}.two-col{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:12px;gap:9px}.stat strong{font-size:22px}}
-@media(max-width:720px){.app{display:block}.sidebar{height:auto;min-height:0;position:relative}.logo{min-height:auto;flex-direction:row;justify-content:flex-start;padding:10px 14px;gap:10px;text-align:left}.trophy{font-size:34px;margin:0}.logo-title{font-size:19px}.logo-sub,.gold-rule,.side-promo{display:none}.nav{display:flex;overflow:auto;padding:0 7px 7px;gap:3px}.nav button{width:auto;white-space:nowrap;padding:10px 12px;border-left:0;border-bottom:3px solid transparent;font-size:12px;gap:6px}.nav button .ico{font-size:15px;width:auto}.nav button.active{border-bottom-color:#8abaff}.topbar{min-height:0;padding:13px 12px;align-items:flex-start;flex-direction:column;gap:10px}.headline h1{font-size:19px}.headline p{font-size:12px}.top-actions{width:100%;gap:7px}.medium-top{flex:1;min-width:0;padding:8px 5px;font-size:11px}.profile{margin-left:auto;padding:0}.avatar{width:33px;height:33px;font-size:17px}.top-divider{height:35px}.content{padding:13px 10px 25px}.action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}.action-card{min-height:166px;padding:11px 10px}.action-card .big-icon{font-size:34px}.action-card h2{font-size:16px}.action-card p{font-size:12px;margin-bottom:8px}.action-card button{min-height:37px;font-size:12px;padding:7px}.two-col{display:block}.panel-head{font-size:16px;min-height:44px;padding:10px 12px}.panel-body{padding:10px}.medium-switch{gap:7px}.medium-switch button{font-size:12px;min-height:42px}.select-row{gap:9px}.select-row label{font-size:12px}.select-row select{padding:9px 7px;font-size:12px}.difficulty{gap:6px}.difficulty button{font-size:12px;min-height:39px}.generate{font-size:16px;min-height:48px}.quick-grid{gap:6px}.quick{min-height:90px;font-size:12px}.quick .qico{font-size:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{min-height:82px;padding:10px}.stat .sico{font-size:28px}.stat strong{font-size:20px}.stat span{font-size:11px}.form-grid{grid-template-columns:1fr}.question-card .option-grid{grid-template-columns:1fr}.page-title{font-size:20px}}
+@media(max-width:720px){.chapter-grid{grid-template-columns:1fr}.chapter-actions{grid-template-columns:1fr}.app{display:block}.sidebar{height:auto;min-height:0;position:relative}.logo{min-height:auto;flex-direction:row;justify-content:flex-start;padding:10px 14px;gap:10px;text-align:left}.trophy{font-size:34px;margin:0}.logo-title{font-size:19px}.logo-sub,.gold-rule,.side-promo{display:none}.nav{display:flex;overflow:auto;padding:0 7px 7px;gap:3px}.nav button{width:auto;white-space:nowrap;padding:10px 12px;border-left:0;border-bottom:3px solid transparent;font-size:12px;gap:6px}.nav button .ico{font-size:15px;width:auto}.nav button.active{border-bottom-color:#8abaff}.topbar{min-height:0;padding:13px 12px;align-items:flex-start;flex-direction:column;gap:10px}.headline h1{font-size:19px}.headline p{font-size:12px}.top-actions{width:100%;gap:7px}.medium-top{flex:1;min-width:0;padding:8px 5px;font-size:11px}.profile{margin-left:auto;padding:0}.avatar{width:33px;height:33px;font-size:17px}.top-divider{height:35px}.content{padding:13px 10px 25px}.action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}.action-card{min-height:166px;padding:11px 10px}.action-card .big-icon{font-size:34px}.action-card h2{font-size:16px}.action-card p{font-size:12px;margin-bottom:8px}.action-card button{min-height:37px;font-size:12px;padding:7px}.two-col{display:block}.panel-head{font-size:16px;min-height:44px;padding:10px 12px}.panel-body{padding:10px}.medium-switch{gap:7px}.medium-switch button{font-size:12px;min-height:42px}.select-row{gap:9px}.select-row label{font-size:12px}.select-row select{padding:9px 7px;font-size:12px}.difficulty{gap:6px}.difficulty button{font-size:12px;min-height:39px}.generate{font-size:16px;min-height:48px}.quick-grid{gap:6px}.quick{min-height:90px;font-size:12px}.quick .qico{font-size:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{min-height:82px;padding:10px}.stat .sico{font-size:28px}.stat strong{font-size:20px}.stat span{font-size:11px}.form-grid{grid-template-columns:1fr}.question-card .option-grid{grid-template-columns:1fr}.page-title{font-size:20px}}
 </style>
 </head>
 <body>
@@ -170,7 +193,7 @@ function shell(){
 function navigate(next,options={}){
  if(!options.skipHistory&&next!==view)history.pushState({aiQuizMasterView:next},'',location.href);
  view=next;document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===next));$('topUrdu').classList.toggle('active',medium==='urdu');$('topHindi').classList.toggle('active',medium==='non_urdu');
- if(next==='dashboard')dashboardPage();if(next==='create')renderCreate();if(next==='library')libraryPage();if(next==='results')resultsPage();if(next==='shares')sharesPage();if(next==='analytics')analyticsPage();if(next==='settings')settingsPage();if(next==='help')helpPage();
+ if(next==='dashboard')dashboardPage();if(next==='create')renderCreate();if(next==='chapter')chapterHubPage();if(next==='library')libraryPage();if(next==='results')resultsPage();if(next==='shares')sharesPage();if(next==='analytics')analyticsPage();if(next==='settings')settingsPage();if(next==='help')helpPage();
 }
 window.addEventListener('popstate',e=>{
  if(!user||!document.querySelector('.app'))return;
@@ -186,6 +209,158 @@ function addDashboardBack(){
  $('dashboardBack').onclick=()=>navigate('dashboard');
 }
 function setMedium(next){medium=next;const opts=subjectsFor(medium);if(!opts.includes(subject))subject=opts[0];if(view==='dashboard')dashboardPage();else navigate('dashboard');$('topUrdu').classList.toggle('active',medium==='urdu');$('topHindi').classList.toggle('active',medium==='non_urdu')}
+
+const chapterMaterialTypes={
+ pdf_notes:{label:'PDF Notes',icon:'📕',description:'Chapter notes in PDF format'},
+ short_qa:{label:'Short Question–Answer',icon:'✍️',description:'Short-answer practice and revision'},
+ long_qa:{label:'Long Question–Answer',icon:'📚',description:'Detailed exam-style answers'},
+ objective_questions:{label:'Objective Questions',icon:'❔',description:'MCQs and objective practice'}
+};
+let chapterMaterialCache=[];
+function chapterPublicUrl(){
+ const u=new URL(location.href);u.search='';u.hash='';
+ u.searchParams.set('study','1');u.searchParams.set('medium',medium);
+ u.searchParams.set('subject',subject);u.searchParams.set('chapter',chapter);
+ return u.toString();
+}
+function materialPreviewHtml(row){
+ const c=row.content||{};
+ if(row.material_type==='short_qa'||row.material_type==='long_qa'){
+  const items=Array.isArray(c.items)?c.items:[];
+  return items.map((x,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(x.question)+'</b><p>'+esc(x.answer)+'</p></div>').join('')||'<p class="empty">No Q&A content.</p>';
+ }
+ if(row.material_type==='objective_questions'){
+  const items=Array.isArray(c.questions)?c.questions:[];
+  return items.map((x,i)=>'<div class="chapter-objective"><b>Q'+(i+1)+'. '+esc(x.question)+'</b>'+['A','B','C','D'].map(k=>'<div>'+k+'. '+esc((x.options||{})[k]||'')+'</div>').join('')+'<p class="small">Answer key: '+esc(x.correct_option||'Not provided')+(x.explanation?' · '+esc(x.explanation):'')+'</p></div>').join('')||'<p class="empty">No objective questions.</p>';
+ }
+ return '<p class="small">PDF file: '+esc(row.file_name||row.title)+'</p>';
+}
+function chapterMaterialCard(type,rows){
+ const meta=chapterMaterialTypes[type],items=rows.filter(x=>x.material_type===type);
+ const body=items.length?items.map(x=>'<article class="material-item"><div class="material-item-top"><div><div class="material-item-title">'+esc(x.title)+'</div><div class="small">'+dateLabel(x.created_at)+'</div></div><span class="'+(x.is_published?'status-published':'status-draft')+'">'+(x.is_published?'PUBLISHED':'DRAFT')+'</span></div><div class="material-actions"><button class="btn secondary" data-open-material="'+x.id+'">Open</button><button class="btn secondary" data-publish-material="'+x.id+'" data-next="'+(!x.is_published)+'">'+(x.is_published?'Unpublish':'Publish')+'</button><button class="btn red" data-delete-material="'+x.id+'">Delete</button></div></article>').join(''):'<div class="empty">अभी कोई सामग्री नहीं जोड़ी गई है।</div>';
+ return '<section class="chapter-section"><header class="chapter-section-head"><strong>'+meta.icon+' '+meta.label+'</strong><button class="view-all" data-add-material="'+type+'">+ Add</button></header><div class="chapter-section-body"><p class="small">'+meta.description+' · '+items.length+' item(s)</p>'+body+'</div></section>';
+}
+async function chapterHubPage(){
+ if(!chapter){toast('पहले Dashboard में subject और chapter चुनें।');return navigate('dashboard')}
+ $('page').innerHTML='<div class="empty">Chapter materials loading…</div>';addDashboardBack();
+ const [m,q]=await Promise.all([
+  db.from('chapter_materials').select('id,teacher_id,medium,subject,chapter,material_type,title,content,file_path,file_name,file_size_bytes,is_published,created_at').eq('teacher_id',user.id).eq('medium',medium).eq('subject',subject).eq('chapter',chapter).order('created_at',{ascending:false}),
+  getQuizzes()
+ ]);
+ if(m.error){$('page').innerHTML='<div class="card"><p>Chapter सामग्री load नहीं हुई: '+esc(m.error.message)+'</p></div>';addDashboardBack();return}
+ chapterMaterialCache=m.data||[];
+ const chapterQuizzes=q.filter(x=>x.medium===medium&&x.subject===subject&&x.chapter===chapter);
+ $('page').innerHTML='<div class="chapter-student-head"><div class="small" style="color:#c7dcff">BIHAR BOARD · CLASS 10 · '+(medium==='urdu'?'URDU MEDIUM':'NON-URDU MEDIUM')+'</div><h1>'+esc(subject)+' · '+esc(chapter)+'</h1><p>इस chapter की notes, question answers, objective practice और quizzes एक ही जगह रखें।</p><div class="form-actions"><button class="btn" id="shareChapter">↗ Share Chapter with Students</button><button class="btn secondary" id="chapterCreateQuiz">＋ Create Quiz</button></div></div><div class="chapter-grid">'+
+ chapterMaterialCard('pdf_notes',chapterMaterialCache)+chapterMaterialCard('short_qa',chapterMaterialCache)+chapterMaterialCard('long_qa',chapterMaterialCache)+chapterMaterialCard('objective_questions',chapterMaterialCache)+
+ '</div><section class="panel" style="margin-top:14px"><header class="panel-head"><span>📝 Chapter Quizzes</span><button class="view-all" id="newChapterQuiz">+ Create Quiz</button></header><div class="chapter-section-body">'+
+ (chapterQuizzes.length?chapterQuizzes.map(q=>'<article class="material-item"><div class="material-item-top"><div><div class="material-item-title">'+esc(q.title)+'</div><div class="small">'+q.question_count+' questions · '+(q.is_published?'Published':'Draft')+'</div></div></div><div class="material-actions"><button class="btn secondary" data-share-quiz="'+esc(q.share_code)+'">Copy Quiz Link</button><button class="btn secondary" data-view="'+q.id+'">View</button></div></article>').join(''):'<div class="empty">इस chapter के लिए कोई quiz नहीं है।</div>')+
+ '</div></section>';
+ addDashboardBack();
+ $('shareChapter').onclick=()=>copyText(chapterPublicUrl());
+ $('chapterCreateQuiz').onclick=()=>createQuizForChapter();$('newChapterQuiz').onclick=()=>createQuizForChapter();
+ document.querySelectorAll('[data-add-material]').forEach(b=>b.onclick=()=>addChapterMaterial(b.dataset.addMaterial));
+ document.querySelectorAll('[data-open-material]').forEach(b=>b.onclick=()=>openChapterMaterial(b.dataset.openMaterial));
+ document.querySelectorAll('[data-publish-material]').forEach(b=>b.onclick=()=>toggleChapterMaterial(b.dataset.publishMaterial,b.dataset.next==='true'));
+ document.querySelectorAll('[data-delete-material]').forEach(b=>b.onclick=()=>deleteChapterMaterial(b.dataset.deleteMaterial));
+ document.querySelectorAll('[data-share-quiz]').forEach(b=>b.onclick=()=>copyText(shareUrl(b.dataset.shareQuiz)));
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewQuiz(b.dataset.view));
+}
+function createQuizForChapter(){questions=[];quizMeta={medium,subject,chapter,difficulty};navigate('create')}
+function addChapterMaterial(type){
+ if(!chapter||!chapter.trim())return toast('Chapter चुनना जरूरी है।');
+ if(type==='pdf_notes'){
+  const input=document.createElement('input');input.type='file';input.accept='.pdf,application/pdf';input.style.display='none';document.body.appendChild(input);
+  input.onchange=async()=>{
+   const file=input.files&&input.files[0];input.remove();if(!file)return;
+   if(file.type!=='application/pdf')return toast('PDF Notes के लिए PDF file चुनें।');
+   if(file.size>30*1024*1024)return toast('PDF 30 MB से बड़ी है।');
+   const path=user.id+'/chapter-materials/'+Date.now()+'_'+file.name.replace(/[^A-Za-z0-9._-]/g,'_');
+   const upload=await db.storage.from('quiz-pdfs').upload(path,file,{contentType:'application/pdf',upsert:false});
+   if(upload.error)return toast('PDF upload error: '+upload.error.message);
+   const saved=await db.from('chapter_materials').insert({teacher_id:user.id,board:'Bihar Board',class_level:10,medium,subject,chapter,material_type:'pdf_notes',title:file.name,content:{},file_path:path,file_name:file.name,file_size_bytes:file.size,is_published:false});
+   if(saved.error){await db.storage.from('quiz-pdfs').remove([path]);return toast('PDF record save error: '+saved.error.message)}
+   toast('PDF Notes draft में save हो गई। Publish करने पर students देख सकेंगे।');chapterHubPage();
+  };
+  input.click();return;
+ }
+ const meta=chapterMaterialTypes[type],isObjective=type==='objective_questions';
+ const shape=isObjective?'{"questions":[{"question":"प्रश्न","options":{"A":"विकल्प A","B":"विकल्प B","C":"विकल्प C","D":"विकल्प D"},"correct_option":"A","explanation":""}]}':'{"items":[{"question":"प्रश्न","answer":"उत्तर"}]}';
+ modal('Add '+meta.label,
+  '<p class="notice">'+esc(meta.description)+'। ChatGPT से chapter source के आधार पर JSON बनवाकर यहाँ import करें।</p>'+
+  '<label>Material title</label><input id="chapterMaterialTitle" value="'+esc(meta.label+' – '+chapter)+'">'+
+  '<div class="form-actions"><button class="btn secondary" id="makeMaterialPrompt">Generate with ChatGPT</button></div>'+
+  '<label>ChatGPT JSON response</label><textarea id="chapterMaterialJson" rows="10" placeholder="Paste JSON here">'+shape+'</textarea>'+
+  '<div class="form-actions"><button class="btn green" id="saveChapterMaterial">Save Draft</button><button class="btn secondary" id="cancelChapterMaterial">Cancel</button></div>'
+ );
+ $('cancelChapterMaterial').onclick=closeModal;
+ $('makeMaterialPrompt').onclick=async()=>{
+  const prompt=isObjective?
+   'You are preparing Bihar Board Class 10 '+(medium==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' '+subject+', chapter '+chapter+'. Use only the attached textbook/source. Preserve facts and terminology; do not invent. Create objective MCQs with four options. Include correct_option only when verified from the source or answer key; otherwise leave it empty. Return JSON only: {"questions":[{"question":"...","options":{"A":"...","B":"...","C":"...","D":"..."},"correct_option":"","explanation":""}]}.':
+   'You are preparing Bihar Board Class 10 '+(medium==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' '+subject+', chapter '+chapter+'. Use only the attached textbook/source. Preserve meaning and textbook terminology. '+(type==='short_qa'?'Create concise 2-mark short questions and answers.':'Create detailed 5-mark long questions and structured answers.')+' Do not invent facts. Return JSON only: {"items":[{"question":"...","answer":"..."}]}.';
+  try{await navigator.clipboard.writeText(prompt);window.open('https://chatgpt.com/','_blank','noopener');toast('Prompt copied. Chapter source attach करके JSON response वापस paste करें।')}
+  catch(e){$('chapterMaterialJson').value=prompt;toast('Prompt को copy करके ChatGPT में इस्तेमाल करें।')}
+ };
+ $('saveChapterMaterial').onclick=async()=>{
+  let parsed;try{parsed=JSON.parse($('chapterMaterialJson').value)}catch(e){return toast('JSON format सही नहीं है।')}
+  let content;
+  if(isObjective){
+   const arr=Array.isArray(parsed)?parsed:parsed.questions;if(!Array.isArray(arr)||!arr.length)return toast('JSON में questions array नहीं मिला।');
+   const normalized=arr.map(x=>{const o=x.options||{};return {question:String(x.question||x.question_text||'').trim(),options:{A:String(o.A||o.a||x.option_a||''),B:String(o.B||o.b||x.option_b||''),C:String(o.C||o.c||x.option_c||''),D:String(o.D||o.d||x.option_d||'')},correct_option:['A','B','C','D'].includes(String(x.correct_option||'').toUpperCase())?String(x.correct_option).toUpperCase():'',explanation:String(x.explanation||'')}});
+   if(normalized.some(x=>!x.question||Object.values(x.options).some(v=>!v)))return toast('हर objective प्रश्न में चारों options जरूरी हैं।');
+   content={questions:normalized};
+  }else{
+   const arr=Array.isArray(parsed)?parsed:parsed.items;if(!Array.isArray(arr)||!arr.length)return toast('JSON में items array नहीं मिला।');
+   const normalized=arr.map(x=>({question:String(x.question||'').trim(),answer:String(x.answer||'').trim()}));
+   if(normalized.some(x=>!x.question||!x.answer))return toast('हर प्रश्न और उत्तर भरना जरूरी है।');
+   content={items:normalized};
+  }
+  const title=$('chapterMaterialTitle').value.trim()||meta.label+' – '+chapter;
+  const saved=await db.from('chapter_materials').insert({teacher_id:user.id,board:'Bihar Board',class_level:10,medium,subject,chapter,material_type:type,title,content,is_published:false});
+  if(saved.error)return toast('Save error: '+saved.error.message);
+  closeModal();toast(meta.label+' draft में save हो गया।');chapterHubPage();
+ };
+}
+async function openChapterMaterial(id){
+ const row=chapterMaterialCache.find(x=>x.id===id);if(!row)return toast('Material नहीं मिला।');
+ if(row.material_type==='pdf_notes'){
+  const r=await db.storage.from('quiz-pdfs').createSignedUrl(row.file_path,3600);
+  if(r.error)return toast('PDF open error: '+r.error.message);
+  window.open(r.data.signedUrl,'_blank','noopener');return;
+ }
+ modal(row.title,'<div>'+materialPreviewHtml(row)+'</div><button class="btn secondary" id="closeMaterialPreview">Close</button>');
+ $('closeMaterialPreview').onclick=closeModal;
+}
+async function toggleChapterMaterial(id,next){
+ const r=await db.from('chapter_materials').update({is_published:next,updated_at:new Date().toISOString()}).eq('id',id).eq('teacher_id',user.id);
+ if(r.error)return toast(r.error.message);toast(next?'Chapter material published.':'Chapter material unpublished.');chapterHubPage();
+}
+async function deleteChapterMaterial(id){
+ const row=chapterMaterialCache.find(x=>x.id===id);if(!row)return;
+ if(!confirm('इस chapter material को delete करना है?'))return;
+ if(row.file_path){const rm=await db.storage.from('quiz-pdfs').remove([row.file_path]);if(rm.error)return toast('PDF delete error: '+rm.error.message)}
+ const r=await db.from('chapter_materials').delete().eq('id',id).eq('teacher_id',user.id);
+ if(r.error)return toast(r.error.message);toast('Chapter material deleted.');chapterHubPage();
+}
+async function studentChapterPage(params){
+ const med=params.get('medium'),sub=params.get('subject'),ch=params.get('chapter');
+ if(!['urdu','non_urdu'].includes(med)||!sub||!ch){$('app').innerHTML='<main class="student-wrap"><section class="card"><h2>Chapter link invalid</h2><p>कृपया teacher से सही chapter link लें।</p></section></main>';return}
+ $('app').innerHTML='<main class="student-wrap"><header class="chapter-student-head"><div class="small" style="color:#c7dcff">AI QUIZ MASTER · BIHAR BOARD CLASS 10</div><h1>'+esc(sub)+' · '+esc(ch)+'</h1><p>'+(med==='urdu'?'Urdu Medium':'Non-Urdu Medium')+'</p></header><section id="publicChapterContent" class="card">Chapter content loading…</section></main>';
+ const [m,q]=await Promise.all([
+  db.from('chapter_materials').select('id,material_type,title,content,file_path,file_name,created_at').eq('board','Bihar Board').eq('class_level',10).eq('medium',med).eq('subject',sub).eq('chapter',ch).eq('is_published',true).order('created_at',{ascending:false}),
+  db.from('published_quizzes').select('id,title,question_count,share_code,language').eq('medium',med).eq('subject',sub).eq('chapter',ch).order('created_at',{ascending:false})
+ ]);
+ if(m.error)return $('publicChapterContent').textContent='Chapter content unavailable: '+m.error.message;
+ if(q.error)return $('publicChapterContent').textContent='Quiz list unavailable: '+q.error.message;
+ const rows=m.data||[],quizzes=q.data||[];
+ const section=(title,icon,items,contentFn)=>'<section class="chapter-student-section"><h2>'+icon+' '+title+'</h2>'+(items.length?items.map(contentFn).join(''):'<p class="small">अभी कोई प्रकाशित सामग्री उपलब्ध नहीं है।</p>')+'</section>';
+ $('publicChapterContent').innerHTML=
+ section('PDF Notes','📕',rows.filter(x=>x.material_type==='pdf_notes'),x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><button class="btn secondary" data-public-pdf="'+x.id+'">Open PDF Notes</button></div>')+
+ section('Short Question–Answer','✍️',rows.filter(x=>x.material_type==='short_qa'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
+ section('Long Question–Answer','📚',rows.filter(x=>x.material_type==='long_qa'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
+ section('Objective Questions','❔',rows.filter(x=>x.material_type==='objective_questions'),x=>(x.content.questions||[]).map((a,i)=>'<details class="chapter-objective"><summary>Q'+(i+1)+'. '+esc(a.question)+'</summary>'+['A','B','C','D'].map(k=>'<p>'+k+'. '+esc(a.options[k])+'</p>').join('')+'<p class="small">Answer: '+esc(a.correct_option||'Not provided')+(a.explanation?' · '+esc(a.explanation):'')+'</p></details>').join(''))+
+ '<section class="chapter-student-section"><h2>📝 Chapter Quiz</h2>'+(quizzes.length?quizzes.map(x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><p>'+x.question_count+' questions</p><a class="btn green" href="'+esc(shareUrl(x.share_code))+'">Start Quiz</a></div>').join(''):'<p class="small">अभी कोई published quiz उपलब्ध नहीं है।</p>')+'</section>';
+ document.querySelectorAll('[data-public-pdf]').forEach(b=>b.onclick=async()=>{const row=rows.find(x=>x.id===b.dataset.publicPdf);if(!row)return;const signed=await db.storage.from('quiz-pdfs').createSignedUrl(row.file_path,3600);if(signed.error)return toast('PDF open error: '+signed.error.message);window.open(signed.data.signedUrl,'_blank','noopener')});
+}
 function blankQuestion(){return {question_text:'',question_text_en:'',option_a:'',option_b:'',option_c:'',option_d:'',option_a_en:'',option_b_en:'',option_c_en:'',option_d_en:'',correct_option:'',explanation:''}}
 async function getQuizzes(){
  const r=await db.from('quizzes').select('id,title,description,language,question_count,is_published,share_code,created_at,medium,subject,chapter,difficulty').eq('teacher_id',user.id).order('created_at',{ascending:false}).limit(500);
@@ -209,7 +384,7 @@ async function dashboardPage(){
  actionCard('green','✦','Create Quiz','with AI Power','▶ Start Quiz Maker','heroCreate')+
  actionCard('purple','▣','Browse Library','Ready-Made Quizzes','◉ View Library','heroLibrary')+
  actionCard('orange','▥','View Analytics','Track Performance','▥ Open Analytics','heroAnalytics')+
- '</section><div class="two-col"><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">▣</span>Select Subject & Chapter</span></header><div class="panel-body"><div class="medium-switch"><button id="mediumUrdu">Urdu Medium</button><button id="mediumNonUrdu">Non-Urdu Medium</button></div><div class="select-row"><div><label>Select Subject:</label><select id="dashSubject"></select></div><div><label>Select Chapter:</label><input id="dashChapter" list="chapterList" placeholder="Choose or type chapter"><datalist id="chapterList"></datalist></div></div><label>Difficulty Level:</label><div class="difficulty">'+['easy','medium','hard','mixed'].map(v=>'<button data-difficulty="'+v+'">'+v[0].toUpperCase()+v.slice(1)+'</button>').join('')+'</div><button id="generateQuiz" class="generate">▶ Generate Quiz</button><p class="small" id="sourceLabel"></p></div></section><div><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">☷</span>Quick Actions</span></header><div class="panel-body"><div class="quick-grid"><button class="quick" id="addPdf"><span class="qico">📕</span><span>Add<br>PDF</span></button><button class="quick" id="addImage"><span class="qico">▧</span><span>Add<br>Image</span></button><button class="quick" id="addQuestions"><span class="qico">❔</span><span>Add<br>Questions</span></button><button class="quick import" id="importJson"><span class="qico">📥</span><span>Import<br>JSON</span></button></div></div></section><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">🏆</span>My Quizzes</span><button class="view-all" id="viewAll">View All →</button></header><div class="table-wrap"><table><thead><tr><th>#</th><th>Quiz Title</th><th>Subject</th><th>Questions</th><th>Created</th><th>Action</th></tr></thead><tbody id="recentRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div></section></div></div><section class="stats"><article class="stat students"><span class="sico">👥</span><div><strong id="statStudents">—</strong><span>Total Students</span></div></article><article class="stat quizzes"><span class="sico">✅</span><div><strong id="statQuizzes">—</strong><span>Quizzes Created</span></div></article><article class="stat accuracy"><span class="sico">▥</span><div><strong id="statAccuracy">—</strong><span>Avg. Accuracy</span></div></article><article class="stat rating"><span class="sico">⭐</span><div><strong id="statPublished">—</strong><span>Published Quizzes</span></div></article></section>';
+ '</section><div class="two-col"><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">▣</span>Select Subject & Chapter</span></header><div class="panel-body"><div class="medium-switch"><button id="mediumUrdu">Urdu Medium</button><button id="mediumNonUrdu">Non-Urdu Medium</button></div><div class="select-row"><div><label>Select Subject:</label><select id="dashSubject"></select></div><div><label>Select Chapter:</label><input id="dashChapter" list="chapterList" placeholder="Choose or type chapter"><datalist id="chapterList"></datalist></div></div><label>Difficulty Level:</label><div class="difficulty">'+['easy','medium','hard','mixed'].map(v=>'<button data-difficulty="'+v+'">'+v[0].toUpperCase()+v.slice(1)+'</button>').join('')+'</div><div class="chapter-actions"><button id="generateQuiz" class="generate">▶ Generate Quiz</button><button id="openChapter" class="chapter-open">▣ Open Chapter Study Hub</button></div><p class="small" id="sourceLabel"></p></div></section><div><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">☷</span>Quick Actions</span></header><div class="panel-body"><div class="quick-grid"><button class="quick" id="addPdf"><span class="qico">📕</span><span>Add<br>PDF</span></button><button class="quick" id="addImage"><span class="qico">▧</span><span>Add<br>Image</span></button><button class="quick" id="addQuestions"><span class="qico">❔</span><span>Add<br>Questions</span></button><button class="quick import" id="importJson"><span class="qico">📥</span><span>Import<br>JSON</span></button></div></div></section><section class="panel"><header class="panel-head"><span class="head-left"><span class="head-icon">🏆</span>My Quizzes</span><button class="view-all" id="viewAll">View All →</button></header><div class="table-wrap"><table><thead><tr><th>#</th><th>Quiz Title</th><th>Subject</th><th>Questions</th><th>Created</th><th>Action</th></tr></thead><tbody id="recentRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div></section></div></div><section class="stats"><article class="stat students"><span class="sico">👥</span><div><strong id="statStudents">—</strong><span>Total Students</span></div></article><article class="stat quizzes"><span class="sico">✅</span><div><strong id="statQuizzes">—</strong><span>Quizzes Created</span></div></article><article class="stat accuracy"><span class="sico">▥</span><div><strong id="statAccuracy">—</strong><span>Avg. Accuracy</span></div></article><article class="stat rating"><span class="sico">⭐</span><div><strong id="statPublished">—</strong><span>Published Quizzes</span></div></article></section>';
  $('heroUpload').onclick=()=>chooseFile('all');$('heroCreate').onclick=()=>navigate('create');$('heroLibrary').onclick=()=>navigate('library');$('heroAnalytics').onclick=()=>navigate('analytics');
  $('addPdf').onclick=()=>chooseFile('pdf');$('addImage').onclick=()=>chooseFile('image');$('addQuestions').onclick=()=>{questions=[blankQuestion()];navigate('create')};$('importJson').onclick=()=>openImportModal();$('viewAll').onclick=()=>navigate('library');
  $('mediumUrdu').onclick=()=>{medium='urdu';const s=subjectsFor(medium);if(!s.includes(subject))subject=s[0];dashboardPage();$('topUrdu').classList.add('active');$('topHindi').classList.remove('active')};
@@ -218,8 +393,12 @@ async function dashboardPage(){
  subj.onchange=()=>subject=subj.value;$('dashChapter').value=chapter;$('dashChapter').oninput=()=>chapter=$('dashChapter').value;
  document.querySelectorAll('[data-difficulty]').forEach(b=>{b.classList.toggle('active',b.dataset.difficulty===difficulty);b.onclick=()=>{difficulty=b.dataset.difficulty;document.querySelectorAll('[data-difficulty]').forEach(x=>x.classList.toggle('active',x===b))}});
  $('generateQuiz').onclick=()=>{subject=$('dashSubject').value;chapter=$('dashChapter').value.trim();quizMeta={medium,subject,chapter,difficulty};questions=[];navigate('create');if(selectedFile)toast('Source ready. “Send to ChatGPT” दबाकर original questions तैयार करें।')};
+ $('openChapter').onclick=()=>{subject=$('dashSubject').value;chapter=$('dashChapter').value.trim();if(!chapter)return toast('Chapter का नाम चुनें या लिखें।');quizMeta={medium,subject,chapter,difficulty};navigate('chapter')};
  if(selectedFile)$('sourceLabel').textContent='Selected source: '+selectedFile.name;
- const [quizzes,attempts]=await Promise.all([getQuizzes(),getAttempts()]);
+ const [quizzes,attempts,chapterRows]=await Promise.all([
+  getQuizzes(),getAttempts(),
+  db.from('chapter_materials').select('chapter,medium,subject').eq('teacher_id',user.id)
+ ]);
  $('recentRows').innerHTML=mainQuizRows(quizzes);
  $('statStudents').textContent=String(new Set(attempts.map(a=>a.student_name.trim().toLowerCase())).size);
  $('statQuizzes').textContent=String(quizzes.length);
@@ -227,7 +406,10 @@ async function dashboardPage(){
  $('statAccuracy').textContent=total?((correct/total)*100).toFixed(1)+'%':'—';
  $('statPublished').textContent=String(quizzes.filter(q=>q.is_published).length);
  bindQuizRowActions();
- const chaps=[...new Set(quizzes.filter(q=>q.medium===medium&&q.subject===subject&&q.chapter).map(q=>q.chapter))];
+ const chaps=[...new Set([
+  ...quizzes.filter(q=>q.medium===medium&&q.subject===subject&&q.chapter).map(q=>q.chapter),
+  ...((chapterRows.data||[]).filter(x=>x.medium===medium&&x.subject===subject).map(x=>x.chapter))
+ ])];
  $('chapterList').innerHTML=chaps.map(c=>'<option value="'+esc(c)+'"></option>').join('');
 }
 function bindQuizRowActions(){
@@ -398,11 +580,13 @@ function runStudentQuiz(quiz,qs,name,code){
  };
  draw();
 }
-const code=new URL(location.href).searchParams.get('quiz');
-if(code)studentPage(code);
+const routeParams=new URL(location.href).searchParams;
+const code=routeParams.get('quiz'),isStudy=routeParams.get('study')==='1';
+if(isStudy)studentChapterPage(routeParams);
+else if(code)studentPage(code);
 else{
  db.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;if(user)shell();else authPage()});
- db.auth.onAuthStateChange((_e,s)=>{user=s?s.user:null;if(user&&!document.querySelector('.app'))shell();if(!user&&!code&&!document.querySelector('.auth-shell'))authPage()});
+ db.auth.onAuthStateChange((_e,s)=>{user=s?s.user:null;if(user&&!document.querySelector('.app'))shell();if(!user&&!code&&!isStudy&&!document.querySelector('.auth-shell'))authPage()});
 }
 })();
 </script>
