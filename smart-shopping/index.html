@@ -403,6 +403,21 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .trendOffer{margin-top:10px}
 }
 
+
+/* Reference-style compact ranking rows */
+.isPreview .trendInfo strong{display:none}
+.trendInfo b{white-space:nowrap}
+.trendInfo del{color:#7e8493}
+@media(min-width:1151px){
+ .trendInfo{gap:4px}
+ .trendInfo b{font-size:15px}
+ .trendInfo small{font-size:13px}
+ .trendHead{min-height:48px}
+ .trendRow{min-height:67px}
+ .trendOffer{min-height:76px;justify-content:center}
+ .trendOffer span{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -530,6 +545,7 @@ async function loadProducts(){
  isPreviewData=!(data&&data.length);if(isPreviewData){DEMO_PREVIEW_PRODUCTS.forEach(p=>{const c=allCategories.find(x=>x.name===p.categoryName);if(c)p.category_id=c.id})}allProducts=isPreviewData?DEMO_PREVIEW_PRODUCTS:data;renderProducts();renderAdminProducts();
 }
 function renderTrending(){
+ $('trendingList').classList.toggle('isPreview',isPreviewData);
  const items=(isPreviewData?allProducts.filter(p=>p.previewRank).sort((a,b)=>a.previewRank-b.previewRank):allProducts.filter(p=>p.is_active!==false).sort((a,b)=>(Number(b.is_featured)-Number(a.is_featured))||((b.click_count||0)-(a.click_count||0))).slice(0,3));
  $('trendingList').innerHTML=items.length?items.map((p,i)=>'<button class="trendRow" type="button" data-trend="'+p.id+'"><b class="trendRank">#'+(p.previewRank||i+1)+'</b><span class="trendThumb">'+(p.image_url?'<img src="'+safeText(p.image_url)+'" alt="">':'🛍️')+'</span><span class="trendInfo"><strong>'+safeText(productName(p))+'</strong><b>'+money(p.price)+' '+(p.original_price?'<del>'+money(p.original_price)+'</del>':'')+'</b><small>⭐ '+safeText(p.trendingRating||p.rating||'4.5')+' ('+safeText(p.trendingReviews||p.review_count||'Popular')+')</small></span></button>').join(''):'<div class="trendEmpty">Trending products will appear here as listings are added.</div>';
  document.querySelectorAll('[data-trend]').forEach(b=>b.addEventListener('click',()=>openProduct(b.dataset.trend)));
