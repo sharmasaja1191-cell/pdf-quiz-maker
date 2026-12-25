@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Smart Shopping — discover deals from trusted shopping platforms.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Smart Shopping | Find better deals</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<style>
+:root{--ink:#172033;--muted:#687386;--line:#e8ebf1;--bg:#f5f7fb;--card:#fff;--navy:#101827;--blue:#365cf5;--green:#11845b;--shadow:0 12px 34px rgba(18,32,58,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,select{font:inherit}button{cursor:pointer}.top{background:var(--navy);color:#fff;padding:18px max(18px,calc((100% - 1180px)/2)) 30px}.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px}.brand{font-weight:850;font-size:20px;letter-spacing:-.6px;display:flex;align-items:center;gap:9px}.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#6d8cff,#365cf5);display:grid;place-items:center;font-size:19px}.barRight{margin-left:auto;display:flex;gap:10px}.pill{border:1px solid #ffffff3a;color:white;background:#ffffff12;border-radius:30px;padding:9px 14px;font-size:13px}.hero{max-width:1180px;margin:30px auto 0;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}.eyebrow{color:#a9bcff;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-1.8px;margin:12px 0}.hero p{color:#c5ccda;max-width:560px;line-height:1.6;margin:0}.searchbox{display:flex;background:white;border-radius:14px;padding:6px;margin-top:22px;max-width:590px}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:12px;color:#172033}.searchbox button{border:0;border-radius:10px;background:var(--blue);color:white;padding:0 19px;font-weight:750}.heroBadge{background:#ffffff0d;border:1px solid #ffffff20;border-radius:22px;padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:center}.heroBadge strong{font-size:23px}.heroBadge span{color:#c5ccda;line-height:1.55;margin-top:8px;font-size:14px}.wrap{max-width:1180px;margin:24px auto;padding:0 18px}.platforms{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;color:#4c586b;font-size:13px;font-weight:700}.filter.active{background:#eaf0ff;border-color:#c8d5ff;color:#2549d9}.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 14px}.sectionHead h2{margin:0;font-size:22px;letter-spacing:-.5px}.sectionHead p{margin:5px 0 0;color:var(--muted);font-size:13px}.categories{display:flex;gap:10px;overflow:auto;padding:2px 0 12px}.cat{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 15px;min-width:110px;text-align:left;color:var(--ink)}.cat.active{border-color:#9db3ff;background:#eff3ff}.cat b{display:block;font-size:13px}.cat small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #18274408;display:flex;flex-direction:column;min-width:0}.photo{height:170px;background:#f1f3f8;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain}.placeholder{font-size:38px;color:#a6afc0}.pbody{padding:14px;display:flex;flex-direction:column;flex:1}.platform{font-size:10px;text-transform:uppercase;letter-spacing:.8px;font-weight:850;color:#53627a}.pbody h3{font-size:14px;line-height:1.4;margin:7px 0 10px;min-height:40px}.prices{display:flex;align-items:center;gap:8px;margin-top:auto}.price{font-weight:850;font-size:18px}.old{color:#929bad;text-decoration:line-through;font-size:12px}.deal{color:var(--green);font-size:11px;font-weight:800}.buy{margin-top:13px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px;font-size:13px;font-weight:800}.empty{background:#fff;border:1px dashed #cbd2df;border-radius:18px;text-align:center;padding:44px 20px;color:var(--muted);grid-column:1/-1}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}.note{color:#8791a3;font-size:11px;line-height:1.5;margin:18px 0}.admin{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:26px 0;box-shadow:var(--shadow)}.adminHead{display:flex;justify-content:space-between;align-items:center;gap:10px}.admin h2{margin:0;font-size:18px}.admin form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.admin input,.admin select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink)}.admin .wide{grid-column:1/-1}.primary{background:var(--blue);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:800}.secondary{background:#eef1f7;color:#354258;border:0;border-radius:10px;padding:10px 14px;font-weight:700}.hidden{display:none!important}.status{font-size:12px;color:var(--muted);margin-top:9px}.footer{background:#101827;color:#c5ccda;padding:28px 18px;text-align:center;font-size:12px;line-height:1.7}.footer b{color:white}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:5;font-size:13px;max-width:90vw}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.heroBadge{display:none}}
+@media(max-width:620px){.top{padding:14px 15px 24px}.hero{margin-top:24px}.hero h1{font-size:34px}.wrap{padding:0 13px;margin-top:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:145px}.pbody{padding:11px}.pbody h3{font-size:13px}.price{font-size:16px}.barRight .pill:first-child{display:none}.admin form{grid-template-columns:1fr}.admin .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="bar"><div class="brand"><span class="mark">🛍</span> smart shopping</div><div class="barRight"><button class="pill" id="installBtn" hidden>Install App</button><button class="pill" id="adminToggle">Admin</button></div></div>
+ <div class="hero"><div><div class="eyebrow">Shop smarter • Save more</div><h1>Great finds.<br>Better prices.</h1><p>Explore products from popular shopping platforms in one simple place.</p><div class="searchbox"><input id="search" placeholder="Search mobiles, fashion, home essentials…"><button id="searchBtn">Search</button></div></div><div class="heroBadge"><strong>One place to discover deals</strong><span>Compare listings, explore categories and shop directly on the original retailer's website.</span></div></div>
+</header>
+<main class="wrap">
+ <div class="sectionHead"><div><h2>Shop by platform</h2><p>Choose where you want to browse</p></div></div>
+ <div class="platforms" id="platformFilters"><button class="filter active" data-platform="all">All stores</button><button class="filter" data-platform="amazon">Amazon</button><button class="filter" data-platform="flipkart">Flipkart</button><button class="filter" data-platform="meesho">Meesho</button></div>
+ <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
+ <div class="categories" id="categories"><button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button></div>
+ <div class="sectionHead"><div><h2 id="productsTitle">Latest products</h2><p id="productCount">Loading products…</p></div><select id="sort" class="filter"><option value="new">Latest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+ <div class="grid" id="products"><div class="empty"><b>Connecting to Smart Shopping…</b>Please wait a moment.</div></div>
+ <p class="note">Affiliate disclosure: Smart Shopping may earn a commission when you buy through qualifying links, at no additional cost to you. Prices and availability are controlled by the retailer and may change.</p>
+ <section class="admin hidden" id="adminPanel">
+  <div class="adminHead"><h2>Admin workspace</h2><button class="secondary hidden" id="signOut">Sign out</button></div>
+  <div id="loginBox"><p class="status">Sign in with the administrator account to manage listings. Admin access must first be enabled for your account.</p><form id="loginForm"><input class="wide" type="email" id="email" placeholder="Admin email" required><input class="wide" type="password" id="password" placeholder="Password" required><button class="primary wide" type="submit">Sign in</button></form><div class="status" id="loginStatus"></div></div>
+  <div id="adminTools" class="hidden">
+   <p class="status">Add a product with its approved affiliate link. Never paste secret API keys here.</p>
+   <form id="productForm">
+    <input id="pTitle" placeholder="Product title" required>
+    <select id="pPlatform"><option value="amazon">Amazon</option><option value="flipkart">Flipkart</option><option value="meesho">Meesho</option><option value="other">Other</option></select>
+    <input id="pPrice" type="number" min="0" step=".01" placeholder="Current price (INR)">
+    <input id="pOriginal" type="number" min="0" step=".01" placeholder="Original price (INR)">
+    <select id="pCategory"><option value="">Select category</option></select>
+    <input id="pImage" type="url" placeholder="Product image URL">
+    <input id="pProductUrl" class="wide" type="url" placeholder="Original product URL" required>
+    <input id="pAffiliateUrl" class="wide" type="url" placeholder="Your approved affiliate URL" required>
+    <input id="pExternal" placeholder="Platform product ID (optional)">
+    <input id="pCommission" type="number" min="0" step=".001" placeholder="Commission % (optional)">
+    <button class="primary wide" type="submit">Save product</button>
+   </form>
+   <div class="status" id="saveStatus"></div>
+   <div class="status">Automatic imports: connector slots are prepared in the backend plan. They will be switched on after each retailer approves your affiliate account and provides its supported API/feed credentials.</div>
+  </div>
+ </section>
+</main>
+<footer class="footer"><b>smart shopping</b><br>Discover • Compare • Shop<br>We redirect you to the retailer to complete your purchase.</footer>
+<div id="toast" class="toast hidden"></div>
+<script>
+const SUPABASE_URL='https://zwcisohmsihqdbwbxime.supabase.co';
+const SUPABASE_KEY='sb_publishable_Kf6bgiS6CpXIONbO7R53ww_CiyI5zcv';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let allProducts=[],allCategories=[],activePlatform='all',activeCategory='all',isAdmin=false;
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2800)}
+function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(v){return v==null?'':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v))}
+async function loadCategories(){
+ const {data,error}=await db.from('smart_shopping_categories').select('id,name,slug').eq('is_active',true).order('sort_order');
+ if(error){console.error(error);return}
+ allCategories=data||[];
+ $('categories').innerHTML='<button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button>'+allCategories.map(c=>'<button class="cat" data-category="'+c.id+'"><b>'+safeText(c.name)+'</b><small>Explore</small></button>').join('');
+ $('pCategory').innerHTML='<option value="">Select category</option>'+allCategories.map(c=>'<option value="'+c.id+'">'+safeText(c.name)+'</option>').join('');
+ document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));
+}
+async function loadProducts(){
+ $('products').innerHTML='<div class="empty"><b>Loading listings…</b></div>';
+ const {data,error}=await db.from('smart_shopping_products').select('id,platform,title,description,image_url,product_url,affiliate_url,price,original_price,category_id,is_featured,created_at').eq('is_active',true).order('is_featured',{ascending:false}).order('created_at',{ascending:false}).limit(100);
+ if(error){console.error(error);$('products').innerHTML='<div class="empty"><b>Could not load products</b>Check the database connection and table access.</div>';return}
+ allProducts=data||[];renderProducts();
+}
+function renderProducts(){
+ const q=$('search').value.trim().toLowerCase();
+ let items=allProducts.filter(p=>(activePlatform==='all'||p.platform===activePlatform)&&(activeCategory==='all'||p.category_id===activeCategory)&&(!q||(p.title+' '+(p.description||'')+' '+p.platform).toLowerCase().includes(q)));
+ const sort=$('sort').value;if(sort==='low')items.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort==='high')items.sort((a,b)=>(b.price??-1)-(a.price??-1));
+ $('productCount').textContent=items.length+' product'+(items.length===1?'':'s');
+ $('productsTitle').textContent=q?'Search results':'Latest products';
+ if(!items.length){$('products').innerHTML='<div class="empty"><b>No products listed yet</b>Products will appear here after approved affiliate listings are imported or added by the admin.</div>';return}
+ $('products').innerHTML=items.map(p=>{
+ const image=p.image_url?'<img loading="lazy" src="'+safeText(p.image_url)+'" alt="'+safeText(p.title)+'" onerror="this.remove()">':'<span class="placeholder">🛍️</span>';
+ const discount=p.price&&p.original_price&&p.original_price>p.price?Math.round((1-p.price/p.original_price)*100)+'% off':'';
+ return '<article class="product"><div class="photo">'+image+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(p.title)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">'+discount+'</div>':'')+'<button class="buy" data-buy="'+p.id+'">View deal ↗</button></div></article>'
+ }).join('');
+ document.querySelectorAll('[data-buy]').forEach(btn=>btn.addEventListener('click',()=>openProduct(btn.dataset.buy)));
+}
+async function openProduct(id){
+ const p=allProducts.find(x=>x.id===id);if(!p)return;
+ window.open(p.affiliate_url,'_blank','noopener,noreferrer');
+ const {error}=await db.from('smart_shopping_clicks').insert({product_id:id,source_page:location.pathname,visitor_id:localStorage.getItem('ss_visitor')||null});
+ if(error)console.warn('Click tracking could not be saved',error);
+}
+document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{activePlatform=b.dataset.platform;document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));
+$('search').addEventListener('input',renderProducts);$('searchBtn').addEventListener('click',renderProducts);$('sort').addEventListener('change',renderProducts);
+$('adminToggle').addEventListener('click',()=>{$('adminPanel').classList.toggle('hidden')});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginStatus').textContent='Signing in…';const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginStatus').textContent=error.message;return}await checkAdmin()});
+async function checkAdmin(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){isAdmin=false;$('loginBox').classList.remove('hidden');$('adminTools').classList.add('hidden');$('signOut').classList.add('hidden');return}
+ const {data,error}=await db.from('smart_shopping_admins').select('user_id').eq('user_id',user.id).maybeSingle();
+ isAdmin=!!data&&!error;
+ $('loginBox').classList.toggle('hidden',isAdmin);$('adminTools').classList.toggle('hidden',!isAdmin);$('signOut').classList.toggle('hidden',!isAdmin);
+ $('loginStatus').textContent=isAdmin?'Administrator access enabled.':'This account has not been granted Smart Shopping admin access yet.';
+}
+$('signOut').addEventListener('click',async()=>{await db.auth.signOut();await checkAdmin()});
+$('productForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!isAdmin)return;
+ $('saveStatus').textContent='Saving…';
+ const payload={title:$('pTitle').value.trim(),platform:$('pPlatform').value,price:$('pPrice').value?Number($('pPrice').value):null,original_price:$('pOriginal').value?Number($('pOriginal').value):null,category_id:$('pCategory').value||null,image_url:$('pImage').value.trim()||null,product_url:$('pProductUrl').value.trim(),affiliate_url:$('pAffiliateUrl').value.trim(),external_id:$('pExternal').value.trim()||null,commission_rate:$('pCommission').value?Number($('pCommission').value):null,source:'manual',is_active:true};
+ const {error}=await db.from('smart_shopping_products').insert(payload);
+ if(error){$('saveStatus').textContent=error.message;return}
+ $('productForm').reset();$('saveStatus').textContent='Product saved.';toast('Product added');await loadProducts();
+});
+(async()=>{if(!localStorage.getItem('ss_visitor'))localStorage.setItem('ss_visitor',crypto.randomUUID());await loadCategories();await loadProducts();await checkAdmin();db.auth.onAuthStateChange(()=>setTimeout(checkAdmin,0));})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});
+$('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true});
+</script>
+</body></html>
