@@ -1827,12 +1827,23 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+
+/* Mobile menu button and slide-out navigation */
+#mobileMenuToggle{display:none!important}
+@media(max-width:620px){
+ #mobileMenuToggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 30px!important;width:30px!important;height:38px!important;padding:0!important;border:0!important;background:transparent!important;color:#082b67!important;font-size:25px!important;font-weight:900!important}
+ .brand{gap:6px!important}
+ .appShell.mobileMenuOpen .sidebar{display:flex!important;position:fixed!important;z-index:80!important;left:0!important;top:0!important;bottom:0!important;width:245px!important;min-height:0!important;padding:18px 10px!important;border-radius:0 15px 15px 0!important;box-shadow:12px 0 35px #071d4560!important;overflow-y:auto!important}
+ .appShell.mobileMenuOpen:after{content:"";position:fixed;inset:0;z-index:75;background:#071d4570}
+ .appShell.mobileMenuOpen .sidebar{z-index:80!important}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="bar">
-  <div class="brand"><img class="brandLogo" src="assets/bolobuy-logo.svg" alt="BoloBuy shopping bag icon"><span class="brandWordmark">Bolo<span>Buy</span><small>Shop smart. Save more.</small></span></div>
+  <div class="brand"><button id="mobileMenuToggle" type="button" aria-label="Open navigation">☰</button><img class="brandLogo" src="assets/bolobuy-logo.svg" alt="BoloBuy shopping bag icon"><span class="brandWordmark">Bolo<span>Buy</span><small>Shop smart. Save more.</small></span></div>
   <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️ Voice Search</button></div>
   <div class="barRight"><button class="pill locationPill">📍 Delhi</button><span class="pill languageStatic" aria-label="Interface language">English</span><button class="pill accountPill" id="accountAdminToggle" aria-label="Account and admin">👤</button><button class="pill accountPill" id="headerWishlist" type="button" aria-label="Wishlist">♥</button><button class="pill accountPill cartPill" id="headerCart" type="button" aria-label="Cart">🛒<span class="cartCount">2</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
  </div>
@@ -1964,7 +1975,7 @@ function applyLanguage(){
  renderAdminProducts();
  document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');
  renderProducts();
-}const hero=$('premiumHero');if(hero){const goDeals=()=> $('products').scrollIntoView({behavior:'smooth',block:'center'});hero.addEventListener('click',goDeals);hero.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goDeals()}})}
+}const menuToggle=$('mobileMenuToggle');if(menuToggle)menuToggle.addEventListener('click',()=>document.querySelector('.appShell').classList.toggle('mobileMenuOpen'));document.querySelectorAll('.sidebar [data-nav]').forEach(b=>b.addEventListener('click',()=>document.querySelector('.appShell').classList.remove('mobileMenuOpen')));const hero=$('premiumHero');if(hero){const goDeals=()=> $('products').scrollIntoView({behavior:'smooth',block:'center'});hero.addEventListener('click',goDeals);hero.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goDeals()}})}
 $('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});$('seeAllStores').addEventListener('click',()=>{activePlatform='all';document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform==='all'));renderProducts()});
 $('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang='en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
