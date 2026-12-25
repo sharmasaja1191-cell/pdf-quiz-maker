@@ -360,13 +360,45 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .previewMeta{font-size:10px}
 }
 
+
+/* Retailer badges are visible controls, not empty hit-boxes */
+@media(min-width:1151px){
+ .platforms{height:47px;position:relative;margin:0 0 9px;padding:0;align-items:center;gap:9px;overflow:visible}
+ .platforms [data-platform="all"],.platforms [data-platform="trending"]{display:none!important}
+ .platforms [data-platform="amazon"],.platforms [data-platform="flipkart"],.platforms [data-platform="meesho"],.platforms .seeAllStores{
+  position:static!important;display:inline-flex!important;align-items:center;justify-content:center;
+  height:44px!important;width:auto!important;margin:0!important;padding:8px 18px!important;
+  border:0!important;border-radius:25px!important;color:#10285b!important;
+  font-size:17px!important;font-weight:900!important;white-space:nowrap;
+ }
+ .platforms [data-platform="amazon"]{background:#0757c9!important;color:#fff!important}
+ .platforms [data-platform="amazon"]:before{content:"a";display:inline-grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#fff;color:#152238;font-size:23px;font-weight:900;margin-right:7px}
+ .platforms [data-platform="flipkart"]{background:#ffdf18!important;color:#10285b!important}
+ .platforms [data-platform="flipkart"]:before{content:"f";font-size:28px;font-weight:900;color:#1762d5;margin-right:8px}
+ .platforms [data-platform="meesho"]{background:#f6c4e3!important;color:#121212!important}
+ .platforms [data-platform="meesho"]:before{content:"meesho";font-size:10px;background:#d51e7d;color:#fff;border-radius:12px;padding:5px 7px;margin-right:7px}
+ .platforms .seeAllStores{border:1px solid #dfe4ee!important;background:#fff!important;color:#0757df!important}
+}
+@media(max-width:1150px){
+ .platforms{display:flex;gap:7px;overflow-x:auto}
+ .platforms [data-platform="all"],.platforms [data-platform="trending"]{display:none!important}
+ .platforms [data-platform="amazon"],.platforms [data-platform="flipkart"],.platforms [data-platform="meesho"],.platforms .seeAllStores{
+  position:static!important;display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;height:38px!important;
+  padding:7px 12px!important;border:0!important;border-radius:24px!important;white-space:nowrap;
+ }
+ .platforms [data-platform="amazon"]{background:#0757c9!important;color:#fff!important}
+ .platforms [data-platform="flipkart"]{background:#ffdf18!important;color:#10285b!important}
+ .platforms [data-platform="meesho"]{background:#f6c4e3!important;color:#111!important}
+ .platforms .seeAllStores{background:#fff!important;color:#0757df!important;border:1px solid #dfe4ee!important}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="bar">
   <div class="brand"><img class="brandLogo" src="assets/bolobuy-logo-exact.webp" alt="BoloBuy — जो चाहिए, आसानी से"></div>
-  <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️</button></div>
+  <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️ बोलकर खोजें</button></div>
   <div class="barRight"><button class="pill locationPill">📍 दिल्ली</button><button class="pill" id="languageToggle" type="button">हिन्दी | English</button><button class="pill accountPill" aria-label="Account">👤</button><button class="pill accountPill" aria-label="Wishlist">♥</button><button class="pill accountPill cartPill" aria-label="Cart">🛒<span class="cartCount">2</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
  </div>
 </header>
@@ -501,7 +533,7 @@ function renderProducts(){
  const name=productName(p);
  const image=p.image_url?'<img loading="lazy" src="'+safeText(p.image_url)+'" alt="'+safeText(name)+'" onerror="this.remove()">':'<span class="placeholder">🛍️</span>';
  const discount=p.price&&p.original_price&&p.original_price>p.price?Math.round((1-p.price/p.original_price)*100)+'% off':'';
- const meta=p.rating?'<div class="previewMeta">⭐ '+safeText(p.rating)+' ('+safeText(p.review_count||'')+')</div>':''+(p.delivery?'<div class="previewMeta">🚚 '+safeText(p.delivery)+'</div>':'');
+ const meta=(p.rating?'<div class="previewMeta">⭐ '+safeText(p.rating)+' ('+safeText(p.review_count||'')+')</div>':'')+(p.delivery?'<div class="previewMeta">🚚 '+safeText(p.delivery)+'</div>':'');
  return '<article class="product"><div class="photo">'+image+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(name)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">-'+discount.replace(' off','')+'</div>':'')+meta+'<div class="cardActions"><button class="viewBtn" data-details="'+p.id+'">'+T('details')+'</button><button class="buy" data-buy="'+p.id+'">'+T('buy')+'</button></div></div></article>'
  }).join('');
  document.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>openProduct(btn.dataset.details)));document.querySelectorAll('[data-buy]').forEach(btn=>btn.addEventListener('click',()=>{const p=allProducts.find(x=>x.id===btn.dataset.buy);if(p)buyProduct(p)}));
