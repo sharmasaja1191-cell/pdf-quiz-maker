@@ -1341,6 +1341,48 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .promoBanner.staticReferenceBanner>img{animation:none!important;transform:none!important}
 }
 
+
+/* Mobile-safe static banner: preserve the entire artwork without cropping */
+.promoBanner.staticReferenceBanner{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1376 / 175!important;
+  overflow:hidden!important;
+  background:#ffd500!important;
+  animation:none!important;
+  transform:none!important;
+}
+.promoBanner.staticReferenceBanner>img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  animation:none!important;
+  transform:none!important;
+}
+.promoBanner.staticReferenceBanner *{
+  animation:none!important;
+  transition:none!important;
+}
+@media(max-width:820px){
+  .promoBanner.staticReferenceBanner{
+    width:100%!important;
+    aspect-ratio:1376 / 175!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0 0 9px!important;
+    border-radius:10px!important;
+  }
+  .promoBanner.staticReferenceBanner>img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+  }
+}
+
 </style>
 </head>
 <body>
