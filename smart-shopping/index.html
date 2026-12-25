@@ -433,6 +433,61 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .footer{display:none}
 }
 
+
+/* Premium interactive hero hover card */
+.referenceBanner{isolation:isolate}
+.promoHoverCard{
+ position:absolute;z-index:6;right:15px;bottom:12px;
+ display:flex;align-items:center;gap:10px;
+ width:270px;min-height:76px;padding:8px 10px;
+ border:1px solid rgba(255,255,255,.82);border-radius:15px;
+ background:rgba(255,255,255,.95);
+ box-shadow:0 12px 30px rgba(7,30,77,.22),inset 0 1px 0 rgba(255,255,255,.9);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ opacity:0;visibility:hidden;transform:translateY(12px) scale(.97);
+ transform-origin:bottom right;
+ transition:opacity .24s ease,transform .24s ease,visibility .24s;
+}
+.referenceBanner:hover .promoHoverCard,
+.referenceBanner:focus-within .promoHoverCard,
+.promoHoverCard:focus-within{
+ opacity:1;visibility:visible;transform:translateY(0) scale(1)
+}
+.promoHoverCard>img{
+ width:58px;height:58px;flex:0 0 58px;object-fit:contain;
+ border-radius:11px;background:#f4f6fb;padding:3px
+}
+.promoHoverCopy{display:flex;min-width:0;flex:1;flex-direction:column;gap:2px;color:#10234b;line-height:1.1}
+.promoHoverTag{font-size:8px;letter-spacing:1px;font-weight:900;color:#e85f00}
+.promoHoverCopy strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promoHoverCopy small{font-size:12px;font-weight:900;color:#0757d8;white-space:nowrap}
+.promoHoverCopy del{color:#7b8190;font-size:10px;font-weight:600;margin-left:3px}
+.promoHoverCopy b{font-size:9px;color:#078a45;background:#e7f8ee;border-radius:5px;padding:3px 4px;margin-left:2px}
+.promoHoverCard>button{
+ flex:0 0 auto;border:0;border-radius:18px;background:#0757df;color:#fff;
+ font-size:11px;font-weight:900;padding:8px 10px;cursor:pointer;
+ box-shadow:0 3px 8px rgba(7,87,223,.22);transition:background .18s,transform .18s
+}
+.promoHoverCard>button:hover{background:#0346b8;transform:translateY(-1px)}
+.promoHoverCard>button span{font-size:16px;line-height:0;vertical-align:-1px}
+@media(max-width:820px){
+ .promoHoverCard{
+  opacity:1;visibility:visible;transform:none;
+  right:7px;bottom:6px;width:auto;min-height:42px;max-width:54%;
+  padding:4px 6px;gap:6px;border-radius:10px;
+ }
+ .promoHoverCard>img{width:32px;height:32px;flex-basis:32px;border-radius:7px}
+ .promoHoverTag{font-size:6px;letter-spacing:.5px}
+ .promoHoverCopy strong{font-size:9px}
+ .promoHoverCopy small{font-size:9px}
+ .promoHoverCopy del{font-size:8px}
+ .promoHoverCopy b{font-size:7px;padding:2px}
+ .promoHoverCard>button{font-size:9px;padding:6px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .promoHoverCard,.promoHoverCard>button{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -461,6 +516,11 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  <main class="mainContent"><div class="promoBanner referenceBanner">
  <img class="referencePromoImage" src="assets/bolobuy-banner-exact.webp" alt="आज की खास बचत — बड़ी छूट, सीमित समय के लिए">
  <div class="promoText"><h1 id="promoTitle">आज की खास बचत</h1><p id="promoSubtitle">बड़ी छूट, सीमित समय के लिए!</p><button type="button" id="promoShop" aria-label="Shop today’s special savings">अभी खरीदें&nbsp; ›</button></div>
+ <div class="promoHoverCard" tabindex="0" role="group" aria-label="Featured deal: wireless earbuds">
+  <img src="assets/bolobuy-product-earbuds.webp" alt="Wireless earbuds">
+  <div class="promoHoverCopy"><span class="promoHoverTag">TODAY'S TOP DEAL</span><strong>Wireless Earbuds</strong><small>₹999 <del>₹2,499</del> <b>60% OFF</b></small></div>
+  <button type="button" id="hoverDealBtn">Explore <span>›</span></button>
+ </div>
 </div>
   <main class="wrap">
    <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
@@ -536,7 +596,7 @@ function applyLanguage(){
  document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');renderProducts();
 }
 $('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage();$('languageToggle').textContent=currentLanguage==='hi'?'English':'हिन्दी | English'});
-$('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});
+$('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});$('hoverDealBtn').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth',block:'center'})});
 function syncPromoLanguage(){if(!$('promoTitle'))return;const hi=currentLanguage==='hi';$('promoTitle').textContent=hi?'आज की खास बचत':"Today's Special Savings";$('promoSubtitle').textContent=hi?'बड़ी छूट, सीमित समय के लिए!':'Big discounts, limited time only!';$('promoShop').textContent=hi?'अभी खरीदें  ›':'Shop now  ›'}
 const originalApplyLanguage=applyLanguage;applyLanguage=function(){originalApplyLanguage();syncPromoLanguage()};syncPromoLanguage();$('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});$('seeAllStores').addEventListener('click',()=>{activePlatform='all';document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform==='all'));renderProducts()});
 $('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang=currentLanguage==='hi'?'hi-IN':'en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
