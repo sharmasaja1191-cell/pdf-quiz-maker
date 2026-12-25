@@ -565,14 +565,82 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .promoBanner.referenceBanner .referencePromoImage{animation:none!important;transform:none!important}
 }
 
+
+/* English-first BoloBuy branding and banner */
+.brand{display:flex!important;align-items:center;gap:10px;min-width:0}
+.brand .brandLogo{width:72px!important;height:72px!important;flex:0 0 72px!important;object-fit:contain!important}
+.brandWordmark{display:flex;flex-direction:column;font-size:34px;line-height:.95;font-weight:950;letter-spacing:-1.2px;color:#08285f;white-space:nowrap}
+.brandWordmark>span{display:inline;color:#f07800}
+.brandWordmark small{font-size:13px;font-weight:800;letter-spacing:0;color:#172033;margin-top:5px}
+.promoBanner.referenceBanner{
+ position:relative!important;isolation:isolate;overflow:hidden;
+ width:100%;height:170px!important;min-height:170px!important;
+ margin:0 0 12px!important;padding:0!important;border:0!important;border-radius:15px!important;
+ background:#ffcf00 url("assets/bolobuy-sale-banner.svg") center/100% 100% no-repeat!important;
+}
+.promoBanner.referenceBanner .promoWomanLayer{
+ display:block!important;position:absolute;z-index:2;right:4.2%;bottom:0;
+ height:100%;width:auto;max-width:29%;object-fit:contain;object-position:bottom;
+ pointer-events:none;filter:drop-shadow(0 5px 5px rgba(84,44,0,.12));
+ animation:boloWomanFloat 5.8s ease-in-out infinite;
+}
+.promoBanner.referenceBanner .promoText{
+ position:absolute!important;z-index:3;left:27%;top:7%;width:45%;max-width:none;
+ margin:0!important;padding:0;display:flex!important;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;gap:6px;
+}
+.promoBanner.referenceBanner .promoText h1{
+ position:static!important;left:auto!important;margin:0!important;
+ font-size:clamp(28px,3.3vw,53px)!important;line-height:1.04;
+ color:#09285f!important;font-weight:1000;text-shadow:0 2px 0 rgba(255,255,255,.45);
+ animation:boloTextLift 4.8s ease-in-out infinite;
+}
+.promoBanner.referenceBanner .promoText p{
+ position:static!important;left:auto!important;margin:0!important;
+ display:inline-block!important;background:#e91c36;color:#fff;
+ padding:5px 18px;font-size:clamp(13px,1.35vw,21px)!important;
+ font-weight:950;transform:skew(-7deg);animation:boloRibbonSway 5.2s ease-in-out infinite;
+}
+.promoBanner.referenceBanner .promoText button{
+ position:static!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;
+ opacity:1!important;color:#fff!important;background:#e91c36!important;border:0!important;
+ padding:8px 24px!important;border-radius:28px!important;font-size:16px!important;
+ animation:boloCtaPulse 2.8s ease-in-out infinite;
+}
+@keyframes boloWomanFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes boloTextLift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes boloRibbonSway{0%,100%{transform:skew(-7deg) rotate(0)}50%{transform:skew(-7deg) rotate(-.6deg)}}
+@keyframes boloCtaPulse{0%,100%{filter:brightness(1);box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{filter:brightness(1.12);box-shadow:0 0 0 5px rgba(255,255,255,.2)}}
+@media(max-width:1150px){
+ .brand{width:auto!important;height:auto!important;overflow:visible!important}
+ .brand .brandLogo{width:56px!important;height:56px!important;flex-basis:56px!important}
+ .brandWordmark{font-size:28px}
+ .promoBanner.referenceBanner{height:150px!important;min-height:150px!important;background-size:100% 100%!important}
+ .promoBanner.referenceBanner .promoWomanLayer{right:1.5%;height:96%;max-width:34%}
+ .promoBanner.referenceBanner .promoText{left:19%;top:10%;width:55%;gap:4px}
+ .promoBanner.referenceBanner .promoText h1{font-size:clamp(18px,4vw,30px)!important}
+ .promoBanner.referenceBanner .promoText p{font-size:clamp(10px,2vw,14px)!important;padding:3px 8px}
+ .promoBanner.referenceBanner .promoText button{font-size:11px!important;padding:5px 12px!important}
+}
+@media(max-width:620px){
+ .brand .brandLogo{width:46px!important;height:46px!important;flex-basis:46px!important}
+ .brandWordmark{font-size:24px}
+ .brandWordmark small{font-size:10px}
+ .promoBanner.referenceBanner{height:116px!important;min-height:116px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .promoBanner.referenceBanner .promoWomanLayer,.promoBanner.referenceBanner .promoText h1,
+ .promoBanner.referenceBanner .promoText p,.promoBanner.referenceBanner .promoText button{animation:none!important}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="bar">
-  <div class="brand"><img class="brandLogo" src="assets/bolobuy-logo-exact.webp" alt="BoloBuy — जो चाहिए, आसानी से"></div>
-  <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️ बोलकर खोजें</button></div>
-  <div class="barRight"><button class="pill locationPill">📍 दिल्ली</button><button class="pill" id="languageToggle" type="button">हिन्दी | English</button><button class="pill accountPill" id="accountAdminToggle" aria-label="Account and admin">👤</button><button class="pill accountPill" id="headerWishlist" type="button" aria-label="Wishlist">♥</button><button class="pill accountPill cartPill" id="headerCart" type="button" aria-label="Cart">🛒<span class="cartCount">2</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
+  <div class="brand"><img class="brandLogo" src="assets/bolobuy-logo.svg" alt="BoloBuy shopping bag icon"><span class="brandWordmark">Bolo<span>Buy</span><small>Shop smart. Save more.</small></span></div>
+  <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️ Voice Search</button></div>
+  <div class="barRight"><button class="pill locationPill">📍 Delhi</button><button class="pill" id="languageToggle" type="button">English | Hindi</button><button class="pill accountPill" id="accountAdminToggle" aria-label="Account and admin">👤</button><button class="pill accountPill" id="headerWishlist" type="button" aria-label="Wishlist">♥</button><button class="pill accountPill cartPill" id="headerCart" type="button" aria-label="Cart">🛒<span class="cartCount">2</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
  </div>
 </header>
 <div class="appShell">
@@ -591,14 +659,18 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
   <button class="sideLink" data-nav="account"><span>👤</span>My Account</button>
  </aside>
  <main class="mainContent"><div class="promoBanner referenceBanner">
- <img class="referencePromoImage" src="assets/bolobuy-banner-exact.webp" alt="BoloBuy original sale banner: आज की खास बचत, बड़ी छूट, सीमित समय के लिए">
- <button type="button" id="promoShop" aria-label="अभी खरीदें"></button>
+ <img class="promoWomanLayer" src="assets/bolobuy-woman-layer.svg" alt="A cheerful woman pointing toward the special offers">
+ <div class="promoText">
+  <h1 id="promoTitle">Today's Special Savings</h1>
+  <p id="promoSubtitle">Big discounts, for a limited time!</p>
+  <button type="button" id="promoShop" aria-label="Shop now">Shop now&nbsp; ›</button>
+ </div>
 </div>
   <main class="wrap">
    <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
    <div class="categories" id="categories"><button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button></div>
    <div class="sectionHead"><div><h2>Shop by platform</h2><p>Choose where you want to browse</p></div></div>
-   <div class="platforms" id="platformFilters"><button class="filter active" data-platform="all">All stores</button><button class="filter" data-platform="trending">🔥 Trending</button><button class="filter" data-platform="amazon">Amazon</button><button class="filter" data-platform="flipkart">Flipkart</button><button class="filter" data-platform="meesho">Meesho</button><button class="filter seeAllStores" id="seeAllStores" type="button">सब देखें ›</button></div>
+   <div class="platforms" id="platformFilters"><button class="filter active" data-platform="all">All stores</button><button class="filter" data-platform="trending">🔥 Trending</button><button class="filter" data-platform="amazon">Amazon</button><button class="filter" data-platform="flipkart">Flipkart</button><button class="filter" data-platform="meesho">Meesho</button><button class="filter seeAllStores" id="seeAllStores" type="button">See all ›</button></div>
    <div class="sectionHead"><div><h2 id="productsTitle">Top deals</h2><p id="productCount">Loading products…</p></div><select id="sort" class="filter"><option value="new">Latest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
    <div class="shopGrid"><div class="productColumn"><div class="grid" id="products"><div class="empty"><b>Connecting to BoloBuy…</b>Please wait a moment.</div></div>
    <div class="trustStrip">
@@ -639,8 +711,8 @@ const SUPABASE_KEY='sb_publishable_Kf6bgiS6CpXIONbO7R53ww_CiyI5zcv';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let allProducts=[],allCategories=[],activePlatform='all',activeCategory='all',isAdmin=false,currentLanguage='en',isPreviewData=false;
 const DEMO_PREVIEW_PRODUCTS=[
- {id:'preview-phone',categoryName:'Mobiles & Electronics',platform:'amazon',title:'Smartphone 5G',title_hi:'स्मार्टफोन 5G',price:14999,original_price:24999,image_url:'assets/bolobuy-product-phone.webp',description:'Reference preview listing for a 5G smartphone. Add an approved retailer product in Admin to make this a real offer.',specifications:{Network:'5G',Display:'Full HD',Warranty:'As per retailer'},rating:'4.5',review_count:'12K',delivery:'2 दिन में डिलीवरी',is_active:true,is_featured:false,previewOnly:true},
- {id:'preview-earbuds',categoryName:'Mobiles & Electronics',platform:'flipkart',title:'Wireless Earbuds',title_hi:'वायरलेस इयरबड्स',price:999,original_price:2499,image_url:'assets/bolobuy-product-earbuds.webp',description:'Reference preview listing for wireless earbuds. This sample has no retailer checkout link.',specifications:{Type:'Wireless',Charging:'Case included'},rating:'4.3',review_count:'8K',delivery:'3 दिन में डिलीवरी',is_active:true,is_featured:true,previewOnly:true,previewRank:1,trendingRating:'4.7',trendingReviews:'10K'},
+ {id:'preview-phone',categoryName:'Mobiles & Electronics',platform:'amazon',title:'Smartphone 5G',title_hi:'स्मार्टफोन 5G',price:14999,original_price:24999,image_url:'assets/bolobuy-product-phone.webp',description:'Reference preview listing for a 5G smartphone. Add an approved retailer product in Admin to make this a real offer.',specifications:{Network:'5G',Display:'Full HD',Warranty:'As per retailer'},rating:'4.5',review_count:'12K',delivery:'Delivery in 2 days',is_active:true,is_featured:false,previewOnly:true},
+ {id:'preview-earbuds',categoryName:'Mobiles & Electronics',platform:'flipkart',title:'Wireless Earbuds',title_hi:'वायरलेस इयरबड्स',price:999,original_price:2499,image_url:'assets/bolobuy-product-earbuds.webp',description:'Reference preview listing for wireless earbuds. This sample has no retailer checkout link.',specifications:{Type:'Wireless',Charging:'Case included'},rating:'4.3',review_count:'8K',delivery:'Delivery in 3 days',is_active:true,is_featured:true,previewOnly:true,previewRank:1,trendingRating:'4.7',trendingReviews:'10K'},
  {id:'preview-airfryer',categoryName:'Home & Kitchen',platform:'amazon',title:'Air Fryer',title_hi:'एयर फ्रायर',price:4999,original_price:9999,image_url:'assets/bolobuy-product-airfryer.webp',description:'Reference preview listing for an air fryer. Add your real affiliate listing to enable checkout.',specifications:{Capacity:'4 L',Power:'1400 W'},rating:'4.4',review_count:'5K',delivery:'3 दिन में डिलीवरी',is_active:true,is_featured:false,previewOnly:true},
  {id:'preview-handbag',categoryName:'Fashion',platform:'meesho',title:'Women’s Handbag',title_hi:'महिला हैंडबैग',price:899,original_price:1999,image_url:'assets/bolobuy-product-handbag.webp',description:'Reference preview listing for a women’s handbag. This sample is not a live retailer offer.',specifications:{Material:'Synthetic',Style:'Shoulder bag'},rating:'4.2',review_count:'3K',delivery:'2 दिन में डिलीवरी',is_active:true,is_featured:false,previewOnly:true},
  {id:'preview-watch',categoryName:'Sports & Fitness',platform:'flipkart',title:'Smart Watch',title_hi:'स्मार्ट वॉच',price:2499,original_price:5999,image_url:'assets/bolobuy-trending-watch.webp',description:'Trending panel visual preview only. No checkout link is attached.',specifications:{Display:'Touch',Connectivity:'Bluetooth'},rating:'4.5',review_count:'7K',delivery:'',is_active:true,is_featured:true,previewOnly:true,previewTrendingOnly:true,previewRank:2},
@@ -655,7 +727,7 @@ hi:{install:'ऐप इंस्टॉल करें',admin:'एडमिन',
 };
 function T(k){return LANG[currentLanguage][k]||LANG.en[k]||k}
 function applyLanguage(){
- const h=currentLanguage==='hi';document.documentElement.lang=h?'hi':'en';$('languageToggle').textContent=h?'English':'हिन्दी';
+ const h=currentLanguage==='hi';document.documentElement.lang=h?'hi':'en';$('languageToggle').textContent=h?'Switch to English':'Switch to Hindi';
  $('installBtn').textContent=T('install');$('adminToggle').textContent=T('admin');if($('promoTitle'))$('promoTitle').textContent=h?'आज की खास बचत':"Today's Special Savings";if($('promoSubtitle'))$('promoSubtitle').textContent=h?'बड़ी छूट, सीमित समय के लिए!':'Big discounts, limited time only!';if($('promoShop'))$('promoShop').textContent=h?'अभी खरीदें  ›':'Shop now  ›';$('search').placeholder=T('search');$('searchBtn').textContent=T('searchBtn');
 
  const heads=document.querySelectorAll('main.wrap>.sectionHead');[[0,'platformTitle','platformSub'],[1,'categoryTitle','categorySub']].forEach(([i,a,b])=>{if(heads[i]){heads[i].querySelector('h2').textContent=T(a);heads[i].querySelector('p').textContent=T(b)}});
@@ -667,9 +739,9 @@ function applyLanguage(){
  const ph={pTitle:'productTitle',pPrice:'currentPrice',pOriginal:'originalPrice',pCategory:'selectCategory',pImage:'mainImage',pGallery:'extraImages',pVideo:'video',pDescription:'description',pSpecs:'specs',pProductUrl:'productUrl',pAffiliateUrl:'affiliateUrl',pExternal:'external',pCommission:'commission'};Object.entries(ph).forEach(([id,k])=>$(id).placeholder=T(k));$('pCategory').options[0].textContent=T('selectCategory');$('productForm button').textContent=T('save');const auto=document.querySelector('#adminTools .status:last-child');if(auto)auto.textContent=T('autoImport');$('featuredLabel').textContent=T('featuredLabel');$('manageTrendingTitle').textContent=T('manageTrending');renderAdminProducts();
  document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');renderProducts();
 }
-$('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage();$('languageToggle').textContent=currentLanguage==='hi'?'English':'हिन्दी | English'});
+$('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage();$('languageToggle').textContent=currentLanguage==='hi'?'Switch to English':'Switch to Hindi'});
 $('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});$('hoverDealBtn').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth',block:'center'})});
-function syncPromoLanguage(){if(!$('promoTitle'))return;const hi=currentLanguage==='hi';$('promoTitle').textContent=hi?'आज की खास बचत':"Today's Special Savings";$('promoSubtitle').textContent=hi?'बड़ी छूट, सीमित समय के लिए!':'Big discounts, limited time only!';$('promoShop').textContent=hi?'अभी खरीदें  ›':'Shop now  ›'}
+function syncPromoLanguage(){if(!$('promoTitle'))return;const hi=currentLanguage==='hi';$('promoTitle').textContent=hi?'आज की खास बचत':"Today's Special Savings";$('promoSubtitle').textContent=hi?'बड़ी छूट, सीमित समय के लिए!':'Big discounts, limited time only!';$('promoShop').textContent=hi?'अभी खरीदें  ›':'Shop now  ›';$('promoShop').setAttribute('aria-label',hi?'अभी खरीदें':'Shop now')}
 const originalApplyLanguage=applyLanguage;applyLanguage=function(){originalApplyLanguage();syncPromoLanguage()};syncPromoLanguage();$('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});$('seeAllStores').addEventListener('click',()=>{activePlatform='all';document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform==='all'));renderProducts()});
 $('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang=currentLanguage==='hi'?'hi-IN':'en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='language'){$('languageToggle').click();return}if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
