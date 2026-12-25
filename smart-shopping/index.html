@@ -392,6 +392,17 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .platforms .seeAllStores{background:#fff!important;color:#0757df!important;border:1px solid #dfe4ee!important}
 }
 
+
+/* Align vertical spacing with the 864px reference canvas */
+@media(min-width:1151px){
+ .promoBanner{margin-bottom:11px}
+ .platforms{margin-bottom:5px}
+ .trustStrip{margin-top:11px}
+ .trendHead{padding-top:12px;padding-bottom:12px}
+ .trendRow{min-height:68px}
+ .trendOffer{margin-top:10px}
+}
+
 </style>
 </head>
 <body>
@@ -418,7 +429,8 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
   <button class="sideLink" data-nav="account"><span>👤</span>My Account</button>
  </aside>
  <main class="mainContent"><div class="promoBanner referenceBanner">
- <div class="promoText"><small> </small><h1 id="promoTitle">आज की खास बचत</h1><p id="promoSubtitle">बड़ी छूट, सीमित समय के लिए!</p><button type="button" id="promoShop">अभी खरीदें&nbsp; ›</button></div>
+ <img class="referencePromoImage" src="assets/bolobuy-banner-exact.webp" alt="आज की खास बचत — बड़ी छूट, सीमित समय के लिए">
+ <div class="promoText"><h1 id="promoTitle">आज की खास बचत</h1><p id="promoSubtitle">बड़ी छूट, सीमित समय के लिए!</p><button type="button" id="promoShop" aria-label="Shop today’s special savings">अभी खरीदें&nbsp; ›</button></div>
 </div>
   <main class="wrap">
    <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
