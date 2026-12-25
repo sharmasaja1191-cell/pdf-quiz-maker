@@ -418,6 +418,14 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .trendOffer span{display:none}
 }
 
+
+/* The trust strip belongs below the four cards, not below the taller right rail */
+.productColumn{min-width:0;display:flex;flex-direction:column}
+.productColumn .trustStrip{margin:11px 0 0;flex:0 0 auto}
+@media(max-width:1100px){
+ .productColumn .trustStrip{margin-top:10px}
+}
+
 </style>
 </head>
 <body>
@@ -453,10 +461,10 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
    <div class="sectionHead"><div><h2>Shop by platform</h2><p>Choose where you want to browse</p></div></div>
    <div class="platforms" id="platformFilters"><button class="filter active" data-platform="all">All stores</button><button class="filter" data-platform="trending">🔥 Trending</button><button class="filter" data-platform="amazon">Amazon</button><button class="filter" data-platform="flipkart">Flipkart</button><button class="filter" data-platform="meesho">Meesho</button><button class="filter seeAllStores" id="seeAllStores" type="button">सब देखें ›</button></div>
    <div class="sectionHead"><div><h2 id="productsTitle">Top deals</h2><p id="productCount">Loading products…</p></div><select id="sort" class="filter"><option value="new">Latest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
-   <div class="shopGrid"><div class="grid" id="products"><div class="empty"><b>Connecting to BoloBuy…</b>Please wait a moment.</div></div><aside class="trendingRail"><div class="trendHead">🔥 <span>Trending Products</span><button type="button" id="seeTrending">View all ›</button></div><div id="trendingList"><div class="trendEmpty">Popular products will appear here.</div></div><div class="trendOffer"><b>🎁 Trending Offers</b><span>Discover today's popular deals</span><button type="button" id="trendOfferBtn">Explore offers ›</button></div></aside></div>
+   <div class="shopGrid"><div class="productColumn"><div class="grid" id="products"><div class="empty"><b>Connecting to BoloBuy…</b>Please wait a moment.</div></div>
    <div class="trustStrip">
     <div class="trustItem"><b>🙂</b><span>Easy language<br>Shop with ease</span></div><div class="trustItem"><b>🛡️</b><span>Secure shopping<br>Trusted retailers</span></div><div class="trustItem"><b>🚚</b><span>Track your order<br>Anytime, anywhere</span></div><div class="trustItem"><b>🟢</b><span>Need help?<br>Customer support</span></div>
-   </div>
+   </div></div><aside class="trendingRail"><div class="trendHead">🔥 <span>Trending Products</span><button type="button" id="seeTrending">View all ›</button></div><div id="trendingList"><div class="trendEmpty">Popular products will appear here.</div></div><div class="trendOffer"><b>🎁 Trending Offers</b><span>Discover today's popular deals</span><button type="button" id="trendOfferBtn">Explore offers ›</button></div></aside></div>
    <p class="note">Affiliate disclosure: BoloBuy may earn a commission when you buy through qualifying links, at no additional cost to you. Prices and availability are controlled by the retailer and may change.</p>
    <section class="admin hidden" id="adminPanel">
     <div class="adminHead"><h2>Admin workspace</h2><button class="secondary hidden" id="signOut">Sign out</button></div>
