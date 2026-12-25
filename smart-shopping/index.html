@@ -235,6 +235,57 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .trendingRail{display:block}
 }
 
+
+/* Reference artwork treatment: use the dedicated BoloBuy sale artwork */
+.referenceBanner{
+ background-image:url("assets/bolobuy-sale-banner.svg");
+ background-position:center;
+ background-size:100% 100%;
+ background-repeat:no-repeat;
+ background-color:#ffdc00;
+ padding:14px 0;
+}
+.referenceBanner .promoText{
+ margin-left:25%;
+ width:47%;
+ text-align:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+}
+.referenceBanner .promoText small{display:none}
+.referenceBanner .promoText h1{
+ font-size:clamp(30px,3.4vw,54px);
+ line-height:1.02;
+ color:#09285f;
+ text-shadow:0 1px 0 #fff4;
+ margin:0 0 5px;
+}
+.referenceBanner .promoText p{
+ display:inline-block;
+ background:#e91c36;
+ color:#fff;
+ padding:5px 18px;
+ transform:skew(-7deg);
+ margin:0 0 7px;
+ font-size:clamp(14px,1.45vw,22px);
+}
+.referenceBanner .promoText button{
+ background:#e91c36;
+ border-radius:24px;
+ padding:8px 24px;
+ font-size:15px;
+}
+.brand{gap:9px}
+.brandLogo{object-fit:contain}
+@media(max-width:820px){
+ .referenceBanner{background-size:auto 100%;background-position:center}
+ .referenceBanner .promoText{margin-left:23%;width:55%}
+ .referenceBanner .promoText h1{font-size:clamp(19px,4.4vw,32px)}
+ .referenceBanner .promoText p{font-size:12px;padding:4px 8px}
+ .referenceBanner .promoText button{font-size:12px;padding:6px 12px}
+}
+
 </style>
 </head>
 <body>
@@ -260,8 +311,8 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
   <button class="sideLink" data-nav="help"><span>?</span>Help Centre</button>
   <button class="sideLink" data-nav="account"><span>👤</span>My Account</button>
  </aside>
- <main class="mainContent"><div class="promoBanner">
- <div class="promoText"><small>LIMITED TIME OFFER</small><h1 id="promoTitle">आज की खास बचत</h1><p id="promoSubtitle">बड़ी छूट, सीमित समय के लिए!</p><button type="button" id="promoShop">अभी खरीदें&nbsp; ›</button></div>
+ <main class="mainContent"><div class="promoBanner referenceBanner">
+ <div class="promoText"><small> </small><h1 id="promoTitle">आज की खास बचत</h1><p id="promoSubtitle">बड़ी छूट, सीमित समय के लिए!</p><button type="button" id="promoShop">अभी खरीदें&nbsp; ›</button></div>
 </div>
   <main class="wrap">
    <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
