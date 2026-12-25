@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 177">
+<defs><linearGradient id="greenBag" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#14c780"/><stop offset="1" stop-color="#079a5e"/></linearGradient></defs>
+<path d="M8 40h110v125H8z" fill="url(#greenBag)"/>
+<path d="M28 42V16q0-24 34-24t34 24v26" fill="none" stroke="#e8fff3" stroke-width="8" stroke-linecap="round"/>
+<path d="M14 44h98" stroke="#087c51" stroke-opacity=".3" stroke-width="2"/>
+</svg>
