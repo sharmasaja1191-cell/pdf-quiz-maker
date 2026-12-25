@@ -518,7 +518,7 @@ function money(v){return v==null?'':new Intl.NumberFormat('en-IN',{style:'curren
 async function loadCategories(){
  const {data,error}=await db.from('smart_shopping_categories').select('id,name,slug').eq('is_active',true).order('sort_order');
  if(error){console.error(error);return}
- allCategories=data||[];
+ const categoryOrder=['Mobiles & Electronics','Fashion','Home & Kitchen','Footwear','Beauty & Personal Care','Grocery','Kids & Toys','Sports & Fitness'];allCategories=(data||[]).slice().sort((a,b)=>categoryOrder.indexOf(a.name)-categoryOrder.indexOf(b.name));
  $('categories').innerHTML='<button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button>'+allCategories.map(c=>'<button class="cat" data-category="'+c.id+'"><b>'+safeText(c.name)+'</b><small>Explore</small></button>').join('');
  $('pCategory').innerHTML='<option value="">Select category</option>'+allCategories.map(c=>'<option value="'+c.id+'">'+safeText(c.name)+'</option>').join('');
  document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));
