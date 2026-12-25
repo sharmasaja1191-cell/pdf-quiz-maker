@@ -1383,6 +1383,51 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
   }
 }
 
+
+/* Mobile screenshot fix: full-width static artwork, no crop, no language control */
+.promoBanner.staticReferenceBanner{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:calc(100% - 20px)!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1471 / 184!important;
+  margin:10px auto 10px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:14px!important;
+  background:#ffd500!important;
+  line-height:0!important;
+}
+.promoBanner.staticReferenceBanner>img{
+  display:block!important;
+  position:static!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  aspect-ratio:1471 / 184!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0!important;
+  padding:0!important;
+}
+@media(max-width:620px){
+  .promoBanner.staticReferenceBanner{
+    width:calc(100% - 20px)!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:1471 / 184!important;
+    margin:9px auto 9px!important;
+    border-radius:13px!important;
+  }
+  .promoBanner.staticReferenceBanner>img{
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:1471 / 184!important;
+    object-fit:contain!important;
+  }
+}
 </style>
 </head>
 <body>
