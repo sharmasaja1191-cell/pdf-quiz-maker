@@ -1319,6 +1319,28 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
 @media(max-width:620px){.promoBanner.referenceBanner.heroBanner{height:108px!important;min-height:108px!important}.heroBanner>.heroLeftOfferLayer{max-width:22%!important}.heroBanner>.heroWomanLayer{left:64%!important;max-width:26%!important}.heroBanner>.heroRightBagLayer{max-width:10%!important}.heroBanner>.heroDealText{left:24%!important;width:39%!important;gap:3px!important}.heroBanner .heroDealText h1{font-size:clamp(12px,3.1vw,18px)!important;letter-spacing:-.35px!important}.heroBanner .heroDealText p{font-size:clamp(7px,1.85vw,10px)!important;padding:2px 5px!important}.heroBanner .heroDealText button{font-size:9px!important;min-width:78px!important;padding:4px 8px!important}.heroBanner .twinkle{font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){.heroBanner .twinkle,.heroBanner>.heroLeftOfferLayer,.heroBanner>.heroWomanLayer,.heroBanner>.heroRightBagLayer,.heroBanner .heroDealText h1,.heroBanner .heroDealText p,.heroBanner .heroDealText button{animation:none!important;transform:none!important}}
 
+
+/* One single static BoloBuy banner image. No overlays, layers or animation. */
+.promoBanner.staticReferenceBanner{
+ position:relative!important;display:block!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ aspect-ratio:1463 / 182!important;overflow:hidden!important;
+ margin:0 0 11px!important;padding:0!important;
+ border:0!important;border-radius:14px!important;
+ background:#ffd500!important;box-shadow:none!important;
+ animation:none!important;transform:none!important;
+}
+.promoBanner.staticReferenceBanner>img{
+ display:block!important;position:relative!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:fill!important;object-position:center!important;
+ animation:none!important;transform:none!important;filter:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .promoBanner.staticReferenceBanner,
+ .promoBanner.staticReferenceBanner>img{animation:none!important;transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1343,22 +1365,8 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
   <button class="sideLink" data-nav="help"><span>?</span>Help Centre</button>
   <button class="sideLink" data-nav="account"><span>👤</span>My Account</button>
  </aside>
- <main class="mainContent"><div class="promoBanner referenceBanner heroBanner">
- <div class="heroBackgroundLayer" aria-hidden="true"></div>
- <div class="heroTwinkles" aria-hidden="true">
-  <span class="twinkle heart t1">♥</span><span class="twinkle star t2">✦</span><span class="twinkle star t3">✧</span>
-  <span class="twinkle heart t4">♥</span><span class="twinkle star t5">✦</span><span class="twinkle heart t6">♡</span>
-  <span class="twinkle star t7">✧</span><span class="twinkle heart t8">♥</span><span class="twinkle star t9">✦</span>
-  <span class="twinkle star t10">✧</span><span class="twinkle heart t11">♡</span><span class="twinkle star t12">✦</span>
- </div>
- <img class="heroLeftOfferLayer" src="assets/bolobuy-offer-left.webp" alt="Blue and pink shopping bags with an 80 percent off tag">
- <div class="heroDealText">
-  <h1 id="promoTitle">TODAY'S BEST DEAL</h1>
-  <p id="promoSubtitle">BIG SAVINGS, LIMITED TIME!</p>
-  <button type="button" id="promoShop" aria-label="Shop now">SHOP NOW&nbsp; ›</button>
- </div>
- <img class="heroWomanLayer" src="assets/bolobuy-woman-photo.webp" alt="A cheerful woman pointing toward the special deal">
- <img class="heroRightBagLayer" src="assets/bolobuy-right-bag.webp" alt="Green shopping bag">
+ <main class="mainContent"><div class="promoBanner staticReferenceBanner">
+ <img src="assets/bolobuy-static-banner.svg" alt="BoloBuy — Today's Best Deal, Big Savings, Limited Time, Shop Now">
 </div>
   <main class="wrap">
    <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
@@ -1472,16 +1480,7 @@ function applyLanguage(){
  renderAdminProducts();
  document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');
  renderProducts();
-}
-$('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});$('hoverDealBtn').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth',block:'center'})});
-function syncPromoLanguage(){
- $('promoTitle').textContent="TODAY'S BEST DEAL";
- $('promoSubtitle').textContent='BIG SAVINGS, LIMITED TIME!';
- $('promoShop').textContent='SHOP NOW  ›';
- $('promoShop').setAttribute('aria-label','Shop now');
-}
-syncPromoLanguage();
-$('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});$('seeAllStores').addEventListener('click',()=>{activePlatform='all';document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform==='all'));renderProducts()});
+}$('hoverDealBtn').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth',block:'center'})});\n$('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});$('seeAllStores').addEventListener('click',()=>{activePlatform='all';document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform==='all'));renderProducts()});
 $('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang='en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
 

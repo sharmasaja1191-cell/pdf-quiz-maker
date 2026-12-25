@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1463" height="182" viewBox="0 0 1463 182">
+ <image href="bolobuy-hero-background.webp" x="0" y="0" width="1463" height="182" preserveAspectRatio="none"/>
+ <image href="bolobuy-offer-left.webp" x="18" y="0" width="305" height="182" preserveAspectRatio="xMidYMid meet"/>
+ <g text-anchor="middle">
+  <text x="654" y="77" fill="#092d70" font-family="Arial,Helvetica,sans-serif" font-size="59" font-weight="900" font-style="italic" letter-spacing="-1.5">Today’s Best Deal</text>
+  <path d="M386 88 L894 88 L872 132 L365 132 Z" fill="#e91635"/>
+  <text x="629" y="119" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="900" font-style="italic">Big Savings, Limited Time!</text>
+  <rect x="547" y="137" width="183" height="38" rx="20" fill="#e91635"/>
+  <text x="638" y="164" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="800">Shop Now ›</text>
+ </g>
+ <image href="bolobuy-woman-photo.webp" x="927" y="0" width="365" height="182" preserveAspectRatio="xMidYMid meet"/>
+ <image href="bolobuy-right-bag.webp" x="1320" y="33" width="143" height="149" preserveAspectRatio="xMidYMid meet"/>
+</svg>
