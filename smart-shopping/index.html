@@ -633,6 +633,75 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .promoBanner.referenceBanner .promoText p,.promoBanner.referenceBanner .promoText button{animation:none!important}
 }
 
+
+/* English banner copy over the original photographic artwork */
+.promoBanner.referenceBanner{
+ position:relative!important;isolation:isolate;overflow:hidden;
+ width:100%;height:170px!important;min-height:170px!important;
+ margin:0 0 12px!important;padding:0!important;border:0!important;border-radius:15px!important;
+ background:#ffcf00!important;
+}
+.promoBanner.referenceBanner .referencePromoImage{
+ display:block!important;visibility:visible!important;position:absolute!important;z-index:0!important;
+ inset:0!important;width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:fill!important;object-position:center!important;
+ animation:boloOriginalHero 8.5s ease-in-out infinite alternate!important;
+}
+.promoBanner.referenceBanner .heroCopyPatch{
+ position:absolute;z-index:1;left:21.5%;top:0;width:42%;height:100%;
+ background:linear-gradient(180deg,#ffdd00 0%,#ffd300 58%,#ffbd00 100%);
+ pointer-events:none;
+}
+.promoBanner.referenceBanner .promoText{
+ position:absolute!important;z-index:3;left:23%;top:6%;width:39%;height:88%;
+ max-width:none;margin:0!important;padding:0 1%;
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;gap:7px;
+}
+.promoBanner.referenceBanner .promoText h1{
+ position:static!important;left:auto!important;margin:0!important;
+ font-size:clamp(25px,2.65vw,40px)!important;line-height:1.04;
+ color:#09285f!important;font-weight:1000;text-shadow:0 1px 0 rgba(255,255,255,.38);
+ animation:boloTextLift 4.8s ease-in-out infinite;
+ white-space:nowrap;
+}
+.promoBanner.referenceBanner .promoText p{
+ position:static!important;left:auto!important;margin:0!important;
+ display:inline-block!important;background:#e91c36;color:#fff;
+ padding:5px 20px;font-size:clamp(13px,1.25vw,19px)!important;
+ line-height:1.2;font-weight:950;transform:skew(-7deg);
+ animation:boloRibbonSway 5.2s ease-in-out infinite;white-space:nowrap;
+}
+.promoBanner.referenceBanner .promoText button{
+ position:static!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;
+ opacity:1!important;color:#fff!important;background:#e91c36!important;border:0!important;
+ padding:7px 24px!important;border-radius:28px!important;font-size:15px!important;font-weight:900;
+ animation:boloCtaPulse 2.8s ease-in-out infinite;
+}
+@keyframes boloOriginalHero{0%{transform:scale(1)}100%{transform:scale(1.025) translateX(.15%)}}
+@keyframes boloTextLift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes boloRibbonSway{0%,100%{transform:skew(-7deg) rotate(0)}50%{transform:skew(-7deg) rotate(-.6deg)}}
+@media(max-width:1150px){
+ .promoBanner.referenceBanner{height:150px!important;min-height:150px!important}
+ .promoBanner.referenceBanner .heroCopyPatch{left:18%;width:50%}
+ .promoBanner.referenceBanner .promoText{left:19%;width:48%;top:7%;height:86%;gap:4px}
+ .promoBanner.referenceBanner .promoText h1{font-size:clamp(17px,3vw,29px)!important}
+ .promoBanner.referenceBanner .promoText p{font-size:clamp(10px,1.7vw,14px)!important;padding:3px 9px}
+ .promoBanner.referenceBanner .promoText button{font-size:11px!important;padding:5px 13px!important}
+}
+@media(max-width:620px){
+ .promoBanner.referenceBanner{height:116px!important;min-height:116px!important}
+ .promoBanner.referenceBanner .heroCopyPatch{left:14%;width:58%}
+ .promoBanner.referenceBanner .promoText{left:15%;width:56%;gap:3px}
+ .promoBanner.referenceBanner .promoText h1{font-size:clamp(14px,4vw,19px)!important}
+ .promoBanner.referenceBanner .promoText p{font-size:clamp(8px,2vw,11px)!important;padding:2px 6px}
+ .promoBanner.referenceBanner .promoText button{font-size:9px!important;padding:4px 9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .promoBanner.referenceBanner .referencePromoImage,.promoBanner.referenceBanner .promoText h1,
+ .promoBanner.referenceBanner .promoText p,.promoBanner.referenceBanner .promoText button{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -659,11 +728,12 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
   <button class="sideLink" data-nav="account"><span>👤</span>My Account</button>
  </aside>
  <main class="mainContent"><div class="promoBanner referenceBanner">
- <img class="promoWomanLayer" src="assets/bolobuy-woman-layer.svg" alt="A cheerful woman pointing toward the special offers">
+ <img class="referencePromoImage" src="assets/bolobuy-banner-exact.webp" alt="BoloBuy original promotional banner with shopping bags, sale tag and a smiling woman">
+ <div class="heroCopyPatch" aria-hidden="true"></div>
  <div class="promoText">
   <h1 id="promoTitle">Today's Special Savings</h1>
-  <p id="promoSubtitle">Big discounts, for a limited time!</p>
-  <button type="button" id="promoShop" aria-label="Shop now">Shop now&nbsp; ›</button>
+  <p id="promoSubtitle">Big Discounts, Limited Time Only!</p>
+  <button type="button" id="promoShop" aria-label="Shop now">Shop Now&nbsp; ›</button>
  </div>
 </div>
   <main class="wrap">
@@ -713,8 +783,8 @@ let allProducts=[],allCategories=[],activePlatform='all',activeCategory='all',is
 const DEMO_PREVIEW_PRODUCTS=[
  {id:'preview-phone',categoryName:'Mobiles & Electronics',platform:'amazon',title:'Smartphone 5G',title_hi:'स्मार्टफोन 5G',price:14999,original_price:24999,image_url:'assets/bolobuy-product-phone.webp',description:'Reference preview listing for a 5G smartphone. Add an approved retailer product in Admin to make this a real offer.',specifications:{Network:'5G',Display:'Full HD',Warranty:'As per retailer'},rating:'4.5',review_count:'12K',delivery:'Delivery in 2 days',is_active:true,is_featured:false,previewOnly:true},
  {id:'preview-earbuds',categoryName:'Mobiles & Electronics',platform:'flipkart',title:'Wireless Earbuds',title_hi:'वायरलेस इयरबड्स',price:999,original_price:2499,image_url:'assets/bolobuy-product-earbuds.webp',description:'Reference preview listing for wireless earbuds. This sample has no retailer checkout link.',specifications:{Type:'Wireless',Charging:'Case included'},rating:'4.3',review_count:'8K',delivery:'Delivery in 3 days',is_active:true,is_featured:true,previewOnly:true,previewRank:1,trendingRating:'4.7',trendingReviews:'10K'},
- {id:'preview-airfryer',categoryName:'Home & Kitchen',platform:'amazon',title:'Air Fryer',title_hi:'एयर फ्रायर',price:4999,original_price:9999,image_url:'assets/bolobuy-product-airfryer.webp',description:'Reference preview listing for an air fryer. Add your real affiliate listing to enable checkout.',specifications:{Capacity:'4 L',Power:'1400 W'},rating:'4.4',review_count:'5K',delivery:'3 दिन में डिलीवरी',is_active:true,is_featured:false,previewOnly:true},
- {id:'preview-handbag',categoryName:'Fashion',platform:'meesho',title:'Women’s Handbag',title_hi:'महिला हैंडबैग',price:899,original_price:1999,image_url:'assets/bolobuy-product-handbag.webp',description:'Reference preview listing for a women’s handbag. This sample is not a live retailer offer.',specifications:{Material:'Synthetic',Style:'Shoulder bag'},rating:'4.2',review_count:'3K',delivery:'2 दिन में डिलीवरी',is_active:true,is_featured:false,previewOnly:true},
+ {id:'preview-airfryer',categoryName:'Home & Kitchen',platform:'amazon',title:'Air Fryer',title_hi:'एयर फ्रायर',price:4999,original_price:9999,image_url:'assets/bolobuy-product-airfryer.webp',description:'Reference preview listing for an air fryer. Add your real affiliate listing to enable checkout.',specifications:{Capacity:'4 L',Power:'1400 W'},rating:'4.4',review_count:'5K',delivery:'Delivery in 3 days',is_active:true,is_featured:false,previewOnly:true},
+ {id:'preview-handbag',categoryName:'Fashion',platform:'meesho',title:'Women’s Handbag',title_hi:'महिला हैंडबैग',price:899,original_price:1999,image_url:'assets/bolobuy-product-handbag.webp',description:'Reference preview listing for a women’s handbag. This sample is not a live retailer offer.',specifications:{Material:'Synthetic',Style:'Shoulder bag'},rating:'4.2',review_count:'3K',delivery:'Delivery in 2 days',is_active:true,is_featured:false,previewOnly:true},
  {id:'preview-watch',categoryName:'Sports & Fitness',platform:'flipkart',title:'Smart Watch',title_hi:'स्मार्ट वॉच',price:2499,original_price:5999,image_url:'assets/bolobuy-trending-watch.webp',description:'Trending panel visual preview only. No checkout link is attached.',specifications:{Display:'Touch',Connectivity:'Bluetooth'},rating:'4.5',review_count:'7K',delivery:'',is_active:true,is_featured:true,previewOnly:true,previewTrendingOnly:true,previewRank:2},
  {id:'preview-shoe',categoryName:'Footwear',platform:'amazon',title:'Blue Sports Shoes',title_hi:'स्पोर्ट्स शूज़',price:1999,original_price:3999,image_url:'assets/bolobuy-trending-shoe.webp',description:'Trending panel visual preview only. No checkout link is attached.',specifications:{Type:'Sports',Colour:'Blue'},rating:'4.6',review_count:'6K',delivery:'',is_active:true,is_featured:true,previewOnly:true,previewTrendingOnly:true,previewRank:3}
 ];
