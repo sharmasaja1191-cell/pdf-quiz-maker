@@ -947,6 +947,128 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .trustItem{font-size:10px!important}
 }
 
+ 
+/* Reference-style premium tilted banner typography, kept inside the clear centre zone */
+.promoBanner.referenceBanner{
+ position:relative!important;
+ overflow:hidden!important;
+ isolation:isolate!important;
+}
+.promoBanner.referenceBanner .heroCopyPatch{
+ left:28%!important;
+ width:38%!important;
+ top:0!important;
+ height:100%!important;
+ background:linear-gradient(90deg,rgba(255,211,0,.96) 0%,#ffd400 8%,#ffd400 92%,rgba(255,211,0,.96) 100%)!important;
+ z-index:1!important;
+ pointer-events:none!important;
+}
+.promoBanner.referenceBanner .promoText{
+ left:28.5%!important;
+ width:37%!important;
+ top:3%!important;
+ height:94%!important;
+ padding:0!important;
+ gap:7px!important;
+ z-index:4!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow:visible!important;
+}
+.promoBanner.referenceBanner .promoText h1{
+ position:relative!important;
+ left:auto!important;
+ width:100%!important;
+ max-width:100%!important;
+ margin:0!important;
+ white-space:nowrap!important;
+ text-align:center!important;
+ font-family:Arial,"Noto Sans",sans-serif!important;
+ font-size:clamp(34px,3vw,46px)!important;
+ line-height:1.02!important;
+ letter-spacing:-1.1px!important;
+ font-weight:1000!important;
+ font-style:italic!important;
+ color:#08285f!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.52),0 2px 1px rgba(9,40,95,.12)!important;
+ transform:rotate(-2deg) skewX(-5deg)!important;
+ animation:boloRefHeadline 4.8s ease-in-out infinite!important;
+}
+.promoBanner.referenceBanner .promoText p{
+ position:relative!important;
+ left:auto!important;
+ max-width:100%!important;
+ margin:0!important;
+ padding:5px 17px!important;
+ white-space:nowrap!important;
+ display:inline-block!important;
+ text-align:center!important;
+ background:#e91b36!important;
+ color:#fff!important;
+ border-radius:1px!important;
+ font-family:Arial,"Noto Sans",sans-serif!important;
+ font-size:clamp(15px,1.45vw,21px)!important;
+ line-height:1.1!important;
+ letter-spacing:-.15px!important;
+ font-weight:950!important;
+ font-style:italic!important;
+ transform:skewX(-8deg) rotate(-1deg)!important;
+ box-shadow:0 3px 0 rgba(150,20,27,.12)!important;
+ animation:boloRefRibbon 5.2s ease-in-out infinite!important;
+}
+.promoBanner.referenceBanner .promoText button{
+ position:relative!important;
+ left:auto!important;
+ top:auto!important;
+ width:auto!important;
+ height:auto!important;
+ min-width:150px!important;
+ margin:0!important;
+ padding:7px 24px!important;
+ opacity:1!important;
+ border:0!important;
+ border-radius:28px!important;
+ background:#e91b36!important;
+ color:#fff!important;
+ font-family:Arial,"Noto Sans",sans-serif!important;
+ font-size:17px!important;
+ font-weight:950!important;
+ font-style:normal!important;
+ line-height:1.15!important;
+ letter-spacing:0!important;
+ text-shadow:none!important;
+ animation:boloCtaPulse 2.8s ease-in-out infinite!important;
+}
+@keyframes boloRefHeadline{
+ 0%,100%{transform:translateY(0) rotate(-2deg) skewX(-5deg)}
+ 50%{transform:translateY(-3px) rotate(-2deg) skewX(-5deg)}
+}
+@keyframes boloRefRibbon{
+ 0%,100%{transform:skewX(-8deg) rotate(-1deg) translateY(0)}
+ 50%{transform:skewX(-8deg) rotate(-1.5deg) translateY(-2px)}
+}
+@media(max-width:1150px){
+ .promoBanner.referenceBanner .heroCopyPatch{left:25%!important;width:42%!important}
+ .promoBanner.referenceBanner .promoText{left:25.5%!important;width:41%!important;gap:5px!important}
+ .promoBanner.referenceBanner .promoText h1{font-size:clamp(23px,3.4vw,38px)!important;letter-spacing:-.6px!important}
+ .promoBanner.referenceBanner .promoText p{font-size:clamp(12px,1.8vw,17px)!important;padding:4px 12px!important}
+ .promoBanner.referenceBanner .promoText button{font-size:14px!important;min-width:120px!important;padding:6px 17px!important}
+}
+@media(max-width:620px){
+ .promoBanner.referenceBanner .heroCopyPatch{left:18%!important;width:52%!important}
+ .promoBanner.referenceBanner .promoText{left:19%!important;width:50%!important;gap:3px!important}
+ .promoBanner.referenceBanner .promoText h1{font-size:clamp(14px,3.9vw,21px)!important;letter-spacing:-.25px!important}
+ .promoBanner.referenceBanner .promoText p{font-size:clamp(9px,2.25vw,12px)!important;padding:2px 7px!important}
+ .promoBanner.referenceBanner .promoText button{font-size:10px!important;min-width:88px!important;padding:4px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .promoBanner.referenceBanner .promoText h1,
+ .promoBanner.referenceBanner .promoText p,
+ .promoBanner.referenceBanner .promoText button{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -954,7 +1076,7 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  <div class="bar">
   <div class="brand"><img class="brandLogo" src="assets/bolobuy-logo.svg" alt="BoloBuy shopping bag icon"><span class="brandWordmark">Bolo<span>Buy</span><small>Shop smart. Save more.</small></span></div>
   <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️ Voice Search</button></div>
-  <div class="barRight"><button class="pill locationPill">📍 Delhi</button><button class="pill" id="languageToggle" type="button">English | Hindi</button><button class="pill accountPill" id="accountAdminToggle" aria-label="Account and admin">👤</button><button class="pill accountPill" id="headerWishlist" type="button" aria-label="Wishlist">♥</button><button class="pill accountPill cartPill" id="headerCart" type="button" aria-label="Cart">🛒<span class="cartCount">2</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
+  <div class="barRight"><button class="pill locationPill">📍 Delhi</button><button class="pill accountPill" id="accountAdminToggle" aria-label="Account and admin">👤</button><button class="pill accountPill" id="headerWishlist" type="button" aria-label="Wishlist">♥</button><button class="pill accountPill cartPill" id="headerCart" type="button" aria-label="Cart">🛒<span class="cartCount">2</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
  </div>
 </header>
 <div class="appShell">
@@ -968,7 +1090,6 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
   <button class="sideLink" data-nav="orders"><span>📦</span>Orders & Tracking</button>
   <button class="sideLink" data-nav="compare"><span>⚖</span>Compare</button>
   <button class="sideLink" data-nav="voice"><span>🎙️</span>Voice Search</button>
-  <button class="sideLink" data-nav="language"><span>🌐</span>Language</button>
   <button class="sideLink" data-nav="help"><span>?</span>Help Centre</button>
   <button class="sideLink" data-nav="account"><span>👤</span>My Account</button>
  </aside>
@@ -1024,43 +1145,87 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
 const SUPABASE_URL='https://zwcisohmsihqdbwbxime.supabase.co';
 const SUPABASE_KEY='sb_publishable_Kf6bgiS6CpXIONbO7R53ww_CiyI5zcv';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let allProducts=[],allCategories=[],activePlatform='all',activeCategory='all',isAdmin=false,currentLanguage='en',isPreviewData=false;
+let allProducts=[],allCategories=[],activePlatform='all',activeCategory='all',isAdmin=false,isPreviewData=false;
 const DEMO_PREVIEW_PRODUCTS=[
- {id:'preview-phone',categoryName:'Mobiles & Electronics',platform:'amazon',title:'Smartphone 5G',title_hi:'स्मार्टफोन 5G',price:14999,original_price:24999,image_url:'assets/bolobuy-product-phone.webp',description:'Reference preview listing for a 5G smartphone. Add an approved retailer product in Admin to make this a real offer.',specifications:{Network:'5G',Display:'Full HD',Warranty:'As per retailer'},rating:'4.5',review_count:'12K',delivery:'Delivery in 2 days',is_active:true,is_featured:false,previewOnly:true},
- {id:'preview-earbuds',categoryName:'Mobiles & Electronics',platform:'flipkart',title:'Wireless Earbuds',title_hi:'वायरलेस इयरबड्स',price:999,original_price:2499,image_url:'assets/bolobuy-product-earbuds.webp',description:'Reference preview listing for wireless earbuds. This sample has no retailer checkout link.',specifications:{Type:'Wireless',Charging:'Case included'},rating:'4.3',review_count:'8K',delivery:'Delivery in 3 days',is_active:true,is_featured:true,previewOnly:true,previewRank:1,trendingRating:'4.7',trendingReviews:'10K'},
- {id:'preview-airfryer',categoryName:'Home & Kitchen',platform:'amazon',title:'Air Fryer',title_hi:'एयर फ्रायर',price:4999,original_price:9999,image_url:'assets/bolobuy-product-airfryer.webp',description:'Reference preview listing for an air fryer. Add your real affiliate listing to enable checkout.',specifications:{Capacity:'4 L',Power:'1400 W'},rating:'4.4',review_count:'5K',delivery:'Delivery in 3 days',is_active:true,is_featured:false,previewOnly:true},
- {id:'preview-handbag',categoryName:'Fashion',platform:'meesho',title:'Women’s Handbag',title_hi:'महिला हैंडबैग',price:899,original_price:1999,image_url:'assets/bolobuy-product-handbag.webp',description:'Reference preview listing for a women’s handbag. This sample is not a live retailer offer.',specifications:{Material:'Synthetic',Style:'Shoulder bag'},rating:'4.2',review_count:'3K',delivery:'Delivery in 2 days',is_active:true,is_featured:false,previewOnly:true},
- {id:'preview-watch',categoryName:'Sports & Fitness',platform:'flipkart',title:'Smart Watch',title_hi:'स्मार्ट वॉच',price:2499,original_price:5999,image_url:'assets/bolobuy-trending-watch.webp',description:'Trending panel visual preview only. No checkout link is attached.',specifications:{Display:'Touch',Connectivity:'Bluetooth'},rating:'4.5',review_count:'7K',delivery:'',is_active:true,is_featured:true,previewOnly:true,previewTrendingOnly:true,previewRank:2},
- {id:'preview-shoe',categoryName:'Footwear',platform:'amazon',title:'Blue Sports Shoes',title_hi:'स्पोर्ट्स शूज़',price:1999,original_price:3999,image_url:'assets/bolobuy-trending-shoe.webp',description:'Trending panel visual preview only. No checkout link is attached.',specifications:{Type:'Sports',Colour:'Blue'},rating:'4.6',review_count:'6K',delivery:'',is_active:true,is_featured:true,previewOnly:true,previewTrendingOnly:true,previewRank:3}
+ {id:'preview-phone',categoryName:'Mobiles & Electronics',platform:'amazon',title:'Smartphone 5G',price:14999,original_price:24999,image_url:'assets/bolobuy-product-phone.webp',description:'Reference preview listing for a 5G smartphone. Add an approved retailer product in Admin to make this a real offer.',specifications:{Network:'5G',Display:'Full HD',Warranty:'As per retailer'},rating:'4.5',review_count:'12K',delivery:'Delivery in 2 days',is_active:true,is_featured:false,previewOnly:true},
+ {id:'preview-earbuds',categoryName:'Mobiles & Electronics',platform:'flipkart',title:'Wireless Earbuds',price:999,original_price:2499,image_url:'assets/bolobuy-product-earbuds.webp',description:'Reference preview listing for wireless earbuds. This sample has no retailer checkout link.',specifications:{Type:'Wireless',Charging:'Case included'},rating:'4.3',review_count:'8K',delivery:'Delivery in 3 days',is_active:true,is_featured:true,previewOnly:true,previewRank:1,trendingRating:'4.7',trendingReviews:'10K'},
+ {id:'preview-airfryer',categoryName:'Home & Kitchen',platform:'amazon',title:'Air Fryer',price:4999,original_price:9999,image_url:'assets/bolobuy-product-airfryer.webp',description:'Reference preview listing for an air fryer. Add your real affiliate listing to enable checkout.',specifications:{Capacity:'4 L',Power:'1400 W'},rating:'4.4',review_count:'5K',delivery:'Delivery in 3 days',is_active:true,is_featured:false,previewOnly:true},
+ {id:'preview-handbag',categoryName:'Fashion',platform:'meesho',title:'Women’s Handbag',price:899,original_price:1999,image_url:'assets/bolobuy-product-handbag.webp',description:'Reference preview listing for a women’s handbag. This sample is not a live retailer offer.',specifications:{Material:'Synthetic',Style:'Shoulder bag'},rating:'4.2',review_count:'3K',delivery:'Delivery in 2 days',is_active:true,is_featured:false,previewOnly:true},
+ {id:'preview-watch',categoryName:'Sports & Fitness',platform:'flipkart',title:'Smart Watch',price:2499,original_price:5999,image_url:'assets/bolobuy-trending-watch.webp',description:'Trending panel visual preview only. No checkout link is attached.',specifications:{Display:'Touch',Connectivity:'Bluetooth'},rating:'4.5',review_count:'7K',delivery:'',is_active:true,is_featured:true,previewOnly:true,previewTrendingOnly:true,previewRank:2},
+ {id:'preview-shoe',categoryName:'Footwear',platform:'amazon',title:'Blue Sports Shoes',price:1999,original_price:3999,image_url:'assets/bolobuy-trending-shoe.webp',description:'Trending panel visual preview only. No checkout link is attached.',specifications:{Type:'Sports',Colour:'Blue'},rating:'4.6',review_count:'6K',delivery:'',is_active:true,is_featured:true,previewOnly:true,previewTrendingOnly:true,previewRank:3}
 ];
-const productName=p=>(currentLanguage==='hi'&&p.title_hi)?p.title_hi:(p.title_en||p.title||'Product');
+const productName=p=>(p.title_en||p.title||'Product');
 const $=id=>document.getElementById(id);
 
 const LANG={
-en:{install:'Install App',admin:'Admin',eyebrow:'Shop smarter • Save more',hero:'Great finds.<br>Better prices.',intro:'Explore products from popular shopping platforms in one simple place.',search:'Search mobiles, fashion, home essentials…',searchBtn:'Search',heroBadge:'One place to discover deals',heroSub:"Compare listings, explore categories and shop directly on the original retailer's website.",platformTitle:'Shop by platform',platformSub:'Choose where you want to browse',allStores:'All stores',trending:'🔥 Trending',categoryTitle:'Popular categories',categorySub:"Find something you'll love",allItems:'All items',browseAll:'Browse all',explore:'Explore',productsTitle:'Latest products',latest:'Latest',low:'Price: low to high',high:'Price: high to low',affiliate:'Affiliate disclosure: BoloBuy may earn a commission when you buy through qualifying links, at no additional cost to you. Prices and availability are controlled by the retailer and may change.',adminTitle:'Admin workspace',signOut:'Sign out',loginHelp:'Sign in with the administrator account to manage listings.',email:'Admin email',password:'Password',signIn:'Sign in',addHelp:'Add a product with its approved affiliate link. Never paste secret API keys here.',productTitle:'Product title',currentPrice:'Current price (INR)',originalPrice:'Original price (INR)',selectCategory:'Select category',mainImage:'Main image URL',extraImages:'Extra 1–4 image URLs (comma separated)',video:'Product video URL (MP4 or YouTube)',description:'Full product description',specs:'Specifications JSON (optional)',productUrl:'Original product URL',affiliateUrl:'Approved affiliate URL',external:'Platform product ID (optional)',commission:'Commission % (optional)',save:'Save product',autoImport:'Automatic imports require retailer approval and supported API/feed credentials.',featuredLabel:'🔥 Feature this product in Trending',manageTrending:'Manage Trending products',featured:'Featured in Trending',notFeatured:'Not in Trending',saveFeatured:'Update',footer:'Discover • Compare • Shop',redirect:'We redirect you to the retailer to complete your purchase.',details:'View details',buy:'Buy now ↗',fullDetails:'Full product details',specifications:'Specifications',noSpecs:'Specifications have not been added yet.',noDescription:'Full product details will be added soon.',noProducts:'No products listed yet',noProductsSub:'Products will appear here after approved listings are imported or added by the admin.',searchResults:'Search results',loading:'Loading products…',videoLabel:'▶ Video',noLink:'Shopping link is not available yet.'},
-hi:{install:'ऐप इंस्टॉल करें',admin:'एडमिन',eyebrow:'समझदारी से खरीदें • ज्यादा बचत करें',hero:'बेहतरीन चीज़ें।<br>बेहतर कीमतें।',intro:'लोकप्रिय शॉपिंग प्लेटफ़ॉर्म के प्रोडक्ट एक ही जगह देखें।',search:'मोबाइल, फैशन और घर का सामान खोजें…',searchBtn:'खोजें',heroBadge:'शानदार ऑफ़र एक ही जगह',heroSub:'प्रोडक्ट की तुलना करें और सीधे रिटेलर की वेबसाइट से खरीदें।',platformTitle:'प्लेटफ़ॉर्म के अनुसार खरीदें',platformSub:'अपनी पसंद का स्टोर चुनें',allStores:'सभी स्टोर',trending:'🔥 ट्रेंडिंग',categoryTitle:'लोकप्रिय श्रेणियाँ',categorySub:'अपनी पसंद की चीज़ें खोजें',allItems:'सभी प्रोडक्ट',browseAll:'सभी देखें',explore:'देखें',productsTitle:'नए प्रोडक्ट',latest:'नए',low:'कम से ज्यादा कीमत',high:'ज्यादा से कम कीमत',affiliate:'एफिलिएट जानकारी: योग्य लिंक से खरीदारी करने पर BoloBuy को कमीशन मिल सकता है। इससे आपकी कीमत नहीं बढ़ती। कीमत और उपलब्धता रिटेलर तय करता है।',adminTitle:'एडमिन पैनल',signOut:'लॉग आउट',loginHelp:'प्रोडक्ट मैनेज करने के लिए एडमिन अकाउंट से साइन इन करें।',email:'एडमिन ईमेल',password:'पासवर्ड',signIn:'साइन इन',addHelp:'स्वीकृत एफिलिएट लिंक के साथ प्रोडक्ट जोड़ें। सीक्रेट API की यहाँ न डालें।',productTitle:'प्रोडक्ट का नाम',currentPrice:'मौजूदा कीमत (INR)',originalPrice:'पुरानी कीमत (INR)',selectCategory:'श्रेणी चुनें',mainImage:'मुख्य फोटो का लिंक',extraImages:'1–4 अतिरिक्त फोटो लिंक (कॉमा से अलग करें)',video:'प्रोडक्ट वीडियो लिंक (MP4 या YouTube)',description:'प्रोडक्ट की पूरी जानकारी',specs:'स्पेसिफिकेशन JSON (वैकल्पिक)',productUrl:'मूल प्रोडक्ट लिंक',affiliateUrl:'स्वीकृत एफिलिएट लिंक',external:'प्लेटफ़ॉर्म प्रोडक्ट ID (वैकल्पिक)',commission:'कमीशन % (वैकल्पिक)',save:'प्रोडक्ट सेव करें',autoImport:'रिटेलर की अनुमति और API/feed जानकारी मिलने के बाद ऑटो इम्पोर्ट शुरू होगा।',featuredLabel:'🔥 इस प्रोडक्ट को ट्रेंडिंग में दिखाएँ',manageTrending:'ट्रेंडिंग प्रोडक्ट मैनेज करें',featured:'ट्रेंडिंग में शामिल',notFeatured:'ट्रेंडिंग में शामिल नहीं',saveFeatured:'अपडेट करें',footer:'खोजें • तुलना करें • खरीदें',redirect:'खरीदारी पूरी करने के लिए आपको रिटेलर की वेबसाइट पर भेजा जाएगा।',details:'पूरी जानकारी देखें',buy:'अभी खरीदें ↗',fullDetails:'प्रोडक्ट की पूरी जानकारी',specifications:'विशेषताएँ',noSpecs:'अभी विशेषताएँ नहीं जोड़ी गई हैं।',noDescription:'प्रोडक्ट की पूरी जानकारी जल्द जोड़ी जाएगी।',noProducts:'अभी कोई प्रोडक्ट उपलब्ध नहीं है',noProductsSub:'स्वीकृत एफिलिएट लिस्टिंग या एडमिन द्वारा जोड़े गए प्रोडक्ट यहाँ दिखेंगे।',searchResults:'खोज के परिणाम',loading:'प्रोडक्ट लोड हो रहे हैं…',videoLabel:'▶ वीडियो',noLink:'शॉपिंग लिंक अभी उपलब्ध नहीं है।'}
+en:{install:'Install App',admin:'Admin',eyebrow:'Shop smarter • Save more',hero:'Great finds.<br>Better prices.',intro:'Explore products from popular shopping platforms in one simple place.',search:'Search mobiles, fashion, home essentials…',searchBtn:'Search',heroBadge:'One place to discover deals',heroSub:"Compare listings, explore categories and shop directly on the original retailer's website.",platformTitle:'Shop by platform',platformSub:'Choose where you want to browse',allStores:'All stores',trending:'🔥 Trending',categoryTitle:'Popular categories',categorySub:"Find something you'll love",allItems:'All items',browseAll:'Browse all',explore:'Explore',productsTitle:'Latest products',latest:'Latest',low:'Price: low to high',high:'Price: high to low',affiliate:'Affiliate disclosure: BoloBuy may earn a commission when you buy through qualifying links, at no additional cost to you. Prices and availability are controlled by the retailer and may change.',adminTitle:'Admin workspace',signOut:'Sign out',loginHelp:'Sign in with the administrator account to manage listings.',email:'Admin email',password:'Password',signIn:'Sign in',addHelp:'Add a product with its approved affiliate link. Never paste secret API keys here.',productTitle:'Product title',currentPrice:'Current price (INR)',originalPrice:'Original price (INR)',selectCategory:'Select category',mainImage:'Main image URL',extraImages:'Extra 1–4 image URLs (comma separated)',video:'Product video URL (MP4 or YouTube)',description:'Full product description',specs:'Specifications JSON (optional)',productUrl:'Original product URL',affiliateUrl:'Approved affiliate URL',external:'Platform product ID (optional)',commission:'Commission % (optional)',save:'Save product',autoImport:'Automatic imports require retailer approval and supported API/feed credentials.',featuredLabel:'🔥 Feature this product in Trending',manageTrending:'Manage Trending products',featured:'Featured in Trending',notFeatured:'Not in Trending',saveFeatured:'Update',footer:'Discover • Compare • Shop',redirect:'We redirect you to the retailer to complete your purchase.',details:'View details',buy:'Buy now ↗',fullDetails:'Full product details',specifications:'Specifications',noSpecs:'Specifications have not been added yet.',noDescription:'Full product details will be added soon.',noProducts:'No products listed yet',noProductsSub:'Products will appear here after approved listings are imported or added by the admin.',searchResults:'Search results',loading:'Loading products…',videoLabel:'▶ Video',noLink:'Shopping link is not available yet.'}
 };
-function T(k){return LANG[currentLanguage][k]||LANG.en[k]||k}
+function T(k){return LANG.en[k]||k}
 function applyLanguage(){
- const h=currentLanguage==='hi';document.documentElement.lang=h?'hi':'en';$('languageToggle').textContent=h?'Switch to English':'Switch to Hindi';
- $('installBtn').textContent=T('install');$('adminToggle').textContent=T('admin');if($('promoTitle'))$('promoTitle').textContent=h?'आज की खास बचत':"Today's Special Savings";if($('promoSubtitle'))$('promoSubtitle').textContent=h?'बड़ी छूट, सीमित समय के लिए!':'Big discounts, limited time only!';if($('promoShop'))$('promoShop').textContent=h?'अभी खरीदें  ›':'Shop now  ›';$('search').placeholder=T('search');$('searchBtn').textContent=T('searchBtn');
-
- const heads=document.querySelectorAll('main.wrap>.sectionHead');[[0,'platformTitle','platformSub'],[1,'categoryTitle','categorySub']].forEach(([i,a,b])=>{if(heads[i]){heads[i].querySelector('h2').textContent=T(a);heads[i].querySelector('p').textContent=T(b)}});
- document.querySelector('[data-platform="all"]').textContent=T('allStores');document.querySelector('[data-platform="trending"]').textContent=T('trending');document.querySelector('[data-category="all"] b').textContent='✨ '+T('allItems');document.querySelector('[data-category="all"] small').textContent=T('browseAll');
+ document.documentElement.lang='en';
+ $('installBtn').textContent=T('install');
+ $('adminToggle').textContent=T('admin');
+ $('search').placeholder=T('search');
+ $('searchBtn').textContent=T('searchBtn');
+ const heads=document.querySelectorAll('main.wrap>.sectionHead');
+ [[0,'platformTitle','platformSub'],[1,'categoryTitle','categorySub']].forEach(([i,a,b])=>{
+  if(heads[i]){
+   heads[i].querySelector('h2').textContent=T(a);
+   heads[i].querySelector('p').textContent=T(b);
+  }
+ });
+ const allStore=document.querySelector('[data-platform="all"]');
+ const trending=document.querySelector('[data-platform="trending"]');
+ const allCategory=document.querySelector('[data-category="all"]');
+ if(allStore)allStore.textContent=T('allStores');
+ if(trending)trending.textContent=T('trending');
+ if(allCategory){
+  allCategory.querySelector('b').textContent='✨ '+T('allItems');
+  allCategory.querySelector('small').textContent=T('browseAll');
+ }
  const names={'Mobiles & Electronics':'Mobiles','Fashion':'Clothing','Home & Kitchen':'Home & Kitchen','Beauty & Personal Care':'Beauty','Footwear':'Shoes','Grocery':'Grocery','Kids & Toys':'Kids','Sports & Fitness':'Sports'};
- const hindiNames={'Mobiles & Electronics':'मोबाइल और इलेक्ट्रॉनिक्स','Fashion':'फैशन','Home & Kitchen':'घर और किचन','Beauty & Personal Care':'ब्यूटी और पर्सनल केयर','Footwear':'जूते-चप्पल','Grocery':'किराना','Kids & Toys':'बच्चों के सामान और खिलौने','Sports & Fitness':'खेल और फिटनेस'};
- allCategories.forEach(c=>{const b=document.querySelector('[data-category="'+c.id+'"]');if(b){b.querySelector('b').textContent=h?(hindiNames[c.name]||c.name):(names[c.name]||c.name);b.querySelector('small').textContent=T('explore')}});
- if(heads[2])heads[2].querySelector('h2').textContent=T('productsTitle');$('sort').options[0].textContent=T('latest');$('sort').options[1].textContent=T('low');$('sort').options[2].textContent=T('high');
- document.querySelector('.note').textContent=T('affiliate');document.querySelector('.adminHead h2').textContent=T('adminTitle');$('signOut').textContent=T('signOut');document.querySelector('#loginBox .status').textContent=T('loginHelp');$('email').placeholder=T('email');$('password').placeholder=T('password');$('loginForm button').textContent=T('signIn');document.querySelector('#adminTools>p').textContent=T('addHelp');
- const ph={pTitle:'productTitle',pPrice:'currentPrice',pOriginal:'originalPrice',pCategory:'selectCategory',pImage:'mainImage',pGallery:'extraImages',pVideo:'video',pDescription:'description',pSpecs:'specs',pProductUrl:'productUrl',pAffiliateUrl:'affiliateUrl',pExternal:'external',pCommission:'commission'};Object.entries(ph).forEach(([id,k])=>$(id).placeholder=T(k));$('pCategory').options[0].textContent=T('selectCategory');$('productForm button').textContent=T('save');const auto=document.querySelector('#adminTools .status:last-child');if(auto)auto.textContent=T('autoImport');$('featuredLabel').textContent=T('featuredLabel');$('manageTrendingTitle').textContent=T('manageTrending');renderAdminProducts();
- document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');renderProducts();
+ allCategories.forEach(c=>{
+  const b=document.querySelector('[data-category="'+c.id+'"]');
+  if(b){
+   b.querySelector('b').textContent=names[c.name]||c.name;
+   b.querySelector('small').textContent=T('explore');
+  }
+ });
+ if(heads[2])heads[2].querySelector('h2').textContent=T('productsTitle');
+ $('sort').options[0].textContent=T('latest');
+ $('sort').options[1].textContent=T('low');
+ $('sort').options[2].textContent=T('high');
+ document.querySelector('.note').textContent=T('affiliate');
+ document.querySelector('.adminHead h2').textContent=T('adminTitle');
+ $('signOut').textContent=T('signOut');
+ document.querySelector('#loginBox .status').textContent=T('loginHelp');
+ $('email').placeholder=T('email');
+ $('password').placeholder=T('password');
+ $('loginForm button').textContent=T('signIn');
+ document.querySelector('#adminTools>p').textContent=T('addHelp');
+ const ph={pTitle:'productTitle',pPrice:'currentPrice',pOriginal:'originalPrice',pCategory:'selectCategory',pImage:'mainImage',pGallery:'extraImages',pVideo:'video',pDescription:'description',pSpecs:'specs',pProductUrl:'productUrl',pAffiliateUrl:'affiliateUrl',pExternal:'external',pCommission:'commission'};
+ Object.entries(ph).forEach(([id,k])=>$(id).placeholder=T(k));
+ $('pCategory').options[0].textContent=T('selectCategory');
+ $('productForm button').textContent=T('save');
+ const auto=document.querySelector('#adminTools .status:last-child');
+ if(auto)auto.textContent=T('autoImport');
+ $('featuredLabel').textContent=T('featuredLabel');
+ $('manageTrendingTitle').textContent=T('manageTrending');
+ renderAdminProducts();
+ document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');
+ renderProducts();
 }
-$('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage();$('languageToggle').textContent=currentLanguage==='hi'?'Switch to English':'Switch to Hindi'});
 $('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});$('hoverDealBtn').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth',block:'center'})});
-function syncPromoLanguage(){if(!$('promoTitle'))return;const hi=currentLanguage==='hi';$('promoTitle').textContent=hi?'आज की खास बचत':"Today's Special Savings";$('promoSubtitle').textContent=hi?'बड़ी छूट, सीमित समय के लिए!':'Big discounts, limited time only!';$('promoShop').textContent=hi?'अभी खरीदें  ›':'Shop now  ›';$('promoShop').setAttribute('aria-label',hi?'अभी खरीदें':'Shop now')}
-const originalApplyLanguage=applyLanguage;applyLanguage=function(){originalApplyLanguage();syncPromoLanguage()};syncPromoLanguage();$('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});$('seeAllStores').addEventListener('click',()=>{activePlatform='all';document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform==='all'));renderProducts()});
-$('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang=currentLanguage==='hi'?'hi-IN':'en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
-document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='language'){$('languageToggle').click();return}if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
+function syncPromoLanguage(){
+ $('promoTitle').textContent="Today's Special Savings";
+ $('promoSubtitle').textContent='Big Discounts, Limited Time Only!';
+ $('promoShop').textContent='Shop Now  ›';
+ $('promoShop').setAttribute('aria-label','Shop now');
+}
+syncPromoLanguage();
+$('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});$('seeAllStores').addEventListener('click',()=>{activePlatform='all';document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform==='all'));renderProducts()});
+$('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang='en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
 
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2800)}
 function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
