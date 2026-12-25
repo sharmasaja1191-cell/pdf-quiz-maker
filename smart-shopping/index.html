@@ -39,7 +39,7 @@
     <input id="pPrice" type="number" min="0" step=".01" placeholder="Current price (INR)">
     <input id="pOriginal" type="number" min="0" step=".01" placeholder="Original price (INR)">
     <select id="pCategory"><option value="">Select category</option></select>
-    <input id="pImage" type="url" placeholder="Product image URL">
+    <input id="pImage" type="url" placeholder="Main image URL"><input id="pGallery" class="wide" placeholder="Extra 1–4 image URLs (comma separated)"><input id="pVideo" class="wide" type="url" placeholder="Product video URL (MP4 or YouTube)"><textarea id="pDescription" class="wide" rows="3" placeholder="Full product description"></textarea><textarea id="pSpecs" class="wide" rows="3" placeholder="Specifications JSON e.g. Color and Warranty"></textarea>
     <input id="pProductUrl" class="wide" type="url" placeholder="Original product URL" required>
     <input id="pAffiliateUrl" class="wide" type="url" placeholder="Your approved affiliate URL" required>
     <input id="pExternal" placeholder="Platform product ID (optional)">
@@ -125,7 +125,7 @@ $('signOut').addEventListener('click',async()=>{await db.auth.signOut();await ch
 $('productForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!isAdmin)return;
  $('saveStatus').textContent='Saving…';
- const payload={title:$('pTitle').value.trim(),platform:$('pPlatform').value,price:$('pPrice').value?Number($('pPrice').value):null,original_price:$('pOriginal').value?Number($('pOriginal').value):null,category_id:$('pCategory').value||null,image_url:$('pImage').value.trim()||null,product_url:$('pProductUrl').value.trim(),affiliate_url:$('pAffiliateUrl').value.trim(),external_id:$('pExternal').value.trim()||null,commission_rate:$('pCommission').value?Number($('pCommission').value):null,source:'manual',is_active:true};
+ const payload={title:$('pTitle').value.trim(),platform:$('pPlatform').value,price:$('pPrice').value?Number($('pPrice').value):null,original_price:$('pOriginal').value?Number($('pOriginal').value):null,category_id:$('pCategory').value||null,image_url:$('pImage').value.trim()||null,product_url:$('pProductUrl').value.trim(),affiliate_url:$('pAffiliateUrl').value.trim(),external_id:$('pExternal').value.trim()||null,commission_rate:$('pCommission').value?Number($('pCommission').value):null,description:$('pDescription').value.trim()||null,gallery_images:$('pGallery').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,4),video_url:$('pVideo').value.trim()||null,specifications:(()=>{try{return $('pSpecs').value.trim()?JSON.parse($('pSpecs').value):{}}catch(e){throw new Error('Specifications JSON invalid')}})(),source:'manual',is_active:true};
  const {error}=await db.from('smart_shopping_products').insert(payload);
  if(error){$('saveStatus').textContent=error.message;return}
  $('productForm').reset();$('saveStatus').textContent='Product saved.';toast('Product added');await loadProducts();
