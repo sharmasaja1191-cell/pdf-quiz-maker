@@ -92,6 +92,24 @@ body{background:#f4f6fb;color:var(--ink)}
  #products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:130px}
 }
 
+
+/* Right-hand trending rail from approved reference */
+.shopGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(235px,1fr);gap:12px;align-items:start}
+#products{grid-template-columns:repeat(4,minmax(0,1fr))}
+.trendingRail{border:1px solid #dce2ee;border-radius:15px;background:#fff;overflow:hidden;box-shadow:0 3px 12px #10285b0d}
+.trendHead{display:flex;align-items:center;gap:8px;background:#08285f;color:#fff;padding:12px;font-weight:900;font-size:15px}
+.trendHead button{margin-left:auto;border:0;border-radius:18px;background:#fff;color:#0757df;padding:5px 10px;font-weight:850}
+.trendRow{display:flex;align-items:center;gap:9px;width:100%;padding:9px 8px;background:#fff;border:0;border-bottom:1px solid #e5e9f0;text-align:left;color:#14233e}
+.trendRank{background:#e91f35;color:white;border-radius:8px;padding:4px 7px;font-size:12px}
+.trendThumb{width:58px;height:52px;flex:0 0 58px;display:grid;place-items:center;background:#f6f7fb;border-radius:9px;font-size:26px}
+.trendThumb img{width:100%;height:100%;object-fit:contain}
+.trendInfo{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:12px}.trendInfo strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trendInfo b{color:#0757bd;font-size:14px}.trendInfo small{color:#e68a00}
+.trendEmpty{padding:18px 12px;color:#64748b;font-size:12px}
+.trendOffer{margin:10px;padding:13px;border-radius:12px;background:linear-gradient(110deg,#ffe52a,#ffae00);display:flex;flex-direction:column;gap:7px;color:#172a53}
+.trendOffer span{font-size:11px}.trendOffer button{border:0;border-radius:18px;background:#e51f38;color:#fff;padding:7px 10px;font-weight:850}
+@media(max-width:1100px){.shopGrid{grid-template-columns:minmax(0,1fr)}.trendingRail{display:grid;grid-template-columns:1fr 1fr}.trendHead{grid-column:1/-1}.trendOffer{margin:8px}.trendRow{min-width:0}}
+@media(max-width:620px){.shopGrid{grid-template-columns:1fr}.trendingRail{display:block}#products{grid-template-columns:repeat(2,minmax(0,1fr))}.trendHead{font-size:13px}.trendRow{padding:7px}.trendThumb{width:48px;height:45px;flex-basis:48px}}
+
 </style>
 </head>
 <body>
@@ -128,7 +146,7 @@ body{background:#f4f6fb;color:var(--ink)}
    <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
    <div class="categories" id="categories"><button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button></div>
    <div class="sectionHead"><div><h2 id="productsTitle">Top deals</h2><p id="productCount">Loading products…</p></div><select id="sort" class="filter"><option value="new">Latest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
-   <div class="grid" id="products"><div class="empty"><b>Connecting to BoloBuy…</b>Please wait a moment.</div></div>
+   <div class="shopGrid"><div class="grid" id="products"><div class="empty"><b>Connecting to BoloBuy…</b>Please wait a moment.</div></div><aside class="trendingRail"><div class="trendHead">🔥 <span>Trending Products</span><button type="button" id="seeTrending">View all ›</button></div><div id="trendingList"><div class="trendEmpty">Popular products will appear here.</div></div><div class="trendOffer"><b>🎁 Trending Offers</b><span>Discover today's popular deals</span><button type="button" id="trendOfferBtn">Explore offers ›</button></div></aside></div>
    <div class="trustStrip">
     <div class="trustItem"><b>🙂</b><span>Easy language<br>Shop with ease</span></div><div class="trustItem"><b>🛡️</b><span>Secure shopping<br>Trusted retailers</span></div><div class="trustItem"><b>🚚</b><span>Track your order<br>Anytime, anywhere</span></div><div class="trustItem"><b>🟢</b><span>Need help?<br>Customer support</span></div>
    </div>
@@ -187,7 +205,7 @@ function applyLanguage(){
  document.querySelector('.footer').innerHTML='<b>BoloBuy</b><br>'+T('footer')+'<br>'+T('redirect');renderProducts();
 }
 $('languageToggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'hi':'en';applyLanguage();$('languageToggle').textContent=currentLanguage==='hi'?'English':'हिन्दी | English'});
-$('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});
+$('promoShop').addEventListener('click',()=>{$('products').scrollIntoView({behavior:'smooth'})});$('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});
 $('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang=currentLanguage==='hi'?'hi-IN':'en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='language'){$('languageToggle').click();return}if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
 
@@ -208,12 +226,17 @@ async function loadProducts(){
  if(error){console.error(error);$('products').innerHTML='<div class="empty"><b>Could not load products</b>Check the database connection and table access.</div>';return}
  allProducts=data||[];renderProducts();renderAdminProducts();
 }
+function renderTrending(){
+ const items=allProducts.filter(p=>p.is_active!==false).sort((a,b)=>(Number(b.is_featured)-Number(a.is_featured))||((b.click_count||0)-(a.click_count||0))).slice(0,3);
+ $('trendingList').innerHTML=items.length?items.map((p,i)=>'<button class="trendRow" type="button" data-trend="'+p.id+'"><b class="trendRank">#'+(i+1)+'</b><span class="trendThumb">'+(p.image_url?'<img src="'+safeText(p.image_url)+'" alt="">':'🛍️')+'</span><span class="trendInfo"><strong>'+safeText(p.title)+'</strong><b>'+money(p.price)+'</b><small>⭐ Popular pick</small></span></button>').join(''):'<div class="trendEmpty">Trending products will appear here as listings are added.</div>';
+ document.querySelectorAll('[data-trend]').forEach(b=>b.addEventListener('click',()=>openProduct(b.dataset.trend)));
+}
 function renderProducts(){
  const q=$('search').value.trim().toLowerCase();
  let items=allProducts.filter(p=>(activePlatform==='all'||(activePlatform==='trending'?p.is_featured===true:p.platform===activePlatform))&&(activeCategory==='all'||p.category_id===activeCategory)&&(!q||(p.title+' '+(p.description||'')+' '+p.platform).toLowerCase().includes(q)));
  const sort=$('sort').value;if(sort==='low')items.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort==='high')items.sort((a,b)=>(b.price??-1)-(a.price??-1));
  $('productCount').textContent=items.length+' product'+(items.length===1?'':'s');
- $('productsTitle').textContent=q?T('searchResults'):T('productsTitle');
+ $('productsTitle').textContent=q?T('searchResults'):T('productsTitle');renderTrending();
  if(!items.length){$('products').innerHTML='<div class="empty"><b>'+T('noProducts')+'</b>'+T('noProductsSub')+'</div>';return}
  $('products').innerHTML=items.map(p=>{
  const image=p.image_url?'<img loading="lazy" src="'+safeText(p.image_url)+'" alt="'+safeText(p.title)+'" onerror="this.remove()">':'<span class="placeholder">🛍️</span>';
