@@ -29,6 +29,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .profile{display:flex;align-items:center;gap:10px;padding-left:10px;font-size:14px;font-weight:800;white-space:nowrap}
 .avatar{width:43px;height:43px;background:#dbe7f7;border-radius:50%;display:grid;place-items:center;font-size:23px}
 .content{padding:26px 21px 32px;max-width:1800px;margin:0 auto}
+.back-row{display:flex;justify-content:flex-start;margin:0 0 14px}
+.back-dashboard{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#07306f;border:1px solid #9db5d8;padding:10px 15px;font-weight:850;font-size:13px;box-shadow:0 1px 3px #102b4e12}
+.back-dashboard:hover{background:#eaf2ff;border-color:#3678d4}
 .action-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:29px}
 .action-card{min-height:220px;border:0;color:#fff;padding:15px 18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;box-shadow:0 3px 6px #0e28531a}
 .action-card .big-icon{font-size:48px;line-height:1.05;margin:4px 0 9px;font-weight:900}
@@ -157,14 +160,30 @@ const navItems=[
  ['settings','⚙','Settings'],['help','?','Help & Support']
 ];
 function shell(){
+ history.replaceState({aiQuizMasterView:'dashboard'},'',location.href);
  $('app').innerHTML='<div class="app"><aside class="sidebar"><div class="logo"><div class="trophy">🏆</div><div><div class="logo-title">AI Quiz <span>Master</span></div><div class="logo-sub">Bihar Board Class 10</div><div class="gold-rule"></div></div></div><nav class="nav">'+navItems.map(n=>'<button data-nav="'+n[0]+'"><span class="ico">'+n[1]+'</span>'+n[2]+'</button>').join('')+'<button id="logout"><span class="ico">⇥</span>Logout</button></nav><div class="side-promo">🎓<br>Learn · Practice · Excel<small>Powered by AI</small></div></aside><main class="main"><header class="topbar"><div class="headline"><h1>AI Quiz Master – Bihar Board Class 10</h1><p>Smart Quiz Generator for Urdu & Non-Urdu Medium</p></div><div class="top-actions"><button class="medium-top" id="topUrdu">اردو میڈیم<br>Urdu Medium</button><div class="top-divider"></div><button class="medium-top" id="topHindi">हिंदी (दोनों माध्यम)<br>Hindi (Both Medium)</button><div class="top-divider"></div><div class="profile"><span class="avatar">👤</span><span>Teacher ⌄</span></div></div></header><section id="page" class="content"></section></main></div>';
  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
  $('logout').onclick=async()=>{await db.auth.signOut();user=null;authPage()};
  $('topUrdu').onclick=()=>setMedium('urdu');$('topHindi').onclick=()=>setMedium('non_urdu');
  navigate('dashboard');
 }
-function navigate(next){view=next;document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===next));$('topUrdu').classList.toggle('active',medium==='urdu');$('topHindi').classList.toggle('active',medium==='non_urdu');
+function navigate(next,options={}){
+ if(!options.skipHistory&&next!==view)history.pushState({aiQuizMasterView:next},'',location.href);
+ view=next;document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===next));$('topUrdu').classList.toggle('active',medium==='urdu');$('topHindi').classList.toggle('active',medium==='non_urdu');
  if(next==='dashboard')dashboardPage();if(next==='create')renderCreate();if(next==='library')libraryPage();if(next==='results')resultsPage();if(next==='shares')sharesPage();if(next==='analytics')analyticsPage();if(next==='settings')settingsPage();if(next==='help')helpPage();
+}
+window.addEventListener('popstate',e=>{
+ if(!user||!document.querySelector('.app'))return;
+ const destination=e.state&&e.state.aiQuizMasterView?e.state.aiQuizMasterView:'dashboard';
+ navigate(destination,{skipHistory:true});
+});
+function addDashboardBack(){
+ if(view==='dashboard'||!$('page')||$('dashboardBack'))return;
+ const bar=document.createElement('div');
+ bar.className='back-row';
+ bar.innerHTML='<button type="button" class="back-dashboard" id="dashboardBack">← Back to Dashboard</button>';
+ $('page').prepend(bar);
+ $('dashboardBack').onclick=()=>navigate('dashboard');
 }
 function setMedium(next){medium=next;const opts=subjectsFor(medium);if(!opts.includes(subject))subject=opts[0];if(view==='dashboard')dashboardPage();else navigate('dashboard');$('topUrdu').classList.toggle('active',medium==='urdu');$('topHindi').classList.toggle('active',medium==='non_urdu')}
 function blankQuestion(){return {question_text:'',question_text_en:'',option_a:'',option_b:'',option_c:'',option_d:'',option_a_en:'',option_b_en:'',option_c_en:'',option_d_en:'',correct_option:'',explanation:''}}
@@ -248,6 +267,7 @@ function renderCreate(){
  view='create';document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav==='create'));
  const meta=quizMeta||{};
  $('page').innerHTML='<h2 class="page-title">Create Quiz · Bihar Board Class 10</h2><section class="card"><div class="form-grid"><div><label>Medium</label><select id="cMedium"><option value="urdu">Urdu Medium</option><option value="non_urdu">Non-Urdu Medium</option></select></div><div><label>Subject</label><select id="cSubject"></select></div><div><label>Chapter</label><input id="cChapter" placeholder="Enter chapter name"></div><div><label>Difficulty</label><select id="cDifficulty"><option value="auto">Auto</option><option value="mixed">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div></div><label>Quiz Title</label><input id="cTitle" placeholder="Class 10 – Subject – Chapter"><label>Description (optional)</label><textarea id="cDescription" rows="2"></textarea><div class="form-grid"><div><label>Question Language</label><select id="cLanguage"><option value="both">Hindi + English</option><option value="hi">Hindi / Devanagari</option><option value="en">English</option></select></div><div><label>Time limit (minutes, optional)</label><input id="cTime" type="number" min="1" max="600" placeholder="30"></div></div></section><section class="card"><h3>Source PDF / Image</h3><div class="source-box"><b>📄 '+(selectedFile?esc(selectedFile.name):'Choose PDF or image')+'</b><p class="small">Maximum 30 MB · PDF, JPG, PNG, WEBP</p><button class="btn secondary" id="chooseSource">Choose source file</button><button class="btn green" id="sendToChatGPT">Send to ChatGPT</button></div><p class="notice">ChatGPT से original questions और options जस-के-तस रखने को कहें। जहाँ answer key नहीं है वहाँ सही answer अनुमान से न भरें। JSON response नीचे import करें।</p><label>ChatGPT JSON response</label><textarea id="createJson" rows="5" placeholder="Paste the ChatGPT questions JSON here"></textarea><div class="form-actions"><button class="btn" id="importCreateJson">Import JSON</button><button class="btn secondary" id="addManual">Add a question manually</button></div></section><section class="card"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><h3>Question Editor</h3><b id="questionCount">'+questions.length+' Questions</b></div><div id="questionEditor"></div><div class="form-actions"><button class="btn secondary" id="addMore">＋ Add Question</button><button class="btn secondary" id="saveDraft">Save Draft</button><button class="btn green" id="publishQuiz">Publish & Share</button></div></section>';
+ addDashboardBack();
  $('cMedium').value=meta.medium||medium;
  function fillSubjects(){const list=subjectsFor($('cMedium').value);$('cSubject').innerHTML=list.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');$('cSubject').value=list.includes(meta.subject||subject)?(meta.subject||subject):list[0]}
  fillSubjects();$('cMedium').onchange=fillSubjects;
@@ -320,31 +340,37 @@ async function saveCurrentQuiz(publish){
 async function libraryPage(){
  const rows=await getQuizzes();
  $('page').innerHTML='<h2 class="page-title">Quiz Library</h2><section class="panel"><header class="panel-head"><span>Saved Quizzes</span><button class="view-all" id="newQuiz">＋ Create Quiz</button></header><div class="table-wrap"><table><thead><tr><th>#</th><th>Quiz Title</th><th>Medium</th><th>Subject / Chapter</th><th>Questions</th><th>Status</th><th>Actions</th></tr></thead><tbody id="libraryRows"></tbody></table></div></section>';
+ addDashboardBack();
  $('newQuiz').onclick=()=>{questions=[];quizMeta={medium,subject,chapter,difficulty};navigate('create')};
  $('libraryRows').innerHTML=rows.length?rows.map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(q.title)+'</td><td>'+esc(q.medium==='urdu'?'Urdu':'Non-Urdu')+'</td><td>'+esc(q.subject||'—')+(q.chapter?' / '+esc(q.chapter):'')+'</td><td>'+q.question_count+'</td><td>'+(q.is_published?'Published':'Draft')+'</td><td><button class="table-action view" data-view="'+q.id+'">◉</button><button class="table-action share" data-share="'+esc(q.share_code)+'">↗</button><button class="table-action del" data-delete="'+q.id+'">▣</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">No quizzes saved yet.</td></tr>';
  bindQuizRowActions();
 }
 async function sharesPage(){
  const rows=await getQuizzes();$('page').innerHTML='<h2 class="page-title">Student Share Links</h2><section class="card">'+(rows.filter(q=>q.is_published).length?rows.filter(q=>q.is_published).map(q=>'<article class="question-card"><b>'+esc(q.title)+'</b><p class="small">'+esc(q.subject)+' · '+q.question_count+' questions</p><input readonly value="'+esc(shareUrl(q.share_code))+'"><button class="btn secondary" data-share="'+esc(q.share_code)+'">Copy link</button></article>').join(''):'<div class="empty">No published quizzes yet.</div>')+'</section>';
+ addDashboardBack();
  document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>copyText(shareUrl(b.dataset.share)));
 }
 async function resultsPage(){
  const [rows,attempts]=await Promise.all([getQuizzes(),getAttempts()]);
  const names=Object.fromEntries(rows.map(q=>[q.id,q.title]));
  $('page').innerHTML='<h2 class="page-title">Student Results</h2><section class="stats"><article class="stat students"><span class="sico">👥</span><div><strong>'+new Set(attempts.map(a=>a.student_name.toLowerCase())).size+'</strong><span>Students</span></div></article><article class="stat quizzes"><span class="sico">📝</span><div><strong>'+attempts.length+'</strong><span>Attempts</span></div></article><article class="stat accuracy"><span class="sico">✓</span><div><strong>'+accuracyLabel(attempts)+'</strong><span>Average score</span></div></article><article class="stat rating"><span class="sico">🏆</span><div><strong>'+rows.filter(q=>q.is_published).length+'</strong><span>Published quizzes</span></div></article></section><section class="panel"><header class="panel-head">Recent Student Attempts</header><div class="table-wrap"><table><thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Submitted</th></tr></thead><tbody>'+(attempts.length?attempts.map(a=>'<tr><td>'+esc(a.student_name)+'</td><td>'+esc(names[a.quiz_id]||'Quiz')+'</td><td>'+a.score+'/'+a.total_questions+'</td><td>'+dateLabel(a.submitted_at)+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">No student attempts yet.</td></tr>')+'</tbody></table></div></section>';
+ addDashboardBack();
 }
 function accuracyLabel(a){const total=a.reduce((s,x)=>s+(Number(x.total_questions)||0),0),score=a.reduce((s,x)=>s+(Number(x.score)||0),0);return total?((score/total)*100).toFixed(1)+'%':'—'}
 async function analyticsPage(){
  const [rows,attempts]=await Promise.all([getQuizzes(),getAttempts()]);
  const total=attempts.reduce((s,a)=>s+(+a.total_questions||0),0),score=attempts.reduce((s,a)=>s+(+a.score||0),0);
  $('page').innerHTML='<h2 class="page-title">Performance Analytics</h2><section class="stats"><article class="stat students"><span class="sico">👥</span><div><strong>'+new Set(attempts.map(a=>a.student_name.toLowerCase())).size+'</strong><span>Total Students</span></div></article><article class="stat quizzes"><span class="sico">✅</span><div><strong>'+rows.length+'</strong><span>Quizzes Created</span></div></article><article class="stat accuracy"><span class="sico">▥</span><div><strong>'+accuracyLabel(attempts)+'</strong><span>Average Accuracy</span></div></article><article class="stat rating"><span class="sico">📝</span><div><strong>'+attempts.length+'</strong><span>Quiz Attempts</span></div></article></section><section class="panel"><header class="panel-head">Quiz Performance</header><div class="table-wrap"><table><thead><tr><th>Quiz</th><th>Subject</th><th>Questions</th><th>Published</th><th>Attempts</th></tr></thead><tbody>'+(rows.length?rows.map(q=>'<tr><td>'+esc(q.title)+'</td><td>'+esc(q.subject||'—')+'</td><td>'+q.question_count+'</td><td>'+(q.is_published?'Yes':'No')+'</td><td>'+attempts.filter(a=>a.quiz_id===q.id).length+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">Analytics will appear after creating quizzes and receiving attempts.</td></tr>')+'</tbody></table></div></section>';
+ addDashboardBack();
 }
 function settingsPage(){
  $('page').innerHTML='<h2 class="page-title">Settings</h2><section class="card"><h3>Teacher Account</h3><p>'+esc(user.email||'')+'</p><p class="small">Backend: Supabase · Frontend: GitHub Pages</p><div class="notice">Upload limit: 30 MB. Source files are stored in a private Supabase bucket. Browser uses a publishable key; no service-role key is embedded in the page.</div><button class="btn red" id="logoutSettings">Logout</button></section><section class="card"><h3>Quiz Defaults</h3><p>Board: Bihar Board · Class: 10 / Matric</p><p>Question batches: maximum 100 per quiz. Larger imports are split into Quiz 1, Quiz 2, etc.</p><p>Languages: Hindi / Devanagari, English and bilingual.</p></section>';
+ addDashboardBack();
  $('logoutSettings').onclick=async()=>{await db.auth.signOut();user=null;authPage()};
 }
 function helpPage(){
  $('page').innerHTML='<h2 class="page-title">Help & Support</h2><section class="card"><h3>How to create a quiz</h3><ol><li>Choose Urdu or Non-Urdu Medium.</li><li>Select subject and enter chapter.</li><li>Upload the original PDF/image and send it to ChatGPT.</li><li>Paste the returned JSON and verify correct answers.</li><li>Publish and share the student link.</li></ol><div class="notice">Source questions should remain verbatim. Do not guess correct answers when the source has no answer key.</div></section>';
+ addDashboardBack();
 }
 function accuracyLabelShort(a){return accuracyLabel(a)}
 async function studentPage(code){
