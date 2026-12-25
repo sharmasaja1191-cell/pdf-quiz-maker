@@ -1,11 +1,11 @@
 {
-  "name": "Smart Shopping",
-  "short_name": "Smart Shopping",
-  "description": "Discover products and deals from popular shopping platforms.",
+  "name": "BoloBuy — Shop smart. Save more.",
+  "short_name": "BoloBuy",
+  "description": "Discover, compare and shop great deals from trusted retailers.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#101827",
+  "background_color": "#f5f7fc",
+  "theme_color": "#082b67",
   "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
