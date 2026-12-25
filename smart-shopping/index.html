@@ -426,6 +426,13 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  .productColumn .trustStrip{margin-top:10px}
 }
 
+
+/* Keep the visible desktop viewport aligned to the supplied 864px composition */
+@media(min-width:1151px){
+ .note{display:none}
+ .footer{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -433,7 +440,7 @@ html,body{margin:0;min-height:100%;background:#f7f8fc;font-family:Arial,"Noto Sa
  <div class="bar">
   <div class="brand"><img class="brandLogo" src="assets/bolobuy-logo-exact.webp" alt="BoloBuy — जो चाहिए, आसानी से"></div>
   <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️ बोलकर खोजें</button></div>
-  <div class="barRight"><button class="pill locationPill">📍 दिल्ली</button><button class="pill" id="languageToggle" type="button">हिन्दी | English</button><button class="pill accountPill" id="accountAdminToggle" aria-label="Account and admin">👤</button><button class="pill accountPill" aria-label="Wishlist">♥</button><button class="pill accountPill cartPill" aria-label="Cart">🛒<span class="cartCount">2</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
+  <div class="barRight"><button class="pill locationPill">📍 दिल्ली</button><button class="pill" id="languageToggle" type="button">हिन्दी | English</button><button class="pill accountPill" id="accountAdminToggle" aria-label="Account and admin">👤</button><button class="pill accountPill" id="headerWishlist" type="button" aria-label="Wishlist">♥</button><button class="pill accountPill cartPill" id="headerCart" type="button" aria-label="Cart">🛒<span class="cartCount">2</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
  </div>
 </header>
 <div class="appShell">
@@ -595,7 +602,7 @@ $('closeDetail').addEventListener('click',()=>{$('detailOverlay').classList.remo
 $('detailOverlay').addEventListener('click',e=>{if(e.target===$('detailOverlay')){$('detailOverlay').classList.remove('open');document.body.style.overflow=''}});
 document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{activePlatform=b.dataset.platform;document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));
 $('search').addEventListener('input',renderProducts);$('searchBtn').addEventListener('click',renderProducts);$('sort').addEventListener('change',renderProducts);
-$('adminToggle').addEventListener('click',()=>{$('adminPanel').classList.toggle('hidden')});$('accountAdminToggle').addEventListener('click',()=>{$('adminPanel').classList.toggle('hidden')});
+$('adminToggle').addEventListener('click',()=>{$('adminPanel').classList.toggle('hidden')});$('accountAdminToggle').addEventListener('click',()=>{$('adminPanel').classList.toggle('hidden')});$('headerWishlist').addEventListener('click',()=>toast('Your wishlist will appear here when wishlist features are enabled.'));$('headerCart').addEventListener('click',()=>toast('Your shopping cart will appear here when cart features are enabled.'));
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginStatus').textContent='Signing in…';const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginStatus').textContent=error.message;return}await checkAdmin()});
 function renderAdminProducts(){if(!$('adminProductManager'))return;if(!isAdmin){$('adminProductManager').textContent='';return}if(isPreviewData){$('adminProductManager').textContent='Sample cards are visual previews only. Add approved retailer listings above to show real products.';return}if(!allProducts.length){$('adminProductManager').textContent=T('noProducts');return}$('adminProductManager').innerHTML=allProducts.map(p=>'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="min-width:0;overflow-wrap:anywhere"><b>'+safeText(p.title)+'</b><br><small>'+T(p.is_featured?'featured':'notFeatured')+'</small></span><button class="secondary" data-feature="'+safeText(p.id)+'">'+T('saveFeatured')+'</button></div>').join('');document.querySelectorAll('[data-feature]').forEach(b=>b.addEventListener('click',async()=>{const p=allProducts.find(x=>x.id===b.dataset.feature);if(!p)return;b.disabled=true;const {error}=await db.from('smart_shopping_products').update({is_featured:!p.is_featured}).eq('id',p.id);if(error){toast(error.message);b.disabled=false;return}p.is_featured=!p.is_featured;renderProducts();renderAdminProducts();toast(p.is_featured?T('featured'):T('notFeatured'))}))}
 async function checkAdmin(){
