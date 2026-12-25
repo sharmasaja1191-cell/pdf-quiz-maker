@@ -272,7 +272,7 @@ function addChapterMaterial(type){
   const input=document.createElement('input');input.type='file';input.accept='.pdf,application/pdf';input.style.display='none';document.body.appendChild(input);
   input.onchange=async()=>{
    const file=input.files&&input.files[0];input.remove();if(!file)return;
-   if(file.type!=='application/pdf')return toast('PDF Notes के लिए PDF file चुनें।');
+   if(file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name))return toast('PDF Notes के लिए PDF file चुनें।');
    if(file.size>30*1024*1024)return toast('PDF 30 MB से बड़ी है।');
    const path=user.id+'/chapter-materials/'+Date.now()+'_'+file.name.replace(/[^A-Za-z0-9._-]/g,'_');
    const upload=await db.storage.from('quiz-pdfs').upload(path,file,{contentType:'application/pdf',upsert:false});
@@ -297,8 +297,9 @@ function addChapterMaterial(type){
   const prompt=isObjective?
    'You are preparing Bihar Board Class 10 '+(medium==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' '+subject+', chapter '+chapter+'. Use only the attached textbook/source. Preserve facts and terminology; do not invent. Create objective MCQs with four options. Include correct_option only when verified from the source or answer key; otherwise leave it empty. Return JSON only: {"questions":[{"question":"...","options":{"A":"...","B":"...","C":"...","D":"..."},"correct_option":"","explanation":""}]}.':
    'You are preparing Bihar Board Class 10 '+(medium==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' '+subject+', chapter '+chapter+'. Use only the attached textbook/source. Preserve meaning and textbook terminology. '+(type==='short_qa'?'Create concise 2-mark short questions and answers.':'Create detailed 5-mark long questions and structured answers.')+' Do not invent facts. Return JSON only: {"items":[{"question":"...","answer":"..."}]}.';
-  try{await navigator.clipboard.writeText(prompt);window.open('https://chatgpt.com/','_blank','noopener');toast('Prompt copied. Chapter source attach करके JSON response वापस paste करें।')}
-  catch(e){$('chapterMaterialJson').value=prompt;toast('Prompt को copy करके ChatGPT में इस्तेमाल करें।')}
+  window.open('https://chatgpt.com/','_blank','noopener');
+  try{await navigator.clipboard.writeText(prompt);toast('Prompt copied. Chapter source attach करके JSON response वापस paste करें।')}
+  catch(e){$('chapterMaterialJson').value=prompt;toast('Prompt modal में रखा है; उसे copy करके ChatGPT में इस्तेमाल करें।')}
  };
  $('saveChapterMaterial').onclick=async()=>{
   let parsed;try{parsed=JSON.parse($('chapterMaterialJson').value)}catch(e){return toast('JSON format सही नहीं है।')}
@@ -478,8 +479,9 @@ async function sendSourceToChatGPT(){
  const m=$('cMedium').value,sub=$('cSubject').value,ch=$('cChapter').value.trim();
  const prompt='Read the attached source and prepare a Bihar Board Class 10 '+(m==='urdu'?'Urdu Medium':'Non-Urdu Medium')+' quiz for '+sub+(ch?' chapter '+ch:'')+'. Preserve all original questions and all four options exactly. Do not invent or omit anything. Return JSON only: {"questions":[{"question_text":"","question_text_en":"","option_a":"","option_b":"","option_c":"","option_d":"","option_a_en":"","option_b_en":"","option_c_en":"","option_d_en":"","correct_option":"","explanation":""}]}. Fill correct_option with A/B/C/D only when the answer key is clearly present; otherwise leave it empty. Return all questions even when more than 100; the app will split them into quiz batches of at most 100. Language: '+$('cLanguage').value+'. Difficulty: '+$('cDifficulty').value+'.';
  try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[selectedFile]})){await navigator.share({title:'AI Quiz Master source questions',text:prompt,files:[selectedFile]});return}}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(prompt)}catch(e){}
- window.open('https://chatgpt.com/','_blank','noopener');toast('Prompt copied. ChatGPT में source attach करें और JSON response वापस paste करें।');
+ window.open('https://chatgpt.com/','_blank','noopener');
+ try{await navigator.clipboard.writeText(prompt);toast('Prompt copied. ChatGPT में source attach करें और JSON response वापस paste करें.')}
+ catch(e){toast('Prompt clipboard में copy नहीं हुआ। ChatGPT में यह instruction manually paste करें।')}
 }
 async function uploadSource(file,path){
  const r=await db.storage.from('quiz-pdfs').upload(path,file,{contentType:file.type,upsert:false});
