@@ -1716,7 +1716,7 @@ async function loadCategories(){
   if(error)throw error;
   allCategories=(data&&data.length?data:fallback).slice().sort((a,b)=>categoryOrder.indexOf(a.name)-categoryOrder.indexOf(b.name));
  }catch(error){console.warn('Using local category preview:',error);allCategories=fallback}
- $('categories').innerHTML=allCategories.map(c=>'<button class="cat" data-category="'+c.id+'"><b>'+safeText(c.name)+'</b><small>Explore</small></button>').join('');
+ $('categories').innerHTML='<button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button>'+allCategories.map(c=>'<button class="cat" data-category="'+c.id+'"><b>'+safeText(c.name)+'</b><small>Explore</small></button>').join('');
  $('pCategory').innerHTML='<option value="">Select category</option>'+allCategories.map(c=>'<option value="'+c.id+'">'+safeText(c.name)+'</option>').join('');
  allCategories.forEach(c=>{const p=DEMO_PREVIEW_PRODUCTS.find(x=>x.categoryName===c.name);if(p&&(!p.category_id||String(p.category_id).startsWith('preview-category-')))p.category_id=c.id});
  document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));
