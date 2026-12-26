@@ -192,7 +192,7 @@ document.addEventListener('change',event=>{
 },true);
 
 const shareUrl=code=>location.origin+location.pathname+'?quiz='+encodeURIComponent(code);
-let user=null,view='dashboard',medium='urdu',subject='Urdu',chapter='',difficulty='easy';
+let user=null,userRole=null,authMode='teacher',view='dashboard',medium='urdu',subject='Urdu',chapter='',difficulty='easy';
 let selectedFile=null,questions=[],quizMeta={},quizCache=[],attemptCache=[],timer=null;
 const subjectsFor=m=>m==='urdu'?['Urdu','Hindi','English','Mathematics','Science','Social Science','Sanskrit']:['Hindi','English','Mathematics','Science','Social Science','Sanskrit'];
 
@@ -285,11 +285,77 @@ picker.onchange=()=>{
  selectedFile=f;toast('Source file selected: '+f.name);
  if(view==='create')renderCreate();else if($('sourceLabel'))$('sourceLabel').textContent='Selected source: '+f.name;
 };
-function authPage(){
- $('app').innerHTML='<main class="auth-shell"><section class="auth-card"><div style="font-size:42px">🏆</div><h1>AI Quiz Master</h1><p>Bihar Board Class 10 · Teacher Login</p><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="teacher@email.com"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><div class="form-actions"><button class="btn" id="login">Login</button><button class="btn secondary" id="signup">Create Account</button></div><button class="btn secondary" id="forgot" style="width:100%;margin-top:10px">Forgot Password?</button><p class="small">विद्यार्थी published quiz link से बिना account के quiz दे सकते हैं।</p></section></main>';
- $('login').onclick=async()=>{const b=$('login');b.disabled=true;const r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});b.disabled=false;if(r.error)toast(r.error.message)};
- $('signup').onclick=async()=>{const b=$('signup');b.disabled=true;const r=await db.auth.signUp({email:$('email').value.trim(),password:$('password').value});b.disabled=false;toast(r.error?r.error.message:(r.data.session?'Account created':'Verification email sent. Please verify your email.'))};
- $('forgot').onclick=async()=>{const email=$('email').value.trim();if(!email){toast('पहले Email भरिए, फिर Forgot Password दबाइए।');$('email').focus();return}const b=$('forgot');b.disabled=true;const r=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://sharmasaja1191-cell.github.io/pdf-quiz-maker/'});b.disabled=false;toast(r.error?'Password reset email नहीं भेजा जा सका: '+r.error.message:'अगर इस email पर account मौजूद है, तो password reset link भेज दिया गया है। Inbox और Spam जाँचिए।')};
+function authPage(mode='teacher',notice=''){
+ authMode=mode;
+ const isTeacher=mode==='teacher';
+ $('app').innerHTML='<main class="auth-shell"><section class="auth-card"><div style="font-size:42px">🏆</div><h1>AI Quiz Master</h1><p>Bihar Board Class 10 · Secure Login</p><div class="form-actions" style="margin:14px 0"><button class="btn '+(isTeacher?'':'secondary')+'" id="teacherMode" type="button">👩‍🏫 Teacher Login</button><button class="btn '+(!isTeacher?'':'secondary')+'" id="studentMode" type="button">🎓 Student Login</button></div>'+(notice?'<p class="small" style="color:#b45309">'+esc(notice)+'</p>':'')+(isTeacher?'<p>Teacher Dashboard में प्रवेश करें।</p>':'<p>Student Dashboard · पढ़ाई, PDFs और Published Quizzes</p>')+(isTeacher?'':'<label>Student Name</label><input id="studentName" type="text" autocomplete="name" placeholder="अपना पूरा नाम">')+'<label>Email</label><input id="email" type="email" autocomplete="email" placeholder="'+(isTeacher?'teacher@email.com':'student@email.com')+'"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><div class="form-actions"><button class="btn" id="login">'+(isTeacher?'Teacher Login':'Student Login')+'</button>'+(isTeacher?'':'<button class="btn secondary" id="signup">Create Student Account</button>')+'</div><button class="btn secondary" id="forgot" style="width:100%;margin-top:10px">Forgot Password?</button><p class="small">'+(isTeacher?'Teacher accounts are approved separately.':'अपना student account बनाकर published study material और quizzes देखें।')+'</p></section></main>';
+ $('teacherMode').onclick=()=>authPage('teacher');
+ $('studentMode').onclick=()=>authPage('student');
+ $('login').onclick=async()=>{
+  const b=$('login');b.disabled=true;
+  const r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  b.disabled=false;
+  if(r.error){toast(r.error.message);return}
+  user=r.data.user;await routeSignedInUser(mode);
+ };
+ if($('signup'))$('signup').onclick=async()=>{
+  const name=$('studentName').value.trim(),email=$('email').value.trim(),password=$('password').value;
+  if(!name){toast('अपना नाम भरिए।');$('studentName').focus();return}
+  if(password.length<6){toast('Password कम से कम 6 अक्षर का होना चाहिए।');return}
+  const b=$('signup');b.disabled=true;
+  const r=await db.auth.signUp({email,password,options:{data:{full_name:name}}});
+  b.disabled=false;
+  if(r.error){toast(r.error.message);return}
+  if(r.data.session){user=r.data.user;await routeSignedInUser('student')}
+  else toast('Student account बन गया। Email verification के बाद Student Login करें।');
+ };
+ $('forgot').onclick=async()=>{
+  const email=$('email').value.trim();if(!email){toast('पहले Email भरिए, फिर Forgot Password दबाइए।');$('email').focus();return}
+  const b=$('forgot');b.disabled=true;
+  const r=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://sharmasaja1191-cell.github.io/pdf-quiz-maker/'});
+  b.disabled=false;
+  toast(r.error?'Password reset email नहीं भेजा जा सका: '+r.error.message:'अगर इस email पर account मौजूद है, तो password reset link भेज दिया गया है। Inbox और Spam जाँचिए।');
+ };
+}
+async function routeSignedInUser(expectedRole=null){
+ if(!user)return authPage();
+ const r=await db.from('app_user_roles').select('role').eq('user_id',user.id).maybeSingle();
+ if(r.error||!r.data){toast('Account role verify नहीं हो पाया। कृपया दोबारा login करें।');await db.auth.signOut();user=null;userRole=null;authPage();return}
+ userRole=r.data.role;
+ if(expectedRole&&userRole!==expectedRole){
+  await db.auth.signOut();user=null;userRole=null;
+  authPage(expectedRole,expectedRole==='teacher'?'यह Teacher account नहीं है। Student Login चुनें।':'यह Student account नहीं है। Teacher Login चुनें।');
+  return;
+ }
+ if(userRole==='teacher')shell();else studentShell();
+}
+function studentShell(){
+ $('app').innerHTML='<main class="student-wrap"><header class="chapter-student-head"><div class="small" style="color:#c7dcff">AI QUIZ MASTER · BIHAR BOARD CLASS 10</div><h1>🎓 Student Dashboard</h1><p>'+esc(user.user_metadata?.full_name||user.email||'Student')+' · Urdu & Non-Urdu Medium</p><button class="btn secondary" id="studentLogout">Logout</button></header><section id="studentDashboardContent" class="card">आपकी पढ़ाई की सामग्री लोड हो रही है…</section></main>';
+ $('studentLogout').onclick=async()=>{await db.auth.signOut();user=null;userRole=null;authPage()};
+ studentDashboardPage();
+}
+async function studentDashboardPage(){
+ const host=$('studentDashboardContent');if(!host)return;
+ const [m,q]=await Promise.all([
+  db.from('chapter_materials').select('id,medium,subject,chapter,material_type,title,file_path,file_name,created_at').eq('is_published',true).order('created_at',{ascending:false}),
+  db.from('published_quizzes').select('id,title,question_count,share_code,language,medium,subject,chapter,created_at').order('created_at',{ascending:false})
+ ]);
+ if(m.error||q.error){host.innerHTML='<p>Study material load नहीं हो पाया: '+esc((m.error||q.error).message)+'</p>';return}
+ const materials=m.data||[],quizzes=q.data||[];
+ const chapters=[...new Set([...materials.map(x=>x.medium+'|'+x.subject+'|'+x.chapter),...quizzes.filter(x=>x.chapter).map(x=>x.medium+'|'+x.subject+'|'+x.chapter)])];
+ host.innerHTML='<div class="form-actions"><label for="studentMedium">Medium</label><select id="studentMedium"><option value="urdu">Urdu Medium</option><option value="non_urdu">Non-Urdu Medium</option></select></div><h2>📚 Chapter Study Material</h2><div id="studentChapterList"></div><h2 style="margin-top:24px">📝 Published Quizzes</h2><div id="studentQuizList"></div>';
+ const draw=()=>{
+  const med=$('studentMedium').value;
+  const keys=chapters.filter(k=>k.startsWith(med+'|'));
+  $('studentChapterList').innerHTML=keys.length?keys.map(k=>{
+   const [medium,subject,chapter]=k.split('|');
+   const u=new URL(location.href);u.search='';u.searchParams.set('study','1');u.searchParams.set('medium',medium);u.searchParams.set('subject',subject);u.searchParams.set('chapter',chapter);
+   return '<article class="chapter-qa"><b>'+esc(subject)+' · '+esc(chapter)+'</b><p class="small">'+materials.filter(x=>x.medium===medium&&x.subject===subject&&x.chapter===chapter).length+' published material(s)</p><a class="btn secondary" href="'+esc(u.toString())+'">Open Chapter</a></article>';
+  }).join(''):'<p class="small">इस medium में अभी कोई published chapter material नहीं है।</p>';
+  const list=quizzes.filter(x=>x.medium===med);
+  $('studentQuizList').innerHTML=list.length?list.map(x=>'<article class="chapter-qa"><b>'+esc(x.title)+'</b><p class="small">'+esc(x.subject||'')+(x.chapter?' · '+esc(x.chapter):'')+' · '+(x.question_count||0)+' questions</p><a class="btn green" href="'+esc(shareUrl(x.share_code))+'">Start Quiz</a></article>').join(''):'<p class="small">इस medium में अभी कोई published quiz उपलब्ध नहीं है।</p>';
+ };
+ $('studentMedium').value='urdu';$('studentMedium').onchange=draw;draw();
 }
 function passwordRecoveryPage(){
  $('app').innerHTML='<main class="auth-shell"><section class="auth-card"><div style="font-size:42px">🏆</div><h1>Set New Password</h1><p>अपना नया password दो बार भरें।</p><label>New Password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="New password (कम से कम 6 अक्षर)"><label>Confirm New Password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm new password"><button class="btn" id="savePassword" style="width:100%;margin-top:14px">Update Password</button></section></main>';
@@ -805,8 +871,8 @@ const code=routeParams.get('quiz'),isStudy=routeParams.get('study')==='1';
 if(isStudy)studentChapterPage(routeParams);
 else if(code)studentPage(code);
 else{
- db.auth.getSession().then(r=>{user=r.data.session?r.data.session.user:null;if(user)shell();else authPage()});
- db.auth.onAuthStateChange((event,s)=>{user=s?s.user:null;if(event==='PASSWORD_RECOVERY'){passwordRecoveryPage();return}if(user&&!document.querySelector('.app')&&!document.querySelector('#savePassword'))shell();if(!user&&!code&&!isStudy&&!document.querySelector('.auth-shell'))authPage()});
+ db.auth.getSession().then(async r=>{user=r.data.session?r.data.session.user:null;if(user)await routeSignedInUser();else authPage()});
+ db.auth.onAuthStateChange((event,s)=>{user=s?s.user:null;if(event==='PASSWORD_RECOVERY'){passwordRecoveryPage();return}if(event==='SIGNED_IN'&&user)routeSignedInUser();if(event==='SIGNED_OUT'&&!code&&!isStudy){userRole=null;authPage()}});
 }
 })();
 </script>
