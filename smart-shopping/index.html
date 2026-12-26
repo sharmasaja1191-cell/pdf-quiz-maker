@@ -2564,7 +2564,7 @@ function openProduct(id){
  $('detailOverlay').classList.add('open');document.body.style.overflow='hidden';
  $('detailBuy').onclick=()=>buyProduct(p);$('detailAddToCart').onclick=()=>addToCart(p.id);
 }
-async function buyProduct(p){if(!p.affiliate_url){toast(p.previewOnly?'This is a preview product. Add a real retailer affiliate link in Admin first.':'Shopping link is not available yet.');return}const opened=window.open(p.affiliate_url,'_blank','noopener,noreferrer');if(!opened){toast('Your browser blocked the retailer tab. Allow pop-ups for BoloBuy and tap Buy again.');return}if(db){const {error}=await db.from('smart_shopping_clicks').insert({product_id:p.id,source_page:location.pathname,visitor_id:localStorage.getItem('ss_visitor')||null});if(error)console.warn('Click tracking failed:',error)}}
+async function buyProduct(p){if(!p.affiliate_url){toast(p.previewOnly?'This is a preview product. Add a real retailer affiliate link in Admin first.':'Shopping link is not available yet.');return}window.open(p.affiliate_url,'_blank','noopener,noreferrer');if(db){const {error}=await db.from('smart_shopping_clicks').insert({product_id:p.id,source_page:location.pathname,visitor_id:localStorage.getItem('ss_visitor')||null});if(error)console.warn('Click tracking failed:',error)}}
 
 $('closeDetail').addEventListener('click',()=>{$('detailOverlay').classList.remove('open');document.body.style.overflow=''});
 $('detailOverlay').addEventListener('click',e=>{if(e.target===$('detailOverlay')){$('detailOverlay').classList.remove('open');document.body.style.overflow=''}});
