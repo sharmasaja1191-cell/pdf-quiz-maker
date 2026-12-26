@@ -1922,6 +1922,51 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
     margin-right:auto!important;
   }
 }
+
+/* User correction: keep full horizontal width, reduce only banner height */
+#premiumHero{
+  width:100%!important;
+  max-width:100%!important;
+  height:clamp(210px, 21vw, 330px)!important;
+  aspect-ratio:auto!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  overflow:hidden!important;
+}
+#premiumHero picture{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+}
+#premiumHero picture img,
+#premiumHero .premiumHeroImage{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:fill!important;
+  object-position:center!important;
+}
+@media(max-width:620px){
+  #premiumHero{
+    width:100%!important;
+    max-width:100%!important;
+    height:clamp(150px, 43vw, 205px)!important;
+    aspect-ratio:auto!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    margin-bottom:10px!important;
+  }
+  #premiumHero picture img,
+  #premiumHero .premiumHeroImage{
+    object-fit:fill!important;
+  }
+}
+
 </style>
 </head>
 <body>
