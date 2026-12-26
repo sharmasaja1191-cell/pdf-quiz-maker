@@ -2264,6 +2264,7 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
 .collectionCallout{margin-top:12px;padding:12px;border-radius:10px;background:#fff8e7;color:#72500a;font-size:12px;line-height:1.5}
 .detailActions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
 .detailActions button{width:100%!important}
+.detailActions #detailAddToCart{background:#eef1f7!important;color:#354258!important}
 @media(max-width:620px){
  .collectionOverlay{padding:7px!important}
  .collectionPanel{max-height:calc(100vh - 14px)!important;border-radius:14px!important}
@@ -2459,6 +2460,7 @@ function showCollection(type){
   return;
  }
  if(type==='compare'){
+  body.innerHTML='';
   const products=compareIds.map(productForCollection).filter(Boolean);
   if(!products.length){body.innerHTML='<div class="collectionEmpty"><b>No products selected</b>Tap the ⇄ compare icon on product cards. You can compare up to four products.</div>';return}
   if(products.length<2){body.innerHTML='<div class="collectionCallout">Select at least one more product to see a side-by-side comparison.</div>'}
