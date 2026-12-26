@@ -1,4 +1,4 @@
-const CACHE='smart-shopping-v38';
+const CACHE='smart-shopping-v39';
 const FILES=['./','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
   self.skipWaiting();
