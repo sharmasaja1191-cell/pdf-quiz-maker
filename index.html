@@ -320,7 +320,7 @@ function authPage(mode='teacher',notice=''){
 async function routeSignedInUser(expectedRole=null){
  if(!user)return authPage();
  const r=await db.from('app_user_roles').select('role').eq('user_id',user.id).maybeSingle();
- if(r.error||!r.data){toast('Account role verify नहीं हो पाया। कृपया दोबारा login करें।');await db.auth.signOut();user=null;userRole=null;authPage();return}
+ if(r.error||!r.data){toast('Account role verify नहीं हो पाया। कृपया दोबारा login करें।');await db.auth.signOut();user=null;userRole=null;authPage(expectedRole||authMode);return}
  userRole=r.data.role;
  if(expectedRole&&userRole!==expectedRole){
   await db.auth.signOut();user=null;userRole=null;
@@ -331,7 +331,7 @@ async function routeSignedInUser(expectedRole=null){
 }
 function studentShell(){
  $('app').innerHTML='<main class="student-wrap"><header class="chapter-student-head"><div class="small" style="color:#c7dcff">AI QUIZ MASTER · BIHAR BOARD CLASS 10</div><h1>🎓 Student Dashboard</h1><p>'+esc(user.user_metadata?.full_name||user.email||'Student')+' · Urdu & Non-Urdu Medium</p><button class="btn secondary" id="studentLogout">Logout</button></header><section id="studentDashboardContent" class="card">आपकी पढ़ाई की सामग्री लोड हो रही है…</section></main>';
- $('studentLogout').onclick=async()=>{await db.auth.signOut();user=null;userRole=null;authPage()};
+ $('studentLogout').onclick=async()=>{await db.auth.signOut();user=null;userRole=null;authPage('student')};
  studentDashboardPage();
 }
 async function studentDashboardPage(){
