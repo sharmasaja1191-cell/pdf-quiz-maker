@@ -1863,6 +1863,31 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
  .promoBanner.premiumHero picture img{object-fit:fill!important}
 }
 
+
+/* Original HD desktop and mobile banner assets from the user's uploads */
+.promoBanner.premiumHero{
+ width:100%!important;height:auto!important;min-height:0!important;
+ aspect-ratio:3 / 1!important;overflow:hidden!important;
+}
+.promoBanner.premiumHero picture{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;
+}
+.promoBanner.premiumHero picture img{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ object-position:center!important;background:#fff000!important;
+}
+@media(max-width:620px){
+ .promoBanner.premiumHero{
+  width:100%!important;height:auto!important;min-height:0!important;
+  aspect-ratio:1536 / 871!important;overflow:hidden!important;
+ }
+ .promoBanner.premiumHero picture img{
+  object-fit:contain!important;background:#fff000!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -1887,7 +1912,7 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
   <button class="sideLink" data-nav="help"><span>?</span>Help Centre</button>
   <button class="sideLink" data-nav="account"><span>👤</span>My Account</button>
  </aside>
- <main class="mainContent"><div class="promoBanner premiumHero" id="premiumHero" role="button" tabindex="0" aria-label="Shop today’s best deals"><picture><source media="(max-width: 620px)" srcset="assets/bolobuy-exact-banner-mobile.webp"><img class="premiumHeroImage" src="assets/bolobuy-exact-banner-desktop.webp" alt="Today’s Best Deal — Up to 80% Off, Big Savings, Limited Time, Shop Now"></picture></div>
+ <main class="mainContent"><div class="promoBanner premiumHero" id="premiumHero" role="button" tabindex="0" aria-label="Shop today’s best deals"><picture><source media="(max-width: 620px)" srcset="assets/bolobuy-hd-mobile.webp"><img class="premiumHeroImage" src="assets/bolobuy-hd-desktop.webp" alt="Today’s Best Deal — Up to 80% Off, Big Savings, Limited Time, Shop Now"></picture></div>
   <main class="wrap">
    <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
    <div class="categories" id="categories"><button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button></div>
