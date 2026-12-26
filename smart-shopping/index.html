@@ -2528,14 +2528,14 @@ async function loadProducts(){
 }
 function renderTrending(){
  $('trendingList').classList.toggle('isPreview',isPreviewData);
- const items=(isPreviewData?allProducts.filter(p=>p.previewRank).sort((a,b)=>a.previewRank-b.previewRank):allProducts.filter(p=>p.is_active!==false).sort((a,b)=>(Number(b.is_featured)-Number(a.is_featured))||((b.click_count||0)-(a.click_count||0))).slice(0,3));
+ const items=(isPreviewData?allProducts.filter(p=>p.previewRank).sort((a,b)=>a.previewRank-b.previewRank):allProducts.filter(p=>p.is_active!==false&&p.is_featured===true).slice(0,3));
  $('trendingList').innerHTML=items.length?items.map((p,i)=>'<button class="trendRow" type="button" data-trend="'+p.id+'"><b class="trendRank">#'+(p.previewRank||i+1)+'</b><span class="trendThumb">'+(p.image_url?'<img src="'+safeText(p.image_url)+'" alt="">':'🛍️')+'</span><span class="trendInfo"><strong>'+safeText(productName(p))+'</strong><b>'+money(p.price)+' '+(p.original_price?'<del>'+money(p.original_price)+'</del>':'')+'</b><small>⭐ '+safeText(p.trendingRating||p.rating||'4.5')+' ('+safeText(p.trendingReviews||p.review_count||'Popular')+')</small></span></button>').join(''):'<div class="trendEmpty">Trending products will appear here as listings are added.</div>';
  document.querySelectorAll('[data-trend]').forEach(b=>b.addEventListener('click',()=>openProduct(b.dataset.trend)));
 }
 function renderProducts(){
  updateCollectionBadges();
  const q=$('search').value.trim().toLowerCase();
- let items=allProducts.filter(p=>!p.previewTrendingOnly&&(activePlatform==='all'||(activePlatform==='trending'?p.is_featured===true:p.platform===activePlatform))&&(activeCategory==='all'||p.category_id===activeCategory)&&(!q||(productName(p)+' '+(p.description||'')+' '+p.platform).toLowerCase().includes(q)));
+ let items=allProducts.filter(p=>!p.previewTrendingOnly&&(activePlatform==='all'||(activePlatform==='trending'?p.is_featured===true:p.platform===activePlatform))&&(activeCategory==='all'||p.category_id===activeCategory)&&(!q||(productName(p)+' '+(p.description||'')+' '+p.platform+' '+(allCategories.find(c=>String(c.id)===String(p.category_id))?.name||p.categoryName||'')).toLowerCase().includes(q)));
  const sort=$('sort').value;if(sort==='low')items.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort==='high')items.sort((a,b)=>(b.price??-1)-(a.price??-1));
  $('productCount').textContent=items.length+' product'+(items.length===1?'':'s');
  $('productsTitle').textContent=q?T('searchResults'):T('productsTitle');renderTrending();
