@@ -379,7 +379,7 @@ function materialPreviewHtml(row){
 function chapterMaterialCard(type,rows){
  const meta=chapterMaterialTypes[type],items=rows.filter(x=>x.material_type===type);
  const body=items.length?items.map(x=>'<article class="material-item"><div class="material-item-top"><div><div class="material-item-title">'+esc(x.title)+'</div><div class="small">'+dateLabel(x.created_at)+'</div></div><span class="'+(x.is_published?'status-published':'status-draft')+'">'+(x.is_published?'PUBLISHED':'DRAFT')+'</span></div><div class="material-actions"><button class="btn secondary" data-open-material="'+x.id+'">Open</button><button class="btn secondary" data-publish-material="'+x.id+'" data-next="'+(!x.is_published)+'">'+(x.is_published?'Unpublish':'Publish')+'</button><button class="btn red" data-delete-material="'+x.id+'">Delete</button></div></article>').join(''):'<div class="empty">अभी कोई सामग्री नहीं जोड़ी गई है।</div>';
- return '<section class="chapter-section"><header class="chapter-section-head"><strong>'+meta.icon+' '+meta.label+'</strong><button class="view-all" data-add-material="'+type+'">+ Add</button></header><div class="chapter-section-body"><p class="small">'+meta.description+' · '+items.length+' item(s)</p>'+body+'</div></section>';
+ return '<section class="chapter-section"><header class="chapter-section-head"><strong>'+meta.icon+' '+meta.label+'</strong><div class="form-actions" style="margin:0"><button class="view-all" data-upload-chapter-pdf="'+type+'">↑ Upload PDF</button><button class="view-all" data-add-material="'+type+'">+ Add</button></div></header><div class="chapter-section-body"><p class="small">'+meta.description+' · '+items.length+' item(s)</p>'+body+'</div></section>';
 }
 async function chapterHubPage(){
  if(!chapter){toast('पहले Dashboard में subject और chapter चुनें।');return navigate('dashboard')}
@@ -400,11 +400,29 @@ async function chapterHubPage(){
  $('shareChapter').onclick=()=>copyText(chapterPublicUrl());
  $('chapterCreateQuiz').onclick=()=>createQuizForChapter();$('newChapterQuiz').onclick=()=>createQuizForChapter();
  document.querySelectorAll('[data-add-material]').forEach(b=>b.onclick=()=>addChapterMaterial(b.dataset.addMaterial));
+ document.querySelectorAll('[data-upload-chapter-pdf]').forEach(b=>b.onclick=()=>uploadChapterPdf(b.dataset.uploadChapterPdf));
  document.querySelectorAll('[data-open-material]').forEach(b=>b.onclick=()=>openChapterMaterial(b.dataset.openMaterial));
  document.querySelectorAll('[data-publish-material]').forEach(b=>b.onclick=()=>toggleChapterMaterial(b.dataset.publishMaterial,b.dataset.next==='true'));
  document.querySelectorAll('[data-delete-material]').forEach(b=>b.onclick=()=>deleteChapterMaterial(b.dataset.deleteMaterial));
  document.querySelectorAll('[data-share-quiz]').forEach(b=>b.onclick=()=>copyText(shareUrl(b.dataset.shareQuiz)));
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewQuiz(b.dataset.view));
+}
+async function uploadChapterPdf(type){
+ if(!chapter||!chapter.trim())return toast('Chapter चुनना जरूरी है।');
+ const input=document.createElement('input');input.type='file';input.accept='.pdf,application/pdf';input.style.display='none';document.body.appendChild(input);
+ input.onchange=async()=>{
+  const file=input.files&&input.files[0];input.remove();if(!file)return;
+  if(file.type!=='application/pdf'&&!/\\.pdf$/i.test(file.name))return toast('कृपया PDF file चुनें।');
+  if(file.size>30*1024*1024)return toast('PDF 30 MB से बड़ी है।');
+  const path=user.id+'/chapter-materials/'+Date.now()+'_'+file.name.replace(/[^A-Za-z0-9._-]/g,'_');
+  const upload=await db.storage.from('quiz-pdfs').upload(path,file,{contentType:'application/pdf',upsert:false});
+  if(upload.error)return toast('PDF upload error: '+upload.error.message);
+  const meta=chapterMaterialTypes[type];
+  const saved=await db.from('chapter_materials').insert({teacher_id:user.id,board:'Bihar Board',class_level:10,medium,subject,chapter,material_type:type,title:file.name,content:{},file_path:path,file_name:file.name,file_size_bytes:file.size,is_published:false});
+  if(saved.error){await db.storage.from('quiz-pdfs').remove([path]);return toast('PDF record save error: '+saved.error.message)}
+  toast(file.name+' '+meta.label+' में draft के रूप में save हो गई। Publish करने पर students इसे देख सकेंगे।');chapterHubPage();
+ };
+ input.click();
 }
 function createQuizForChapter(){questions=[];quizMeta={medium,subject,chapter,difficulty};navigate('create')}
 function addChapterMaterial(type){
