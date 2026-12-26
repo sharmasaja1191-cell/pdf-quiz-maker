@@ -512,18 +512,33 @@ async function studentChapterPage(params){
  if(m.error)return $('publicChapterContent').textContent='Chapter content unavailable: '+m.error.message;
  if(q.error)return $('publicChapterContent').textContent='Quiz list unavailable: '+q.error.message;
  const rows=m.data||[],quizzes=q.data||[];
- const section=(title,icon,items,contentFn)=>'<section class="chapter-student-section"><h2>'+icon+' '+title+'</h2>'+(items.length?items.map(contentFn).join(''):'<p class="small">अभी कोई प्रकाशित सामग्री उपलब्ध नहीं है।</p>')+'</section>';
+ const section=(title,icon,type,contentFn,pdfLabel)=> {
+  const items=rows.filter(x=>x.material_type===type);
+  return '<section class="chapter-student-section"><h2>'+icon+' '+title+'</h2>'+(items.length?items.map(x=>{
+   const pdf=x.file_path?'<div class="form-actions"><button class="btn secondary" data-public-pdf="'+esc(x.id)+'">'+pdfLabel+'</button></div>':'';
+   const body=contentFn?contentFn(x):'';
+   return '<article class="chapter-qa"><b>'+esc(x.title||title)+'</b>'+pdf+body+'</article>';
+  }).join(''):'<p class="small">अभी कोई प्रकाशित सामग्री उपलब्ध नहीं है।</p>')+'</section>';
+ };
+ const qa=x=>(x.content&&Array.isArray(x.content.items)?x.content.items:[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join('');
+ const objective=x=>(x.content&&Array.isArray(x.content.questions)?x.content.questions:[]).map((a,i)=>'<details class="chapter-objective"><summary>Q'+(i+1)+'. '+esc(a.question)+'</summary>'+['A','B','C','D'].map(k=>'<p>'+k+'. '+esc(a.options&&a.options[k]||'')+'</p>').join('')+'<p class="small">Answer: '+esc(a.correct_option||'Not provided')+(a.explanation?' · '+esc(a.explanation):'')+'</p></details>').join('');
  $('publicChapterContent').innerHTML=
- section('Complete Chapter / Full Story PDF','📖',rows.filter(x=>x.material_type==='chapter_story_pdf'),x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><button class="btn secondary" data-public-pdf="'+x.id+'">Open Chapter PDF</button></div>')+
- section('Chapter Notes','📕',rows.filter(x=>x.material_type==='pdf_notes'),x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><button class="btn secondary" data-public-pdf="'+x.id+'">Open Notes PDF</button></div>')+
- section('Important Short Questions','✍️',rows.filter(x=>x.material_type==='short_qa'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
- section('Important Long Questions','📚',rows.filter(x=>x.material_type==='long_qa'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
- section('Exercise Solutions','📝',rows.filter(x=>x.material_type==='exercise_solutions'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>Q'+(i+1)+'. '+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
- section('Objective Questions','❔',rows.filter(x=>x.material_type==='objective_questions'),x=>(x.content.questions||[]).map((a,i)=>'<details class="chapter-objective"><summary>Q'+(i+1)+'. '+esc(a.question)+'</summary>'+['A','B','C','D'].map(k=>'<p>'+k+'. '+esc(a.options[k])+'</p>').join('')+'<p class="small">Answer: '+esc(a.correct_option||'Not provided')+(a.explanation?' · '+esc(a.explanation):'')+'</p></details>').join(''))+
- section('Previous Year Question Papers','📄',rows.filter(x=>x.material_type==='previous_year_papers'),x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><button class="btn secondary" data-public-pdf="'+x.id+'">Open Question Paper PDF</button></div>')+
- section('Previous Year Paper Solutions','🧾',rows.filter(x=>x.material_type==='previous_year_solutions'),x=>(x.content.items||[]).map((a,i)=>'<div class="chapter-qa"><b>'+esc(a.question)+'</b><p>'+esc(a.answer)+'</p></div>').join(''))+
+ section('Complete Chapter / Full Story PDF','📖','chapter_story_pdf',null,'Open Chapter PDF')+
+ section('Chapter Notes','📕','pdf_notes',null,'Open Notes PDF')+
+ section('Exercise Solutions','📝','exercise_solutions',qa,'Open Exercise PDF')+
+ section('Important Short Questions','✍️','short_qa',qa,'Open Short Questions PDF')+
+ section('Important Long Questions','📚','long_qa',qa,'Open Long Questions PDF')+
+ section('Objective Questions','❔','objective_questions',objective,'Open Objective PDF')+
+ section('Previous Year Question Papers','📄','previous_year_papers',null,'Open Question Paper PDF')+
+ section('Previous Year Paper Solutions','🧾','previous_year_solutions',qa,'Open Solutions PDF')+
  '<section class="chapter-student-section"><h2>📝 Quiz</h2>'+(quizzes.length?quizzes.map(x=>'<div class="chapter-qa"><b>'+esc(x.title)+'</b><p>'+x.question_count+' questions</p><a class="btn green" href="'+esc(shareUrl(x.share_code))+'">Start Quiz</a></div>').join(''):'<p class="small">अभी कोई published quiz उपलब्ध नहीं है।</p>')+'</section>';
- document.querySelectorAll('[data-public-pdf]').forEach(b=>b.onclick=async()=>{const row=rows.find(x=>x.id===b.dataset.publicPdf);if(!row)return;const signed=await db.storage.from('quiz-pdfs').createSignedUrl(row.file_path,3600);if(signed.error)return toast('PDF open error: '+signed.error.message);window.open(signed.data.signedUrl,'_blank','noopener')});
+ document.querySelectorAll('[data-public-pdf]').forEach(b=>b.onclick=async()=>{
+  const row=rows.find(x=>x.id===b.dataset.publicPdf);if(!row||!row.file_path)return toast('इस सामग्री की PDF उपलब्ध नहीं है।');
+  const win=window.open('about:blank','_blank');if(!win)return toast('PDF खोलने के लिए browser pop-up allow करें।');
+  const signed=await db.storage.from('quiz-pdfs').createSignedUrl(row.file_path,3600);
+  if(signed.error){win.close();return toast('PDF open error: '+signed.error.message)}
+  win.location.href=signed.data.signedUrl;
+ });
 }
 function blankQuestion(){return {question_text:'',question_text_en:'',option_a:'',option_b:'',option_c:'',option_d:'',option_a_en:'',option_b_en:'',option_c_en:'',option_d_en:'',correct_option:'',explanation:''}}
 async function getQuizzes(){
