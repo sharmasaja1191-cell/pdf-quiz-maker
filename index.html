@@ -872,7 +872,7 @@ if(isStudy)studentChapterPage(routeParams);
 else if(code)studentPage(code);
 else{
  db.auth.getSession().then(async r=>{user=r.data.session?r.data.session.user:null;if(user)await routeSignedInUser();else authPage()});
- db.auth.onAuthStateChange((event,s)=>{user=s?s.user:null;if(event==='PASSWORD_RECOVERY'){passwordRecoveryPage();return}if(event==='SIGNED_IN'&&user)routeSignedInUser();if(event==='SIGNED_OUT'&&!code&&!isStudy){userRole=null;authPage()}});
+ db.auth.onAuthStateChange((event,s)=>{user=s?s.user:null;if(event==='PASSWORD_RECOVERY'){passwordRecoveryPage();return}if(event==='SIGNED_IN'&&user)routeSignedInUser();if(event==='SIGNED_OUT'&&!code&&!isStudy){userRole=null;authPage(authMode)}});
 }
 })();
 </script>
