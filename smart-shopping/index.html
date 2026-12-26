@@ -1967,6 +1967,114 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
   }
 }
 
+
+/* BoloBuy single-viewport dashboard layout */
+.top{padding:6px 14px!important}.bar{min-height:54px!important;gap:12px!important}
+.brandLogo{width:44px!important;height:44px!important;max-width:44px!important;object-fit:contain!important}
+.brandWordmark{font-size:28px!important;line-height:1!important}.brandWordmark small{font-size:10px!important;margin-top:3px!important}
+.top .searchbox{height:40px!important;min-height:40px!important}.top .searchbox input{padding:7px 12px!important;font-size:14px!important}
+.top .searchbox button{font-size:12px!important;padding:0 12px!important}.barRight{gap:5px!important}
+.barRight .pill{padding:7px 9px!important;font-size:12px!important}
+.appShell{padding:7px 12px 8px!important;grid-template-columns:170px minmax(0,1fr)!important;gap:11px!important}
+.sidebar{min-height:0!important;height:auto!important;padding:7px!important;gap:3px!important}
+.sideLink{min-height:36px!important;padding:7px 9px!important;font-size:12px!important;gap:8px!important}
+.sideLink span{font-size:16px!important;width:20px!important}
+.mainContent .sectionHead{margin:5px 0 4px!important;align-items:center!important}
+.mainContent .sectionHead h2{font-size:15px!important;line-height:1.1!important}.mainContent .sectionHead p{display:none!important}
+#premiumHero{width:100%!important;height:clamp(122px,12vw,174px)!important;min-height:0!important;aspect-ratio:auto!important;margin:0 0 7px!important;border-radius:12px!important;overflow:hidden!important}
+#premiumHero picture,#premiumHero picture img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important}
+#premiumHero picture img,#premiumHero .premiumHeroImage{object-fit:fill!important;object-position:center!important;max-width:none!important}
+.categories{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:6px!important;padding:1px 0 4px!important;margin:0!important}
+.cat{height:56px!important;min-height:56px!important;padding:4px 3px!important;border-radius:10px!important;gap:2px!important}
+.cat:before{font-size:19px!important;line-height:1!important}.cat b{font-size:10px!important;line-height:1.05!important;overflow-wrap:anywhere!important}
+.platforms{display:flex!important;gap:6px!important;flex-wrap:nowrap!important;overflow-x:auto!important;margin:3px 0 5px!important;padding:1px 0 3px!important}
+.platforms [data-platform],.platforms .seeAllStores{height:32px!important;min-height:32px!important;padding:5px 12px!important;font-size:11px!important;flex:0 0 auto!important}
+.shopGrid{display:grid!important;grid-template-columns:minmax(0,1fr) 260px!important;gap:8px!important;align-items:start!important}
+.productColumn{min-width:0!important}
+#products{display:flex!important;flex-flow:row nowrap!important;gap:8px!important;width:100%!important;height:190px!important;max-height:190px!important;overflow-x:auto!important;overflow-y:hidden!important;align-content:stretch!important;padding:0 0 3px!important;scroll-snap-type:x proximity!important;scrollbar-width:thin!important}
+.product{flex:0 0 calc((100% - 24px)/4)!important;width:auto!important;height:182px!important;min-height:182px!important;max-height:182px!important;border-radius:11px!important;scroll-snap-align:start!important}
+.photo{height:78px!important;min-height:78px!important;flex:0 0 78px!important}.photo img{padding:4px!important}
+.pbody{padding:5px 7px!important}.pbody h3{font-size:11px!important;line-height:1.12!important;min-height:25px!important;margin:1px 0 3px!important}
+.prices{gap:5px!important}.price{font-size:15px!important}.old{font-size:9px!important}
+.deal{top:5px!important;right:5px!important;padding:3px 5px!important;font-size:9px!important}
+.previewMeta{font-size:9px!important;margin-top:1px!important}
+.cardActions{gap:4px!important;padding-top:4px!important}.cardActions button{height:27px!important;min-height:27px!important;font-size:10px!important;padding:3px 2px!important;border-radius:7px!important}
+.empty{flex:0 0 100%!important;height:100%!important;padding:20px!important}
+.productColumn .trustStrip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;height:43px!important;min-height:43px!important;margin:5px 0 0!important;padding:5px 7px!important;gap:4px!important}
+.trustItem{gap:4px!important;font-size:9px!important;line-height:1.05!important}.trustItem b{font-size:18px!important}
+.trendingRail{min-width:0!important;border-radius:11px!important}
+.trendHead{min-height:34px!important;padding:5px 8px!important;font-size:12px!important}
+.trendHead button{font-size:10px!important;padding:4px 8px!important}
+.trendRow{min-height:46px!important;padding:4px 6px!important;gap:5px!important}
+.trendRank{font-size:10px!important;padding:3px 5px!important}
+.trendThumb{width:38px!important;height:36px!important;flex:0 0 38px!important}
+.trendInfo{gap:1px!important}.trendInfo b{font-size:10px!important;line-height:1.05!important}.trendInfo small{font-size:9px!important}
+.trendOffer{min-height:35px!important;margin:4px!important;padding:5px 7px!important;border-radius:9px!important}
+.trendOffer b{font-size:11px!important}.trendOffer button{font-size:9px!important;padding:5px 7px!important}
+.note,.footer{display:none!important}
+@media(max-width:1150px){
+ .top{padding:6px 11px!important}.appShell{display:block!important;padding:7px 10px 8px!important}
+ .sidebar{display:none!important}#premiumHero{height:clamp(112px,13vw,150px)!important}
+ .categories{grid-template-columns:repeat(5,minmax(0,1fr))!important}.cat{height:52px!important;min-height:52px!important}
+ .shopGrid{grid-template-columns:minmax(0,1fr) 240px!important}
+ #products{height:184px!important;max-height:184px!important}
+ .product{flex-basis:calc((100% - 24px)/4)!important;height:176px!important;min-height:176px!important}
+ .photo{height:73px!important;flex-basis:73px!important}
+}
+@media(max-width:820px){
+ .shopGrid{grid-template-columns:1fr!important;gap:7px!important}
+ .trendingRail{display:block!important}
+ .trendingRail #trendingList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;padding:5px!important}
+ .trendingRail .trendRow{min-width:0!important}
+}
+@media(max-width:620px){
+ .top{padding:6px 9px!important}.bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:5px!important;min-height:44px!important}
+ .brand{gap:5px!important}.brand .brandLogo{width:38px!important;height:38px!important;max-width:38px!important;flex-basis:38px!important}
+ .brandWordmark{font-size:23px!important;letter-spacing:-.8px!important}.brandWordmark small{font-size:8px!important;margin-top:2px!important}
+ .barRight{gap:3px!important}.barRight .languageStatic,.barRight .locationPill,.barRight #headerWishlist,.barRight .accountPill{display:none!important}
+ .barRight .cartPill{display:inline-flex!important;width:36px!important;height:36px!important;min-height:36px!important;padding:4px!important;align-items:center!important;justify-content:center!important}
+ .barRight #adminToggle{font-size:10px!important;padding:6px 8px!important}
+ .top .searchbox{grid-column:1/-1!important;grid-row:2!important;height:36px!important;min-height:36px!important;margin:0!important;padding:1px 3px!important}
+ .top .searchbox input{height:32px!important;min-height:32px!important;font-size:12px!important;padding:0 9px!important}
+ .top .searchbox button{height:32px!important;min-height:32px!important;font-size:10px!important;padding:0 8px!important}
+ .top .searchbox #voiceSearch{font-size:10px!important}
+ .appShell{padding:6px 8px 70px!important}
+ #premiumHero{height:clamp(98px,29vw,122px)!important;margin:0 0 5px!important;border-radius:9px!important}
+ .mainContent .sectionHead{margin:3px 0 3px!important}.mainContent .sectionHead h2{font-size:13px!important}
+ .categories{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;padding:0 0 4px!important}
+ .cat{height:47px!important;min-height:47px!important;padding:3px 2px!important;border-radius:8px!important}
+ .cat:before{font-size:17px!important}.cat b{font-size:8.5px!important;line-height:1!important}
+ .wrap>.sectionHead:nth-child(3){display:none!important}
+ .platforms{gap:5px!important;margin:1px 0 4px!important;padding:0 0 2px!important}
+ .platforms [data-platform],.platforms .seeAllStores{height:29px!important;min-height:29px!important;padding:4px 9px!important;font-size:10px!important}
+ .wrap>.sectionHead:nth-child(5){margin:2px 0 3px!important}.wrap>.sectionHead:nth-child(5) h2{font-size:13px!important}
+ #sort{height:27px!important;min-height:27px!important;padding:3px 7px!important;font-size:9px!important}
+ .shopGrid{grid-template-columns:1fr!important;gap:5px!important}
+ #products{height:157px!important;max-height:157px!important;gap:6px!important;padding:0 0 2px!important}
+ .product{flex:0 0 calc((100% - 6px)/2)!important;height:151px!important;min-height:151px!important;max-height:151px!important;border-radius:9px!important}
+ .photo{height:65px!important;min-height:65px!important;flex-basis:65px!important}
+ .pbody{padding:4px 5px!important}.pbody h3{font-size:9.5px!important;line-height:1.05!important;min-height:20px!important;margin:1px 0 2px!important}
+ .price{font-size:12px!important}.old{font-size:8px!important}.deal{font-size:8px!important;top:3px!important;right:3px!important;padding:2px 4px!important}
+ .previewMeta{font-size:8px!important}.cardActions{gap:3px!important;padding-top:3px!important}
+ .cardActions button{height:23px!important;min-height:23px!important;font-size:8.5px!important;padding:2px 1px!important}
+ .productColumn .trustStrip{height:35px!important;min-height:35px!important;margin:3px 0 0!important;padding:4px!important;gap:2px!important}
+ .trustItem{font-size:7px!important;line-height:1!important;gap:2px!important}.trustItem b{font-size:14px!important}
+ .trendingRail{border-radius:9px!important}.trendHead{min-height:29px!important;padding:4px 7px!important;font-size:10px!important}
+ .trendHead button{font-size:8px!important;padding:3px 6px!important}
+ .trendingRail #trendingList{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px!important;padding:3px!important}
+ .trendingRail .trendRow{display:grid!important;grid-template-columns:15px 32px!important;grid-template-rows:32px auto!important;justify-content:center!important;align-content:start!important;gap:2px!important;min-height:58px!important;padding:3px 2px!important;border:1px solid #edf0f5!important;border-radius:7px!important}
+ .trendingRail .trendRank{font-size:8px!important;padding:2px 3px!important;align-self:center!important}
+ .trendingRail .trendThumb{width:32px!important;height:31px!important;min-width:32px!important;flex-basis:32px!important}
+ .trendingRail .trendInfo{grid-column:1/-1!important;text-align:center!important;gap:1px!important}
+ .trendingRail .trendInfo b{font-size:8px!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .trendingRail .trendInfo small{display:none!important}
+ .trendOffer{min-height:30px!important;margin:3px!important;padding:4px 6px!important}
+ .trendOffer b{font-size:9px!important}.trendOffer button{font-size:8px!important;padding:4px 6px!important}
+ .mobileNav{height:55px!important;padding:3px 2px calc(3px + env(safe-area-inset-bottom))!important}
+ .mobileNav button{font-size:9px!important}.mobileNav button span{font-size:17px!important}
+ .note,.footer{display:none!important}
+}
+
 </style>
 </head>
 <body>
