@@ -2219,6 +2219,65 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
  .note,.footer{display:none!important}
 }
 
+
+/* Functional shopping lists, comparison and order guidance — separate from dashboard layout */
+.photoTools{position:absolute!important;top:7px!important;left:7px!important;right:7px!important;display:flex!important;justify-content:flex-end!important;gap:5px!important;z-index:3!important}
+.photoTools button{width:29px!important;height:29px!important;min-width:29px!important;padding:0!important;border:1px solid #dce3ee!important;border-radius:50%!important;background:#fff!important;color:#14284b!important;box-shadow:0 2px 7px #14284b20!important;font-size:15px!important;font-weight:900!important;line-height:1!important}
+.photoTools button.isActive{background:#fff0f2!important;border-color:#ffb8c3!important;color:#df2345!important}
+.previewBadge{position:absolute!important;left:7px!important;bottom:7px!important;z-index:2!important;background:#fff4d5!important;color:#794b00!important;border:1px solid #f0d38b!important;border-radius:6px!important;padding:4px 6px!important;font-size:8px!important;letter-spacing:.45px!important;font-weight:950!important}
+.collectionOverlay{display:none;position:fixed;inset:0;z-index:100;background:#07172dcc;padding:20px;overflow:auto;align-items:flex-start;justify-content:center}
+.collectionOverlay.open{display:flex!important}
+.collectionPanel{width:min(920px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 18px 70px #07172d55}
+.collectionHead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;background:#fff;border-bottom:1px solid #e6eaf1}
+.collectionHead h2{margin:0;color:#10285b;font-size:21px}
+.collectionHead p{margin:4px 0 0;color:#667085;font-size:12px;line-height:1.45}
+.collectionHead>button{width:38px;height:38px;border:0;border-radius:50%;background:#eef2f8;color:#10285b;font-size:25px;line-height:1}
+.collectionBody{padding:15px 18px 20px}
+.collectionEmpty{padding:30px 14px;text-align:center;border:1px dashed #cad3e2;border-radius:13px;color:#687386;line-height:1.5}
+.collectionEmpty b{display:block;margin-bottom:5px;color:#162747;font-size:16px}
+.collectionList{display:grid;gap:10px}
+.collectionItem{display:grid;grid-template-columns:82px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px;border:1px solid #e4e9f1;border-radius:13px;background:#fff}
+.collectionItem>img{width:82px;height:76px;object-fit:contain;background:#f6f8fb;border-radius:9px}
+.collectionItem h3{margin:0 0 4px;color:#172b4d;font-size:14px;line-height:1.3}
+.collectionItem p{margin:2px 0;color:#687386;font-size:11px;line-height:1.35}
+.collectionItem .collectionPrice{color:#0757b8;font-weight:900;font-size:14px}
+.collectionActions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.collectionActions button,.collectionActions a{border:0;border-radius:8px;padding:8px 10px;background:#edf2fb;color:#18345f;font-size:11px;font-weight:850;text-decoration:none;white-space:nowrap}
+.collectionActions .primaryAction{background:#0757df;color:#fff}
+.collectionActions .removeAction{background:#fff0f1;color:#b42338}
+.collectionActions button:disabled{opacity:.5;cursor:not-allowed}
+.collectionFoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#667085;font-size:11px}
+.collectionFoot button{border:0;background:transparent;color:#bd243c;font-weight:800}
+.compareTableWrap{overflow-x:auto;border:1px solid #e4e9f1;border-radius:12px}
+.compareTable{width:100%;border-collapse:collapse;min-width:560px}
+.compareTable th,.compareTable td{padding:11px;border-bottom:1px solid #e8edf3;text-align:left;vertical-align:top;font-size:12px}
+.compareTable th{background:#f6f8fc;color:#12284e}
+.compareTable th:first-child,.compareTable td:first-child{width:120px;font-weight:850;color:#5d687c}
+.compareMini{display:flex;align-items:center;gap:7px}
+.compareMini img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:7px}
+.compareMini button{display:block;margin-top:5px;border:0;background:#fff0f1;color:#b42338;border-radius:6px;padding:4px 6px;font-size:10px}
+.infoTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.infoTile{padding:14px;border:1px solid #e4e9f1;border-radius:12px;background:#fafbfe}
+.infoTile h3{margin:0 0 7px;color:#10285b;font-size:14px}
+.infoTile p{margin:0;color:#647084;font-size:12px;line-height:1.5}
+.infoTile a{display:inline-block;margin-top:10px;color:#0757df;font-size:12px;font-weight:850}
+.collectionCallout{margin-top:12px;padding:12px;border-radius:10px;background:#fff8e7;color:#72500a;font-size:12px;line-height:1.5}
+.detailActions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+.detailActions button{width:100%!important}
+@media(max-width:620px){
+ .collectionOverlay{padding:7px!important}
+ .collectionPanel{max-height:calc(100vh - 14px)!important;border-radius:14px!important}
+ .collectionHead{padding:12px!important}.collectionHead h2{font-size:18px!important}
+ .collectionBody{padding:10px!important}
+ .collectionItem{grid-template-columns:66px minmax(0,1fr)!important;gap:8px!important;padding:8px!important}
+ .collectionItem>img{width:66px!important;height:64px!important}
+ .collectionItem h3{font-size:12px!important}
+ .collectionActions{grid-column:1/-1!important;justify-content:flex-start!important}
+ .collectionActions button,.collectionActions a{padding:7px 8px!important;font-size:10px!important}
+ .infoTiles{grid-template-columns:1fr!important}
+ .detailActions{grid-template-columns:1fr 1fr!important}
+}
+
 </style>
 </head>
 <body>
@@ -2226,7 +2285,7 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
  <div class="bar">
   <div class="brand"><button id="mobileMenuToggle" type="button" aria-label="Open navigation">☰</button><img class="brandLogo" src="assets/bolobuy-logo.svg" alt="BoloBuy shopping bag icon"><span class="brandWordmark">Bolo<span>Buy</span><small>Shop smart. Save more.</small></span></div>
   <div class="searchbox"><input id="search" placeholder="What are you looking for?"><button id="searchBtn">Search</button><button id="voiceSearch" type="button" aria-label="Voice search">🎙️ Voice Search</button></div>
-  <div class="barRight"><button class="pill locationPill">📍 Delhi</button><span class="pill languageStatic" aria-label="Interface language">English</span><button class="pill accountPill" id="accountAdminToggle" aria-label="Account and admin">👤</button><button class="pill accountPill" id="headerWishlist" type="button" aria-label="Wishlist">♥</button><button class="pill accountPill cartPill" id="headerCart" type="button" aria-label="Cart">🛒<span class="cartCount">2</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
+  <div class="barRight"><button class="pill locationPill">📍 Delhi</button><span class="pill languageStatic" aria-label="Interface language">English</span><button class="pill accountPill" id="accountAdminToggle" aria-label="Account and admin">👤</button><button class="pill accountPill" id="headerWishlist" type="button" aria-label="Wishlist">♥ <span class="wishlistCount">0</span></button><button class="pill accountPill cartPill" id="headerCart" type="button" aria-label="Cart">🛒 <span class="cartCount">0</span></button><button class="pill" id="installBtn" hidden>Install</button><button class="pill" id="adminToggle">Admin</button></div>
  </div>
 </header>
 <div class="appShell">
@@ -2282,12 +2341,13 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
  <button class="active" data-nav="home"><span>⌂</span>Home</button><button data-nav="categories"><span>▦</span>Categories</button><button data-nav="wishlist"><span>♥</span>Wishlist</button><button data-nav="orders"><span>▣</span>Orders</button><button data-nav="account"><span>●</span>My Account</button>
 </nav>
 <footer class="footer"><b>BoloBuy</b><br>Discover • Compare • Shop<br>We redirect you to the retailer to complete your purchase.</footer>
-<div id="detailOverlay" class="detailOverlay"><div class="detailPanel"><div class="detailTop"><h2 id="detailTitle">Product details</h2><button class="closeDetail" id="closeDetail">×</button></div><div class="detailLayout"><div><div class="galleryMain" id="detailGallery"></div><div class="thumbs" id="detailThumbs"></div></div><div class="detailInfo"><h1 id="detailInfoTitle"></h1><div class="detailPrice" id="detailPrice"></div><div id="detailOldPrice" class="detailMeta"></div><p id="detailDescription"></p><div class="detailActions"><button class="buyNow" id="detailBuy">Buy now ↗</button></div></div></div><div class="detailSections"><section class="detailCard"><h3>Full product details</h3><p id="detailDescriptionCopy"></p></section><section class="detailCard"><h3>Specifications</h3><div id="detailSpecs"></div></section></div></div></div><div id="toast" class="toast hidden"></div>
+<div id="detailOverlay" class="detailOverlay"><div class="detailPanel"><div class="detailTop"><h2 id="detailTitle">Product details</h2><button class="closeDetail" id="closeDetail">×</button></div><div class="detailLayout"><div><div class="galleryMain" id="detailGallery"></div><div class="thumbs" id="detailThumbs"></div></div><div class="detailInfo"><h1 id="detailInfoTitle"></h1><div class="detailPrice" id="detailPrice"></div><div id="detailOldPrice" class="detailMeta"></div><p id="detailDescription"></p><div class="detailActions"><button class="buyNow" id="detailBuy">Buy now ↗</button><button class="secondary" type="button" id="detailAddToCart">Add to Cart</button></div></div></div><div class="detailSections"><section class="detailCard"><h3>Full product details</h3><p id="detailDescriptionCopy"></p></section><section class="detailCard"><h3>Specifications</h3><div id="detailSpecs"></div></section></div></div></div><div id="collectionOverlay" class="collectionOverlay" aria-hidden="true"><section class="collectionPanel" role="dialog" aria-modal="true" aria-labelledby="collectionTitle"><div class="collectionHead"><div><h2 id="collectionTitle">Your list</h2><p id="collectionIntro">Saved on this device</p></div><button type="button" id="closeCollection" aria-label="Close">×</button></div><div class="collectionBody" id="collectionBody"></div></section></div><div id="toast" class="toast hidden"></div>
 <script>
 const SUPABASE_URL='https://zwcisohmsihqdbwbxime.supabase.co';
 const SUPABASE_KEY='sb_publishable_Kf6bgiS6CpXIONbO7R53ww_CiyI5zcv';
 const db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let allProducts=[],allCategories=[],activePlatform='all',activeCategory='all',isAdmin=false,isPreviewData=false;
+let wishlistIds=readStoredIds('bolobuy_wishlist_v1'),cartIds=readStoredIds('bolobuy_cart_v1'),compareIds=readStoredIds('bolobuy_compare_v1'),currentCollection='wishlist';
 const DEMO_PREVIEW_PRODUCTS=[
  {id:'preview-phone',categoryName:'Mobiles & Electronics',platform:'amazon',title:'Smartphone 5G',price:14999,original_price:24999,image_url:'assets/bolobuy-product-phone.webp',description:'Reference preview listing for a 5G smartphone. Add an approved retailer product in Admin to make this a real offer.',specifications:{Network:'5G',Display:'Full HD',Warranty:'As per retailer'},rating:'4.5',review_count:'12K',delivery:'Delivery in 2 days',is_active:true,is_featured:false,previewOnly:true},
  {id:'preview-earbuds',categoryName:'Mobiles & Electronics',platform:'flipkart',title:'Wireless Earbuds',price:999,original_price:2499,image_url:'assets/bolobuy-product-earbuds.webp',description:'Reference preview listing for wireless earbuds. This sample has no retailer checkout link.',specifications:{Type:'Wireless',Charging:'Case included'},rating:'4.3',review_count:'8K',delivery:'Delivery in 3 days',is_active:true,is_featured:true,previewOnly:true,previewRank:1,trendingRating:'4.7',trendingReviews:'10K'},
@@ -2310,7 +2370,7 @@ function applyLanguage(){
  $('search').placeholder=T('search');
  $('searchBtn').textContent=T('searchBtn');
  const heads=document.querySelectorAll('main.wrap>.sectionHead');
- [[0,'platformTitle','platformSub'],[1,'categoryTitle','categorySub']].forEach(([i,a,b])=>{
+ [[0,'categoryTitle','categorySub'],[1,'platformTitle','platformSub']].forEach(([i,a,b])=>{
   if(heads[i]){
    heads[i].querySelector('h2').textContent=T(a);
    heads[i].querySelector('p').textContent=T(b);
@@ -2359,9 +2419,80 @@ function applyLanguage(){
 }const menuToggle=$('mobileMenuToggle');if(menuToggle)menuToggle.addEventListener('click',()=>document.querySelector('.appShell').classList.toggle('mobileMenuOpen'));document.querySelectorAll('.sidebar [data-nav]').forEach(b=>b.addEventListener('click',()=>document.querySelector('.appShell').classList.remove('mobileMenuOpen')));const hero=$('premiumHero');if(hero){const goDeals=()=> $('products').scrollIntoView({behavior:'smooth',block:'center'});hero.addEventListener('click',goDeals);hero.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goDeals()}})}
 $('seeTrending').addEventListener('click',()=>{activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform==='trending'));renderProducts();$('productsTitle').textContent='Trending products';$('products').scrollIntoView({behavior:'smooth'})});$('trendOfferBtn').addEventListener('click',()=>{activePlatform='trending';document.querySelector('[data-platform="trending"]').click()});$('seeAllStores').addEventListener('click',()=>{activePlatform='all';document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform==='all'));renderProducts()});
 $('voiceSearch').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search is not supported in this browser.');return}const rec=new SR();rec.lang='en-IN';rec.onresult=e=>{$('search').value=e.results[0][0].transcript;renderProducts()};rec.onerror=()=>toast('Could not hear clearly. Please try again.');rec.start()});
-document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='offers'||key==='home'){$('products').scrollIntoView({behavior:'smooth'});return}if(key==='wishlist'||key==='cart'||key==='orders'||key==='compare'||key==='help'||key==='account'){toast(key==='wishlist'?'Wishlist is coming soon.':key==='cart'?'Cart is coming soon.':key==='orders'?'Order tracking opens after retailer order integration.':key==='compare'?'Product comparison is coming soon.':key==='help'?'Customer support details will be added soon.':'Account features are coming soon.')}}));
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;if(key==='search'||key==='voice'){$('search').focus();if(key==='voice')$('voiceSearch').click();return}if(key==='categories'){$('categories').scrollIntoView({behavior:'smooth'});return}if(key==='home'){window.scrollTo({top:0,behavior:'smooth'});return}if(key==='offers'){activePlatform='trending';document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform==='trending'));renderProducts();$('products').scrollIntoView({behavior:'smooth'});return}if(['wishlist','cart','orders','compare','help','account'].includes(key)){showCollection(key)}}));
 
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2800)}
+function readStoredIds(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?[...new Set(value.map(String))]:[]}catch(error){return []}}
+function saveStoredIds(key,ids){try{localStorage.setItem(key,JSON.stringify([...new Set(ids.map(String))]))}catch(error){toast('This browser could not save your list. Check storage settings.')}}
+function updateCollectionBadges(){const w=$('headerWishlist')?.querySelector('.wishlistCount'),c=$('headerCart')?.querySelector('.cartCount');if(w)w.textContent=wishlistIds.length;if(c)c.textContent=cartIds.length}
+function toggleWishlist(id){id=String(id);wishlistIds=wishlistIds.includes(id)?wishlistIds.filter(x=>x!==id):[...wishlistIds,id];saveStoredIds('bolobuy_wishlist_v1',wishlistIds);updateCollectionBadges();toast(wishlistIds.includes(id)?'Added to Wishlist.':'Removed from Wishlist.');if($('collectionOverlay').classList.contains('open')&&currentCollection==='wishlist')showCollection('wishlist')}
+function addToCart(id){id=String(id);if(!cartIds.includes(id)){cartIds=[...cartIds,id];saveStoredIds('bolobuy_cart_v1',cartIds)}updateCollectionBadges();toast('Added to your BoloBuy shopping list.');if($('collectionOverlay').classList.contains('open')&&currentCollection==='cart')showCollection('cart')}
+function toggleCompare(id){id=String(id);if(compareIds.includes(id)){compareIds=compareIds.filter(x=>x!==id);toast('Removed from Compare.')}else if(compareIds.length>=4){toast('Compare up to 4 products at a time.');return}else{compareIds=[...compareIds,id];toast('Added to Compare.')}saveStoredIds('bolobuy_compare_v1',compareIds);if($('collectionOverlay').classList.contains('open')&&currentCollection==='compare')showCollection('compare')}
+function productForCollection(id){return allProducts.find(p=>String(p.id)===String(id))}
+function closeCollection(){$('collectionOverlay').classList.remove('open');$('collectionOverlay').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function showCollection(type){
+ currentCollection=type;
+ const configs={
+  wishlist:['Your Wishlist','Products you save are kept on this device.'],
+  cart:['Your Shopping List','BoloBuy keeps a shortlist; each purchase is completed on the retailer’s website.'],
+  compare:['Compare Products','Select up to four products from the product cards to compare them.'],
+  orders:['Orders & Tracking','Your purchase and delivery are managed by the retailer where you checked out.'],
+  help:['Help Centre','Quick answers about shopping with BoloBuy.'],
+  account:['My Account','Your lists are saved in this browser. Customer sign-in is not enabled yet.']
+ };
+ $('collectionTitle').textContent=configs[type]?.[0]||'BoloBuy';
+ $('collectionIntro').textContent=configs[type]?.[1]||'';
+ $('collectionOverlay').classList.add('open');$('collectionOverlay').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ const body=$('collectionBody');
+ if(type==='wishlist'||type==='cart'){
+  const ids=type==='wishlist'?wishlistIds:cartIds;
+  const products=ids.map(productForCollection).filter(Boolean);
+  const missing=ids.length-products.length;
+  if(!ids.length){body.innerHTML='<div class="collectionEmpty"><b>'+(type==='wishlist'?'Your Wishlist is empty':'Your shopping list is empty')+'</b>'+(type==='wishlist'?'Tap the heart on a product to save it here.':'Open a product and choose Add to Cart, or tap the cart icon on a product card.')+'</div>';return}
+  body.innerHTML='<div class="collectionList">'+products.map(p=>{
+   const image=p.image_url?'<img src="'+safeText(p.image_url)+'" alt="">':'<img alt="" src="assets/bolobuy-logo.svg">';
+   const actions=type==='wishlist'
+    ?'<button data-col-details="'+safeText(p.id)+'">Details</button><button class="primaryAction" data-col-add="'+safeText(p.id)+'">Add to Cart</button><button class="removeAction" data-col-remove="'+safeText(p.id)+'">Remove</button>'
+    :'<button data-col-details="'+safeText(p.id)+'">Details</button><button class="primaryAction" data-col-buy="'+safeText(p.id)+'" '+(p.affiliate_url?'':'disabled')+'>'+(p.affiliate_url?'Buy at retailer ↗':'Retailer link missing')+'</button><button class="removeAction" data-col-remove="'+safeText(p.id)+'">Remove</button>';
+   return '<article class="collectionItem">'+image+'<div><h3>'+safeText(productName(p))+'</h3><p>'+safeText(String(p.platform||'').toUpperCase())+'</p><div class="collectionPrice">'+money(p.price)+'</div>'+(p.previewOnly?'<p>Preview only — no live retailer offer.</p>':'')+'</div><div class="collectionActions">'+actions+'</div></article>';
+  }).join('')+'</div>'+(missing?'<div class="collectionCallout">'+missing+' saved item(s) are not in the current product feed.</div>':'')+'<div class="collectionFoot"><span>'+products.length+' item(s) saved on this device.</span><button type="button" data-col-clear="'+type+'">Clear list</button></div>';
+  return;
+ }
+ if(type==='compare'){
+  const products=compareIds.map(productForCollection).filter(Boolean);
+  if(!products.length){body.innerHTML='<div class="collectionEmpty"><b>No products selected</b>Tap the ⇄ compare icon on product cards. You can compare up to four products.</div>';return}
+  if(products.length<2){body.innerHTML='<div class="collectionCallout">Select at least one more product to see a side-by-side comparison.</div>'}
+  const productHeaders=products.map(p=>'<th><div class="compareMini">'+(p.image_url?'<img src="'+safeText(p.image_url)+'" alt="">':'🛍️')+'<div><b>'+safeText(productName(p))+'</b><button type="button" data-col-remove="'+safeText(p.id)+'">Remove</button></div></div></th>').join('');
+  const category=p=>allCategories.find(c=>String(c.id)===String(p.category_id))?.name||p.categoryName||'—';
+  const rows=[['Price',p=>money(p.price)],['Original price',p=>money(p.original_price)||'—'],['Store',p=>String(p.platform||'').toUpperCase()],['Category',category],['Description',p=>p.description||'—'],['Retailer link',p=>p.affiliate_url?'Available':'Not added']];
+  body.insertAdjacentHTML('beforeend','<div class="compareTableWrap"><table class="compareTable"><thead><tr><th>Feature</th>'+productHeaders+'</tr></thead><tbody>'+rows.map(([label,get])=>'<tr><td>'+label+'</td>'+products.map(p=>'<td>'+safeText(get(p))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="collectionFoot"><span>'+products.length+' of 4 products selected.</span><button type="button" data-col-clear="compare">Clear comparison</button></div>');
+  return;
+ }
+ if(type==='orders'){
+  body.innerHTML='<div class="infoTiles"><article class="infoTile"><h3>Amazon India</h3><p>Sign in to the same Amazon account used at checkout, then open Your Orders to view delivery and tracking details.</p><a href="https://www.amazon.in/gp/css/order-history" target="_blank" rel="noopener noreferrer">Open Amazon Orders ↗</a></article><article class="infoTile"><h3>Flipkart</h3><p>Open the Flipkart app or website, sign in, then choose Account → Orders to track, return or cancel an order.</p><a href="https://www.flipkart.com/" target="_blank" rel="noopener noreferrer">Open Flipkart ↗</a></article><article class="infoTile"><h3>Meesho</h3><p>Open the Meesho app or website, sign in, and choose Orders to view your purchase and shipment status.</p><a href="https://www.meesho.com/" target="_blank" rel="noopener noreferrer">Open Meesho ↗</a></article></div><div class="collectionCallout">Important: BoloBuy does not receive retailer order IDs or live courier updates yet. We will not show a fake order status here. Keep your retailer order confirmation for tracking.</div>';
+  return;
+ }
+ if(type==='help'){
+  body.innerHTML='<div class="infoTiles"><article class="infoTile"><h3>How to buy</h3><p>Open a product, review its photos and details, then choose Buy now. Checkout and payment happen on the retailer’s secure website.</p></article><article class="infoTile"><h3>Wishlist & Cart</h3><p>Use the heart to save a product, or the cart icon to keep it in your shopping list. Lists stay in this browser on this device.</p></article><article class="infoTile"><h3>Prices & availability</h3><p>Retailers control final prices, stock, shipping and returns. Check the final details on the retailer site before paying.</p></article></div><div class="collectionCallout">BoloBuy customer-support email/phone has not been configured. Do not share payment details or passwords with anyone claiming to represent BoloBuy.</div>';
+  return;
+ }
+ if(type==='account'){
+  body.innerHTML='<div class="infoTiles"><article class="infoTile"><h3>Guest shopping</h3><p>Wishlist, cart and comparison lists are saved locally in this browser. They are not synced to another device.</p></article><article class="infoTile"><h3>Administrator</h3><p>Use the Admin workspace to sign in and add approved product listings with retailer and affiliate URLs.</p><button type="button" class="primaryAction" data-open-admin>Open Admin workspace</button></article><article class="infoTile"><h3>Account sync</h3><p>Customer accounts and cloud-synced lists have not been connected yet.</p></article></div>';
+  return;
+ }
+}
+$('collectionBody').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.colDetails){const id=b.dataset.colDetails;closeCollection();openProduct(id);return}
+ if(b.dataset.colAdd){addToCart(b.dataset.colAdd);showCollection(currentCollection);return}
+ if(b.dataset.colRemove){const id=String(b.dataset.colRemove);if(currentCollection==='wishlist')wishlistIds=wishlistIds.filter(x=>x!==id);else if(currentCollection==='cart')cartIds=cartIds.filter(x=>x!==id);else if(currentCollection==='compare')compareIds=compareIds.filter(x=>x!==id);saveStoredIds('bolobuy_wishlist_v1',wishlistIds);saveStoredIds('bolobuy_cart_v1',cartIds);saveStoredIds('bolobuy_compare_v1',compareIds);updateCollectionBadges();if(currentCollection==='compare')showCollection('compare');else showCollection(currentCollection);renderProducts();return}
+ if(b.dataset.colBuy){const p=productForCollection(b.dataset.colBuy);if(p)buyProduct(p);return}
+ if(b.dataset.colClear){const type=b.dataset.colClear;if(type==='wishlist')wishlistIds=[];if(type==='cart')cartIds=[];if(type==='compare')compareIds=[];saveStoredIds('bolobuy_wishlist_v1',wishlistIds);saveStoredIds('bolobuy_cart_v1',cartIds);saveStoredIds('bolobuy_compare_v1',compareIds);updateCollectionBadges();showCollection(type);renderProducts();return}
+ if(b.hasAttribute('data-open-admin')){closeCollection();$('adminPanel').classList.remove('hidden');$('adminPanel').scrollIntoView({behavior:'smooth',block:'start'});return}
+});
+$('closeCollection').addEventListener('click',closeCollection);
+$('collectionOverlay').addEventListener('click',e=>{if(e.target===$('collectionOverlay'))closeCollection()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('collectionOverlay').classList.contains('open'))closeCollection()});
 function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(v){return v==null?'':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v))}
 async function loadCategories(){
@@ -2400,6 +2531,7 @@ function renderTrending(){
  document.querySelectorAll('[data-trend]').forEach(b=>b.addEventListener('click',()=>openProduct(b.dataset.trend)));
 }
 function renderProducts(){
+ updateCollectionBadges();
  const q=$('search').value.trim().toLowerCase();
  let items=allProducts.filter(p=>!p.previewTrendingOnly&&(activePlatform==='all'||(activePlatform==='trending'?p.is_featured===true:p.platform===activePlatform))&&(activeCategory==='all'||p.category_id===activeCategory)&&(!q||(productName(p)+' '+(p.description||'')+' '+p.platform).toLowerCase().includes(q)));
  const sort=$('sort').value;if(sort==='low')items.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort==='high')items.sort((a,b)=>(b.price??-1)-(a.price??-1));
@@ -2411,9 +2543,9 @@ function renderProducts(){
  const image=p.image_url?'<img loading="lazy" src="'+safeText(p.image_url)+'" alt="'+safeText(name)+'" onerror="this.remove()">':'<span class="placeholder">🛍️</span>';
  const discount=p.price&&p.original_price&&p.original_price>p.price?Math.round((1-p.price/p.original_price)*100)+'% off':'';
  const meta=(p.rating?'<div class="previewMeta">⭐ '+safeText(p.rating)+' ('+safeText(p.review_count||'')+')</div>':'')+(p.delivery?'<div class="previewMeta">🚚 '+safeText(p.delivery)+'</div>':'');
- return '<article class="product"><div class="photo">'+image+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(name)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">-'+discount.replace(' off','')+'</div>':'')+meta+'<div class="cardActions"><button class="viewBtn" data-details="'+p.id+'">'+T('details')+'</button><button class="buy" data-buy="'+p.id+'">'+T('buy')+'</button></div></div></article>'
+ const previewBadge=p.previewOnly?'<span class="previewBadge">PREVIEW ONLY</span>':'';const photoTools='<div class="photoTools"><button type="button" title="Save to Wishlist" aria-label="Save to Wishlist" data-save="'+safeText(p.id)+'" class="'+(wishlistIds.includes(String(p.id))?'isActive':'')+'">'+(wishlistIds.includes(String(p.id))?'♥':'♡')+'</button><button type="button" title="Add to shopping list" aria-label="Add to shopping list" data-cart="'+safeText(p.id)+'">＋</button><button type="button" title="Compare product" aria-label="Compare product" data-compare="'+safeText(p.id)+'" class="'+(compareIds.includes(String(p.id))?'isActive':'')+'">⇄</button></div>';return '<article class="product"><div class="photo">'+image+previewBadge+photoTools+'</div><div class="pbody"><div class="platform">'+safeText(p.platform)+'</div><h3>'+safeText(name)+'</h3><div class="prices"><span class="price">'+money(p.price)+'</span>'+(p.original_price?'<span class="old">'+money(p.original_price)+'</span>':'')+'</div>'+(discount?'<div class="deal">-'+discount.replace(' off','')+'</div>':'')+meta+'<div class="cardActions"><button class="viewBtn" data-details="'+p.id+'">'+T('details')+'</button><button class="buy" data-buy="'+p.id+'">'+T('buy')+'</button></div></div></article>'
  }).join('');
- document.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>openProduct(btn.dataset.details)));document.querySelectorAll('[data-buy]').forEach(btn=>btn.addEventListener('click',()=>{const p=allProducts.find(x=>x.id===btn.dataset.buy);if(p)buyProduct(p)}));
+ document.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>openProduct(btn.dataset.details)));document.querySelectorAll('[data-save]').forEach(btn=>btn.addEventListener('click',()=>{toggleWishlist(btn.dataset.save);renderProducts()}));document.querySelectorAll('[data-cart]').forEach(btn=>btn.addEventListener('click',()=>addToCart(btn.dataset.cart)));document.querySelectorAll('[data-compare]').forEach(btn=>btn.addEventListener('click',()=>{toggleCompare(btn.dataset.compare);renderProducts()}));document.querySelectorAll('[data-buy]').forEach(btn=>btn.addEventListener('click',()=>{const p=allProducts.find(x=>x.id===btn.dataset.buy);if(p)buyProduct(p)}));
 }
 function openProduct(id){
  const p=allProducts.find(x=>x.id===id);if(!p)return;
@@ -2428,15 +2560,15 @@ function openProduct(id){
  const specs=p.specifications&&typeof p.specifications==='object'?Object.entries(p.specifications):[];
  $('detailSpecs').innerHTML=specs.length?specs.map(([k,v])=>'<div class="specRow"><b>'+safeText(k)+'</b><span>'+safeText(v)+'</span></div>').join(''):'<p class="status">Specifications have not been added yet.</p>';
  $('detailOverlay').classList.add('open');document.body.style.overflow='hidden';
- $('detailBuy').onclick=()=>buyProduct(p);
+ $('detailBuy').onclick=()=>buyProduct(p);$('detailAddToCart').onclick=()=>addToCart(p.id);
 }
-async function buyProduct(p){if(!p.affiliate_url){toast('Shopping link is not available yet.');return}if(db){const {error}=await db.from('smart_shopping_clicks').insert({product_id:p.id,source_page:location.pathname,visitor_id:localStorage.getItem('ss_visitor')||null});if(error)console.warn(error)}window.open(p.affiliate_url,'_blank','noopener,noreferrer')}
+async function buyProduct(p){if(!p.affiliate_url){toast(p.previewOnly?'This is a preview product. Add a real retailer affiliate link in Admin first.':'Shopping link is not available yet.');return}const opened=window.open(p.affiliate_url,'_blank','noopener,noreferrer');if(!opened){toast('Your browser blocked the retailer tab. Allow pop-ups for BoloBuy and tap Buy again.');return}if(db){const {error}=await db.from('smart_shopping_clicks').insert({product_id:p.id,source_page:location.pathname,visitor_id:localStorage.getItem('ss_visitor')||null});if(error)console.warn('Click tracking failed:',error)}}
 
 $('closeDetail').addEventListener('click',()=>{$('detailOverlay').classList.remove('open');document.body.style.overflow=''});
 $('detailOverlay').addEventListener('click',e=>{if(e.target===$('detailOverlay')){$('detailOverlay').classList.remove('open');document.body.style.overflow=''}});
 document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{activePlatform=b.dataset.platform;document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));
 $('search').addEventListener('input',renderProducts);$('searchBtn').addEventListener('click',renderProducts);$('sort').addEventListener('change',renderProducts);
-$('adminToggle').addEventListener('click',()=>{$('adminPanel').classList.toggle('hidden')});$('accountAdminToggle').addEventListener('click',()=>{$('adminPanel').classList.toggle('hidden')});$('headerWishlist').addEventListener('click',()=>toast('Your wishlist will appear here when wishlist features are enabled.'));$('headerCart').addEventListener('click',()=>toast('Your shopping cart will appear here when cart features are enabled.'));
+$('adminToggle').addEventListener('click',()=>{$('adminPanel').classList.toggle('hidden');if(!$('adminPanel').classList.contains('hidden'))$('adminPanel').scrollIntoView({behavior:'smooth',block:'start'})});$('accountAdminToggle').addEventListener('click',()=>{$('adminPanel').classList.toggle('hidden');if(!$('adminPanel').classList.contains('hidden'))$('adminPanel').scrollIntoView({behavior:'smooth',block:'start'})});$('headerWishlist').addEventListener('click',()=>showCollection('wishlist'));$('headerCart').addEventListener('click',()=>showCollection('cart'));
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db){$('loginStatus').textContent='Admin sign-in is temporarily unavailable. Please reload when the connection is restored.';return}$('loginStatus').textContent='Signing in…';const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginStatus').textContent=error.message;return}await checkAdmin()});
 function renderAdminProducts(){if(!$('adminProductManager'))return;if(!isAdmin){$('adminProductManager').textContent='';return}if(isPreviewData){$('adminProductManager').textContent='Sample cards are visual previews only. Add approved retailer listings above to show real products.';return}if(!allProducts.length){$('adminProductManager').textContent=T('noProducts');return}$('adminProductManager').innerHTML=allProducts.map(p=>'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="min-width:0;overflow-wrap:anywhere"><b>'+safeText(p.title)+'</b><br><small>'+T(p.is_featured?'featured':'notFeatured')+'</small></span><button class="secondary" data-feature="'+safeText(p.id)+'">'+T('saveFeatured')+'</button></div>').join('');document.querySelectorAll('[data-feature]').forEach(b=>b.addEventListener('click',async()=>{const p=allProducts.find(x=>x.id===b.dataset.feature);if(!p)return;b.disabled=true;const {error}=await db.from('smart_shopping_products').update({is_featured:!p.is_featured}).eq('id',p.id);if(error){toast(error.message);b.disabled=false;return}p.is_featured=!p.is_featured;renderProducts();renderAdminProducts();toast(p.is_featured?T('featured'):T('notFeatured'))}))}
 async function checkAdmin(){
@@ -2452,12 +2584,13 @@ $('signOut').addEventListener('click',async()=>{await db.auth.signOut();await ch
 $('productForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!db||!isAdmin)return;
  $('saveStatus').textContent='Saving…';
- const payload={is_featured:$('pFeatured').checked,title:$('pTitle').value.trim(),platform:$('pPlatform').value,price:$('pPrice').value?Number($('pPrice').value):null,original_price:$('pOriginal').value?Number($('pOriginal').value):null,category_id:$('pCategory').value||null,image_url:$('pImage').value.trim()||null,product_url:$('pProductUrl').value.trim(),affiliate_url:$('pAffiliateUrl').value.trim(),external_id:$('pExternal').value.trim()||null,commission_rate:$('pCommission').value?Number($('pCommission').value):null,description:$('pDescription').value.trim()||null,gallery_images:$('pGallery').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,4),video_url:$('pVideo').value.trim()||null,specifications:(()=>{try{return $('pSpecs').value.trim()?JSON.parse($('pSpecs').value):{}}catch(e){throw new Error('Invalid specifications JSON')}})(),source:'manual',is_active:true};
+ let specs={};try{specs=$('pSpecs').value.trim()?JSON.parse($('pSpecs').value):{};if(!specs||Array.isArray(specs)||typeof specs!=='object')throw new Error('Specifications must be a JSON object.')}catch(error){$('saveStatus').textContent='Invalid specifications JSON. Enter a valid JSON object, for example {"Color":"Black"}.';return}
+ const payload={is_featured:$('pFeatured').checked,title:$('pTitle').value.trim(),platform:$('pPlatform').value,price:$('pPrice').value?Number($('pPrice').value):null,original_price:$('pOriginal').value?Number($('pOriginal').value):null,category_id:$('pCategory').value||null,image_url:$('pImage').value.trim()||null,product_url:$('pProductUrl').value.trim(),affiliate_url:$('pAffiliateUrl').value.trim(),external_id:$('pExternal').value.trim()||null,commission_rate:$('pCommission').value?Number($('pCommission').value):null,description:$('pDescription').value.trim()||null,gallery_images:$('pGallery').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,4),video_url:$('pVideo').value.trim()||null,specifications:specs,source:'manual',is_active:true};
  const {error}=await db.from('smart_shopping_products').insert(payload);
  if(error){$('saveStatus').textContent=error.message;return}
  $('productForm').reset();$('saveStatus').textContent='Product saved.';toast('Product added');await loadProducts();
 });
-(async()=>{if(!localStorage.getItem('ss_visitor'))localStorage.setItem('ss_visitor',crypto.randomUUID());allCategories=['Mobiles & Electronics','Fashion','Home & Kitchen','Footwear','Beauty & Personal Care','Grocery','Kids & Toys','Sports & Fitness'].map((name,i)=>({id:'preview-category-'+i,name}));allProducts=DEMO_PREVIEW_PRODUCTS;isPreviewData=true;allProducts.forEach(p=>{const c=allCategories.find(x=>x.name===p.categoryName);if(c)p.category_id=c.id});renderProducts();await loadCategories();applyLanguage();await loadProducts();await checkAdmin();if(db)db.auth.onAuthStateChange(()=>setTimeout(checkAdmin,0));})();
+(async()=>{updateCollectionBadges();if(!localStorage.getItem('ss_visitor'))localStorage.setItem('ss_visitor',crypto.randomUUID());allCategories=['Mobiles & Electronics','Fashion','Home & Kitchen','Footwear','Beauty & Personal Care','Grocery','Kids & Toys','Sports & Fitness'].map((name,i)=>({id:'preview-category-'+i,name}));allProducts=DEMO_PREVIEW_PRODUCTS;isPreviewData=true;allProducts.forEach(p=>{const c=allCategories.find(x=>x.name===p.categoryName);if(c)p.category_id=c.id});renderProducts();await loadCategories();applyLanguage();await loadProducts();await checkAdmin();if(db)db.auth.onAuthStateChange(()=>setTimeout(checkAdmin,0));})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});
 $('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true});
