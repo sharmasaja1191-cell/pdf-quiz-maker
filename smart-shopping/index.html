@@ -1838,6 +1838,31 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
  .appShell.mobileMenuOpen .sidebar{z-index:80!important}
 }
 
+
+/* Exact user-provided BoloBuy promotional artwork — static responsive crops */
+.promoBanner.premiumHero{
+ display:block!important;position:relative!important;width:100%!important;
+ max-width:none!important;height:auto!important;min-height:0!important;
+ aspect-ratio:1070 / 188!important;margin:0 0 12px!important;padding:0!important;
+ overflow:hidden!important;border:0!important;border-radius:16px!important;
+ background:#ffd500!important;line-height:0!important;animation:none!important;transform:none!important;
+}
+.promoBanner.premiumHero picture,
+.promoBanner.premiumHero picture img{
+ display:block!important;width:100%!important;height:100%!important;
+}
+.promoBanner.premiumHero picture img{
+ position:absolute!important;inset:0!important;object-fit:fill!important;
+ object-position:center!important;animation:none!important;transform:none!important;
+}
+@media(max-width:620px){
+ .promoBanner.premiumHero{
+  width:100%!important;height:auto!important;min-height:0!important;
+  aspect-ratio:284 / 161!important;margin:0 0 12px!important;border-radius:14px!important;
+ }
+ .promoBanner.premiumHero picture img{object-fit:fill!important}
+}
+
 </style>
 </head>
 <body>
@@ -1862,7 +1887,7 @@ html,body{width:100%;min-height:100%;margin:0;background:var(--bb-bg);color:#101
   <button class="sideLink" data-nav="help"><span>?</span>Help Centre</button>
   <button class="sideLink" data-nav="account"><span>👤</span>My Account</button>
  </aside>
- <main class="mainContent"><div class="promoBanner premiumHero" id="premiumHero" role="button" tabindex="0" aria-label="Shop today’s best deals"><picture><source media="(max-width: 620px)" srcset="assets/bolobuy-banner-mobile.svg"><img class="premiumHeroImage" src="assets/bolobuy-banner-desktop.svg" alt="Today’s Best Deal — Up to 80% Off, Big Savings, Limited Time, Shop Now"></picture></div>
+ <main class="mainContent"><div class="promoBanner premiumHero" id="premiumHero" role="button" tabindex="0" aria-label="Shop today’s best deals"><picture><source media="(max-width: 620px)" srcset="assets/bolobuy-exact-banner-mobile.webp"><img class="premiumHeroImage" src="assets/bolobuy-exact-banner-desktop.webp" alt="Today’s Best Deal — Up to 80% Off, Big Savings, Limited Time, Shop Now"></picture></div>
   <main class="wrap">
    <div class="sectionHead"><div><h2>Popular categories</h2><p>Find something you'll love</p></div></div>
    <div class="categories" id="categories"><button class="cat active" data-category="all"><b>✨ All items</b><small>Browse all</small></button></div>
